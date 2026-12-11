@@ -14,4 +14,4 @@ USER onco
 WORKDIR /app/apps/api
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --retries=5 CMD curl -fsS http://localhost:8000/health || exit 1
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "alembic upgrade head && python -m app.seed --demo && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
