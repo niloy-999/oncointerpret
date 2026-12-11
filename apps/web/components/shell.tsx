@@ -135,11 +135,9 @@ function Gate({ children }: { children: ReactNode }) {
         <header className="topbar">
           <button type="button" className="icon-btn menu-btn" aria-label="Open navigation" onClick={() => setNavOpen(true)}><Icon name="menu" size={24} /></button>
           <SearchBox />
-          <span className="ruo" title="This software is for research use only">Research use only</span>
           <div className="top-right"><Bell /><ThemeToggle /></div>
         </header>
         <main id="main" className="content">{children}</main>
-        <footer className="research-foot">{info?.research_use_notice ?? "Research use only — not for clinical decision-making."}</footer>
       </div>
     </div>
   );

@@ -6,13 +6,20 @@
 
 ![OncoInterpret dashboard](docs/screenshots/01-dashboard-dark.png)
 
-## ⚠️ Read this first: what has and hasn't been verified
-This was built in an **offline sandbox** without Docker, PostgreSQL, FastAPI, Next.js, VEP or bcftools installed. So:
+## Verification status (December 2026)
+| Check | Result |
+|---|---|
+| App running locally (web + API + SQLite, macOS) | Working |
+| API tests on SQLite (45) | Passing |
+| Web type check, unit tests, production build | Passing in CI |
+| Normalization cross-check against bcftools | Passing in CI |
+| Lint (`ruff`) | Failing in CI |
+| Docker Compose + Playwright end-to-end | Failing in CI (stack does not start) |
+| PostgreSQL tests and migrations | Not yet run (CI stops at lint) |
+| Security scans workflow | Failing in CI (cause not yet checked) |
+| VEP annotation | Not yet run |
 
-* **Executed and passing here:** the scientific core (100 tests), API security primitives (15), web logic (14), PDF/HTML/CSV/JSON reports, and the **UI rendered in a real browser** (all 16 routes, desktop + phone) from real pipeline output.
-* **Written to spec but never executed here:** the FastAPI/SQLAlchemy/Alembic API layer, RQ worker, Docker Compose, Next.js build glue, CI workflows, Playwright E2E. Expect to fix small things on first run.
-* Full table: **[docs/VERIFICATION_STATUS.md](docs/VERIFICATION_STATUS.md)** · requirement coverage: [docs/feature-matrix.md](docs/feature-matrix.md) · deliberate deviations: [docs/DEVIATIONS.md](docs/DEVIATIONS.md).
-* All bundled data is **synthetic and fictional** (`SYNG1–3`, `DEMO-THERAPY-*`). No real patient or database records are included.
+All bundled data is **synthetic and fictional**. The software has not been scientifically or clinically validated.
 
 ## Quick start (pick one)
 
@@ -71,11 +78,10 @@ reports/templates/   HTML report template
 * Pure-Python snapshot indexes load into memory (restrict ClinVar/gnomAD to your regions); VCF parsing is not optimized for very large files.
 * Security is baseline research-grade (see [docs/security-and-privacy.md](docs/security-and-privacy.md)): no TLS termination, SSO/MFA, encryption at rest or malware scanning.
 
-## Suggested next steps
-1. Run `make verify`, then `make test-api` and `make up`; fix whatever the first execution of the API layer reveals.
-2. Generate and commit lockfiles; push to GitHub and let CI run (re-check action versions).
-3. Do the validation pass in [docs/validation-plan.md](docs/validation-plan.md) with a pinned VEP and a benchmark VCF.
-4. Decide on CNV/fusion integration, an MSI method, and production hosting (TLS, secrets manager, backups).
+## Next steps
+1. Fix the lint errors so CI can run the PostgreSQL checks.
+2. Fix the Docker Compose startup, then run the end-to-end tests.
+3. Complete the [validation plan](docs/validation-plan.md) with a pinned VEP and a benchmark VCF.
 
 ## Documentation index
 [VERIFICATION_STATUS](docs/VERIFICATION_STATUS.md) · [Walkthrough](docs/walkthrough.md) · [Architecture](docs/architecture.md) · [Methods](docs/pipeline-methods.md) · [API](docs/api-contracts.md) · [Database](docs/database-design.md) ([dictionary](docs/data-dictionary.md), [ER](docs/er-diagram.md)) · [Security & privacy](docs/security-and-privacy.md) · [Validation plan](docs/validation-plan.md) · [Dashboard UX](docs/dashboard-ux.md) · [Data licensing](docs/data-sources-and-licensing.md) · [Real-data mode](docs/real-data-mode.md) · [Feature matrix](docs/feature-matrix.md) · [Deviations](docs/DEVIATIONS.md) · [Sample report](docs/sample-report/) · original [PROJECT_SPEC](PROJECT_SPEC.md)

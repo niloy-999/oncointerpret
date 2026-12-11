@@ -76,7 +76,7 @@ function Wizard() {
               <Field label="Pipeline profile" htmlFor="w-p"><select id="w-p" value={profile} onChange={(e) => setProfile(e.target.value)}>{profiles?.items.map((p) => <option key={p.id} value={p.id}>{p.name} {p.version}</option>)}</select></Field>
               <Field label="Reference genome" htmlFor="w-r" hint="Must match the sample's declared build"><select id="w-r" value={refId} onChange={(e) => setRefId(e.target.value)}>{genomes.map((r) => <option key={r.id} value={r.id}>{r.name} ({r.assembly})</option>)}</select></Field>
             </div>
-            <p className="muted small">Evidence sources, annotation, and rule-set versions are recorded with the run. Research use only.</p>
+            <p className="muted small">Evidence sources, annotation, and rule-set versions are recorded with the run.</p>
             <div className="chips"><Button onClick={() => setStep(2)}>Back</Button><Button variant="primary" onClick={run} disabled={busy}>{busy ? "Starting…" : "Run analysis"}</Button></div>
           </div>
         )}

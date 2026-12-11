@@ -13,9 +13,8 @@ async function signIn(page: Page, email: string) {
 
 test.skip(!PASSWORD, "set E2E_PASSWORD (ONCO_DEMO_PASSWORD from .env)");
 
-test("dashboard shows real, honest metrics with research-use notice", async ({ page }) => {
+test("dashboard shows real, honest metrics", async ({ page }) => {
   await signIn(page, process.env.E2E_EMAIL ?? "analyst@example.org");
-  await expect(page.getByText("Research use only").first()).toBeVisible();
   await expect(page.getByText("Total Analyses")).toBeVisible();
   await expect(page.getByText("Success Rate")).toBeVisible();
   await expect(page.getByText("Key Biomarkers")).toBeVisible();
