@@ -7,7 +7,7 @@ import re
 from typing import Any, Callable
 
 from pipeline.adapters.reference import FastaReference
-from pipeline.adapters.vcf import VcfHeader, VcfRecord, read_vcf, sample_metrics
+from pipeline.adapters.vcf import read_vcf, sample_metrics
 from pipeline.schemas.models import PipelineError
 from pipeline.stages.qc import DEFAULT_QC, evaluate_technical_filters
 

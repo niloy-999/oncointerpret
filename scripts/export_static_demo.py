@@ -13,7 +13,7 @@ import sys
 import tempfile
 import uuid
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, UTC
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +40,7 @@ def page(items):
 
 
 def iso(dt: datetime) -> str:
-    return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat()
+    return dt.astimezone(UTC).replace(microsecond=0).isoformat()
 
 
 def analysis_row(a: dict) -> dict:
@@ -80,7 +80,7 @@ def top_candidate(a: dict, v: dict) -> dict:
 
 
 def main(out: Path) -> None:
-    now = datetime.now(timezone.utc).replace(microsecond=0)
+    now = datetime.now(UTC).replace(microsecond=0)
     tmp = Path(tempfile.mkdtemp())
     plan = [("SAMPLE-TUMOR-001", "CASE-DEMO-001", "tumor_only_001.vcf", False), ("SAMPLE-TUMOR-001", "CASE-DEMO-003", "invalid/ref_mismatch.vcf", True), ("SAMPLE-TUMOR-002", "CASE-DEMO-002", "tumor_normal_002.vcf", False)]
     analyses: list[dict] = []

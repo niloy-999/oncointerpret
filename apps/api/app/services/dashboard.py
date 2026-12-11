@@ -1,7 +1,7 @@
 """Dashboard summary: every figure is computed from stored runs/variants within the caller's project scope."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from typing import Any
 
 from sqlalchemy import func, select
@@ -49,7 +49,7 @@ def _top_candidate(db: Session, run: AnalysisRun, case: Case) -> dict[str, Any] 
 
 
 def build_summary(db: Session, ctx: Ctx, days: int) -> dict[str, Any]:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     cur_start, prev_start = metrics.split_windows(now, days)
     rows = db.execute(_runs(db, ctx, since=prev_start)).all()
     cur = [(r, s, c) for r, s, c in rows if aware(r.created_at) >= cur_start]  # type: ignore[operator]

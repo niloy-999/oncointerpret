@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from tests.conftest import API, DEMO_JSON, DEMO_PW, SYN, login, wait_run
+from tests.conftest import API, DEMO_JSON, SYN, login, wait_run
 
 
 def shape_ok(api, demo, path="$"):

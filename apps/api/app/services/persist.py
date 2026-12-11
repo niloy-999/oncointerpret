@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from typing import Any
 
 from sqlalchemy import delete, func, select
@@ -98,4 +98,4 @@ def persist_result(db: Session, run: AnalysisRun, result: dict[str, Any]) -> Non
                                     direction=g["direction"], significance=g["significance"], source=g["source"], source_record_id=g["source_record_id"], source_url=g["source_url"],
                                     retrieved_at=g["retrieved_at"], source_release=g["source_release"], notice=g["notice"]))
     run.status = result["status"]
-    run.finished_at = datetime.now(timezone.utc)
+    run.finished_at = datetime.now(UTC)

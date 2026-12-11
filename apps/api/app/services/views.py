@@ -1,7 +1,7 @@
 """Row -> JSON shaping. Shapes MUST match apps/web/lib/types.ts and docs/api-contracts.md (guarded by tests/test_contract.py)."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from typing import Any
 
 from app.models import AnalysisRun, Case, PipelineProfile, Sample, SampleVariant, Variant
@@ -11,12 +11,12 @@ from app.services.metrics import duration_seconds
 def aware(dt: datetime | None) -> datetime | None:
     if dt is None:
         return None
-    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)  # SQLite returns naive datetimes
+    return dt if dt.tzinfo else dt.replace(tzinfo=UTC)  # SQLite returns naive datetimes
 
 
 def iso(dt: datetime | None) -> str | None:
     d = aware(dt)
-    return d.astimezone(timezone.utc).replace(microsecond=0).isoformat() if d else None
+    return d.astimezone(UTC).replace(microsecond=0).isoformat() if d else None
 
 
 def page(items: list[Any], total: int, p: int, size: int) -> dict[str, Any]:

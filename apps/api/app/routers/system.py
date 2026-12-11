@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select, text
@@ -32,7 +32,7 @@ def info(db: Session = Depends(get_db)) -> dict:
     except Exception:  # noqa: BLE001
         dbs = "error"
     return {"app_name": "OncoInterpret", "version": PIPELINE_VERSION, "org_name": s.org_name, "org_tagline": s.org_tagline, "environment": s.environment, "research_use_notice": RESEARCH_USE_NOTICE,
-            "db": dbs, "queue": s.job_backend, "synthetic_mode": s.synthetic_mode, "time": views.iso(datetime.now(timezone.utc))}
+            "db": dbs, "queue": s.job_backend, "synthetic_mode": s.synthetic_mode, "time": views.iso(datetime.now(UTC))}
 
 
 @router.get("/dashboard/summary")

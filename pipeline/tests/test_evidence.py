@@ -1,6 +1,6 @@
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 
 from pipeline.adapters.cohort import CohortProvider, hgvsp_to_short
@@ -10,7 +10,7 @@ from pipeline.tests.helpers import ASSEMBLY, SYN, expected, reference
 
 META = dict(assembly=ASSEMBLY, release_version="SYNTHETIC-FIXTURE-1", retrieved_at="2026-01-01T00:00:00+00:00")
 E = SYN / "evidence"
-NOW = datetime(2026, 2, 1, tzinfo=timezone.utc)
+NOW = datetime(2026, 2, 1, tzinfo=UTC)
 
 
 def key(name):
@@ -56,7 +56,7 @@ class Providers(unittest.TestCase):
         self.assertEqual(out["evidence"], {})
 
     def test_stale_and_synthetic_flags(self):
-        info = self.cv.info(ASSEMBLY, datetime(2027, 6, 1, tzinfo=timezone.utc))
+        info = self.cv.info(ASSEMBLY, datetime(2027, 6, 1, tzinfo=UTC))
         self.assertEqual(info["status"], "STALE")
         self.assertTrue(info["usable"])
         self.assertTrue(info["synthetic"])

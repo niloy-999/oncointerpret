@@ -62,7 +62,7 @@ def open_text(path: str | Path) -> TextIO:
         magic = fh.read(2)
     if magic == b"\x1f\x8b":
         return gzip.open(path, "rt", encoding="utf-8", newline="")  # type: ignore[return-value]
-    return open(path, "rt", encoding="utf-8", newline="")
+    return open(path, encoding="utf-8", newline="")
 
 
 def parse_structured(value: str) -> dict[str, str]:
@@ -147,9 +147,9 @@ def parse_record(line: str, header: VcfHeader, lineno: int) -> VcfRecord:
     samples: dict[str, dict[str, str]] = {}
     if len(cols) > 8:
         fkeys = cols[8].split(":")
-        for name, raw in zip(header.samples, cols[9:]):
+        for name, raw in zip(header.samples, cols[9:], strict=False):
             vals = raw.split(":")
-            samples[name] = dict(zip(fkeys, vals))
+            samples[name] = dict(zip(fkeys, vals, strict=False))
     return VcfRecord(chrom, int(pos_s), None if vid == "." else vid, ref.upper(), [a.upper() if _BASES.match(a) else a for a in alts], qual, filters, parse_info(info_s), fkeys, samples, lineno)
 
 

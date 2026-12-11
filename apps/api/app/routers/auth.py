@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, UTC
 
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy import select
@@ -34,7 +34,7 @@ def login(body: LoginIn, request: Request, db: Session = Depends(get_db)) -> dic
     if not _limiter.allow(ip):
         raise ApiError(429, "RATE_LIMITED", "Too many sign-in attempts; try again in a minute")
     user = db.scalars(select(User).where(User.email == body.email.lower())).first()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     locked = bool(user and user.locked_until and aware(user.locked_until) > now)  # type: ignore[operator]
     ok = verify_password(body.password, user.password_hash if user else _DUMMY)
     if not user or not ok or not user.is_active or locked:
@@ -57,5 +57,5 @@ def login(body: LoginIn, request: Request, db: Session = Depends(get_db)) -> dic
 @router.get("/me")
 def me(ctx: Ctx = Depends(current_user), db: Session = Depends(get_db)) -> dict:
     u = db.get(User, ctx.id)
-    assert u is not None
+    assert u is not None  # noqa: S101
     return user_json(u, ctx.roles, ctx.permissions)

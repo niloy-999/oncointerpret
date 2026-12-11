@@ -1,7 +1,7 @@
 """Tests for stdlib-only API modules. Runnable without FastAPI/SQLAlchemy installed."""
 import json
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, UTC
 
 from app.core import rbac
 from app.core.ratelimit import SlidingWindowLimiter
@@ -92,7 +92,7 @@ class RateLimit(unittest.TestCase):
 
 
 class Metrics(unittest.TestCase):
-    NOW = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
+    NOW = datetime(2026, 12, 8, 12, tzinfo=UTC)
 
     def test_pct_delta_never_infinite(self):
         self.assertIsNone(metrics.pct_delta(5, 0))

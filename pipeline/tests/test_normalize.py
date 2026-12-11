@@ -67,7 +67,7 @@ class NormalizeBruteForceOracle(unittest.TestCase):
 
     def test_random_deletions_and_insertions_in_repeats(self):
         rng = random.Random(1234)
-        for trial in range(1500):
+        for _ in range(1500):
             alphabet = rng.choice(["AC", "ACG", "ACGT"])
             n = rng.randint(14, 40)
             seq = "".join(rng.choice(alphabet) for _ in range(n))

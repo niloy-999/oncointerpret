@@ -80,7 +80,7 @@ def build(rng: random.Random):
             s[a - 1:b] = list(plus[off:off + ln])
             off += ln
         ex = g.d["exons"]
-        for (a1, b1), (a2, b2) in zip(ex, ex[1:]):  # introns: GT..AG in transcript orientation
+        for (_, b1), (a2, _) in zip(ex, ex[1:], strict=False):  # introns: GT..AG in transcript orientation
             lo, hi = b1 + 1, a2 - 1
             if g.strand == "+":
                 s[lo - 1:lo + 1] = list("GT")
@@ -254,7 +254,6 @@ def write_vcfs(out: Path, D: dict, seqs):
     unk[0] = "chrUnknown"
     (v / "invalid" / "unknown_contig.vcf").write_text("\n".join(hdr + ["\t".join(unk)]) + "\n")
     # GRCh37-style header against the synthetic reference declared as GRCh38-like detection is covered in unit tests (header-only)
-    import gzip
     raw = ("\n".join(good) + "\n").encode()
     p = v / "invalid" / "truncated.vcf.gz"
     p.write_bytes(stored_gzip(raw)[:-30])  # truncated on purpose
@@ -293,7 +292,7 @@ def write_evidence(out: Path, D: dict):
         d = D[n]
         return f"{d['contig']}\t{d['key_pos']}\t{vid}\t{d['key_ref']}\t{d['key_alt']}\t.\t.\t{extra}"
 
-    hdr = lambda src, extra: ["##fileformat=VCFv4.2", f"##source={src}", f"##fileDate=2026-01-01", f"##reference={ASSEMBLY}", *extra] + [f"##contig=<ID={c},length={n}>" for c, n in CONTIGS.items()]  # noqa: E731
+    hdr = lambda src, extra: ["##fileformat=VCFv4.2", f"##source={src}", "##fileDate=2026-01-01", f"##reference={ASSEMBLY}", *extra] + [f"##contig=<ID={c},length={n}>" for c, n in CONTIGS.items()]  # noqa: E731
     cv = hdr("ClinVar-format SYNTHETIC FIXTURE (fictional records)", [
         '##INFO=<ID=CLNSIG,Number=.,Type=String,Description="Clinical significance">', '##INFO=<ID=CLNREVSTAT,Number=.,Type=String,Description="Review status">',
         '##INFO=<ID=CLNDN,Number=.,Type=String,Description="Condition names">', '##INFO=<ID=ALLELEID,Number=1,Type=Integer,Description="Allele ID">',

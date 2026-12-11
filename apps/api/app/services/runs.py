@@ -5,7 +5,7 @@ import hashlib
 import json
 import logging
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from typing import Any
 
 from sqlalchemy import select
@@ -110,10 +110,10 @@ def execute_run(run_id: str) -> None:
         run = db.get(AnalysisRun, rid)
         if run is None or run.status == "COMPLETED":
             return
-        run.status, run.started_at, run.attempts = "RUNNING", datetime.now(timezone.utc), (run.attempts or 0) + 1
+        run.status, run.started_at, run.attempts = "RUNNING", datetime.now(UTC), (run.attempts or 0) + 1
         db.commit()
         sample, case = db.get(Sample, run.sample_id), None
-        assert sample is not None
+        assert sample is not None  # noqa: S101
         case = db.get(Case, sample.case_id)
         file, profile = db.get(File, run.file_id), db.get(PipelineProfile, run.profile_id)
         ref = db.get(ReferenceDataset, run.reference_dataset_id) if run.reference_dataset_id else latest_dataset(db, "REFERENCE_GENOME", sample.reference_build)
@@ -122,7 +122,7 @@ def execute_run(run_id: str) -> None:
         cfg = build_config(db, run, sample, case, file, profile, ref)
         result = run_pipeline(cfg, resume=run.attempts > 1, on_stage=lambda s, st: _mark_stage(rid, s, st))
         run = db.get(AnalysisRun, rid)  # refresh after progress commits
-        assert run is not None
+        assert run is not None  # noqa: S101
         run.config_snapshot = result["config_snapshot"]
         persist_result(db, run, result)
         db.commit()
@@ -131,7 +131,7 @@ def execute_run(run_id: str) -> None:
         db.rollback()
         run = db.get(AnalysisRun, rid)
         if run is not None:
-            run.status, run.finished_at = "FAILED", datetime.now(timezone.utc)
+            run.status, run.finished_at = "FAILED", datetime.now(UTC)
             run.error, run.error_code = {"code": "WORKER_ERROR", "message": "Unexpected worker error; see server logs"}, "WORKER_ERROR"
             db.commit()
     finally:

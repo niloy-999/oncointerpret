@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import csv
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +41,7 @@ class EvidenceProvider:
             status, reason = SourceStatus.ASSEMBLY_MISMATCH, f"source assembly {self.assembly} != run assembly {run_assembly}; source not used"
         stale = False
         if status == SourceStatus.AVAILABLE and self.retrieved_at:
-            age = ((now or datetime.now(timezone.utc)) - parse_iso(self.retrieved_at)).days
+            age = ((now or datetime.now(UTC)) - parse_iso(self.retrieved_at)).days
             stale = age > self.stale_after_days
             if stale:
                 status, reason = SourceStatus.STALE, f"snapshot retrieved {age} days ago (> {self.stale_after_days}); results shown but may be outdated"
@@ -90,7 +90,7 @@ class ClinVarProvider(EvidenceProvider):
         file_date = (header.meta.get("fileDate") or [None])[0]
         self.release_version = self.release_version or (f"fileDate={file_date}" if file_date else None)
         for r in recs:
-            for ai, alt in enumerate(r.alts):
+            for ai, alt in enumerate(r.alts):  # noqa: B007
                 key = _norm_key(self.assembly, r.chrom, r.pos, r.ref, alt, reference)
                 if not key:
                     continue
@@ -133,12 +133,12 @@ class GnomadProvider(EvidenceProvider):
                     continue
 
                 def pick(f: str) -> float | None:
-                    v = r.info.get(self.fields.get(f, ""))
+                    v = r.info.get(self.fields.get(f, ""))  # noqa: B023
                     if v is None or v is True:
                         return None
                     parts = str(v).split(",")
                     try:
-                        return float(parts[ai] if len(parts) > ai else parts[0])
+                        return float(parts[ai] if len(parts) > ai else parts[0])  # noqa: B023
                     except ValueError:
                         return None
 

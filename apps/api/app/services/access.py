@@ -55,5 +55,5 @@ def get_sv(db: Session, ctx: Ctx, svid: uuid.UUID) -> tuple[SampleVariant, Varia
         raise NotFound("variant")
     r, s, c = get_run(db, ctx, sv.analysis_run_id)
     v = db.get(Variant, sv.variant_id)
-    assert v is not None
+    assert v is not None  # noqa: S101
     return sv, v, r, s, c

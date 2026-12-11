@@ -10,7 +10,6 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
-from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -112,7 +111,7 @@ def parse_gff3(path: str | Path) -> list[Transcript]:
     genes: dict[str, dict[str, str]] = {}
     tx: dict[str, Transcript] = {}
     pending: list[tuple[str, str, int, int, str]] = []
-    with open(path, "rt", encoding="utf-8") as fh:
+    with open(path, encoding="utf-8") as fh:
         for line in fh:
             if line.startswith("#") or not line.strip():
                 continue
@@ -440,7 +439,7 @@ class GeneModelAnnotator:
             lo0 = hi0 = ins0
         else:
             ca, cb = m.cds_pos(a), m.cds_pos(b)
-            assert ca is not None and cb is not None
+            assert ca is not None and cb is not None  # noqa: S101
             lo0, hi0 = min(ca, cb) - 1, max(ca, cb)
             if cds[lo0:hi0] != ref_tx:
                 raise PipelineError("reference/gene-model mismatch while annotating", code="ANNOTATION_REF_MISMATCH")
@@ -533,8 +532,8 @@ class GeneModelAnnotator:
         a = alt_cds[c0 * 3:(c1 + 1) * 3]
         if len(r) != len(a):
             return f"{r}/{a}"
-        rm = "".join(x.upper() if x != y else x.lower() for x, y in zip(r, a))
-        am = "".join(y.upper() if x != y else y.lower() for x, y in zip(r, a))
+        rm = "".join(x.upper() if x != y else x.lower() for x, y in zip(r, a, strict=False))
+        am = "".join(y.upper() if x != y else y.lower() for x, y in zip(r, a, strict=False))
         return f"{rm}/{am}"
 
     @staticmethod
@@ -629,7 +628,7 @@ def parse_vep_vcf(path: str | Path) -> tuple[dict[str, Any], dict[str, list[dict
     meta: dict[str, Any] = {}
     fields: list[str] = []
     out: dict[str, list[dict[str, Any]]] = {}
-    with open(path, "rt", encoding="utf-8") as fh:
+    with open(path, encoding="utf-8") as fh:
         for line in fh:
             if line.startswith("##VEP="):
                 kv = dict(re.findall(r'([\w\-]+)=("[^"]*"|\S+)', line[6:]))
@@ -652,7 +651,7 @@ def parse_vep_vcf(path: str | Path) -> tuple[dict[str, Any], dict[str, list[dict
                 for entry in info.get("CSQ", "").split(","):
                     if not entry:
                         continue
-                    row = dict(zip(fields, [unquote(x) for x in entry.split("|")]))
+                    row = dict(zip(fields, [unquote(x) for x in entry.split("|")], strict=False))
                     cons = [x for x in row.get("Consequence", "").split("&") if x] or ["intergenic_variant"]
                     cons = sorted(cons, key=lambda x: SEV_RANK.get(x, 99))
                     hc, hp = row.get("HGVSc", ""), row.get("HGVSp", "")

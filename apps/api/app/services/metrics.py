@@ -1,7 +1,7 @@
 """Pure dashboard arithmetic (no DB): windows, deltas, daily series. Unit-tested."""
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, UTC
 from typing import Iterable
 
 
@@ -19,11 +19,11 @@ def split_windows(now: datetime, days: int) -> tuple[datetime, datetime]:
 
 
 def daily_series(timestamps: Iterable[datetime], now: datetime, days: int) -> tuple[list[str], list[int]]:
-    end = now.astimezone(timezone.utc).date()
+    end = now.astimezone(UTC).date()
     labels = [(end - timedelta(days=days - 1 - i)) for i in range(days)]
     counts = {d: 0 for d in labels}
     for ts in timestamps:
-        d = ts.astimezone(timezone.utc).date()
+        d = ts.astimezone(UTC).date()
         if d in counts:
             counts[d] += 1
     return [d.isoformat() for d in labels], [counts[d] for d in labels]

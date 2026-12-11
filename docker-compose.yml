@@ -55,6 +55,7 @@ services:
     image: oncointerpret-api
     environment: *api-env
     command: ["rq", "worker", "onco", "--url", "redis://redis:6379/0"]
+    healthcheck: { disable: true }   # the image health check probes the API port, which the worker does not serve
     volumes: [appdata:/app/data]
     depends_on:
       migrate: { condition: service_completed_successfully }

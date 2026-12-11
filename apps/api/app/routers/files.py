@@ -5,7 +5,6 @@ import re
 import uuid
 
 from fastapi import APIRouter, Depends, Request, UploadFile
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
