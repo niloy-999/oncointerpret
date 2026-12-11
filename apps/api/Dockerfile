@@ -9,7 +9,7 @@ COPY pipeline pipeline
 COPY reports reports
 COPY datasets datasets
 COPY apps/api apps/api
-RUN useradd --system --uid 10001 --home /app onco && mkdir -p /app/data && chown -R onco /app/data
+RUN useradd --system --uid 10001 --home /app onco && mkdir -p /app/data /app/apps/api/data/storage && chown -R onco /app/data /app/apps/api/data
 USER onco
 WORKDIR /app/apps/api
 EXPOSE 8000
