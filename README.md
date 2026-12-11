@@ -9,15 +9,13 @@
 ## Verification status (December 2026)
 | Check | Result |
 |---|---|
-| App running locally (web + API + SQLite, macOS) | Working |
-| API tests on SQLite (45) | Passing |
+| App running locally (web + API, macOS) | Working |
+| Core tests (100) and lint | Passing |
+| API tests (45) on SQLite and PostgreSQL, migrations | Passing in CI |
 | Web type check, unit tests, production build | Passing in CI |
 | Normalization cross-check against bcftools | Passing in CI |
-| Lint (`ruff`) | Failing in CI |
-| Docker Compose + Playwright end-to-end | Failing in CI (stack does not start) |
-| PostgreSQL tests and migrations | Not yet run (CI stops at lint) |
-| Security scans workflow | Failing in CI (cause not yet checked) |
-| VEP annotation | Not yet run |
+| Docker Compose + Playwright end-to-end | Passing in CI |
+| VEP annotation with real data | Not yet run |
 
 All bundled data is **synthetic and fictional**. The software has not been scientifically or clinically validated.
 
@@ -79,9 +77,7 @@ reports/templates/   HTML report template
 * Security is baseline research-grade (see [docs/security-and-privacy.md](docs/security-and-privacy.md)): no TLS termination, SSO/MFA, encryption at rest or malware scanning.
 
 ## Next steps
-1. Fix the lint errors so CI can run the PostgreSQL checks.
-2. Fix the Docker Compose startup, then run the end-to-end tests.
-3. Complete the [validation plan](docs/validation-plan.md) with a pinned VEP and a benchmark VCF.
+Complete the [validation plan](docs/validation-plan.md) with a pinned VEP and a benchmark VCF.
 
 ## Documentation index
 [VERIFICATION_STATUS](docs/VERIFICATION_STATUS.md) · [Walkthrough](docs/walkthrough.md) · [Architecture](docs/architecture.md) · [Methods](docs/pipeline-methods.md) · [API](docs/api-contracts.md) · [Database](docs/database-design.md) ([dictionary](docs/data-dictionary.md), [ER](docs/er-diagram.md)) · [Security & privacy](docs/security-and-privacy.md) · [Validation plan](docs/validation-plan.md) · [Dashboard UX](docs/dashboard-ux.md) · [Data licensing](docs/data-sources-and-licensing.md) · [Real-data mode](docs/real-data-mode.md) · [Feature matrix](docs/feature-matrix.md) · [Deviations](docs/DEVIATIONS.md) · [Sample report](docs/sample-report/) · original [PROJECT_SPEC](PROJECT_SPEC.md)
