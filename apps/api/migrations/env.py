@@ -15,7 +15,14 @@ target_metadata = Base.metadata
 
 
 def _url() -> str:
-    return os.environ.get("ONCO_DATABASE_URL", "sqlite:///./oncointerpret.db")
+    url = os.environ.get("ONCO_DATABASE_URL", "sqlite:///./oncointerpret.db")
+
+    if url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+    elif url.startswith("postgres://"):
+        url = url.replace("postgres://", "postgresql+psycopg://", 1)
+
+    return url
 
 
 def run_migrations_offline() -> None:
