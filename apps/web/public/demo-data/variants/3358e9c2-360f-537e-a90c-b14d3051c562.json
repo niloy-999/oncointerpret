@@ -1,0 +1,107 @@
+{
+ "alt": "T",
+ "alt_depth": 2,
+ "analysis_id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+ "annotations": [
+  {
+   "amino_acids": "S/L",
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": "tCg/tTg",
+   "consequence": "missense_variant",
+   "consequences": [
+    "missense_variant"
+   ],
+   "exon": "1/2",
+   "gene_id": "SYNG0003",
+   "gene_symbol": "SYNG3",
+   "hgvs_c": "c.59C>T",
+   "hgvs_p": "p.Ser20Leu",
+   "impact": "MODERATE",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "missense_variant",
+   "notes": [],
+   "protein_position": 20,
+   "strand": "+",
+   "transcript_id": "SYNT0003.1"
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "NO_EXTERNAL_EVIDENCE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "NOT_ASSESSED",
+  "reasons": [
+   {
+    "points": 0,
+    "rule_id": "R-QC-1",
+    "text": "Technical filter(s) not passed: LOW_DEPTH, LOW_ALT_DEPTH (variant retained, not discarded)"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": null
+ },
+ "candidate_level": "FILTERED_TECHNICAL",
+ "case_code": "CASE-DEMO-001",
+ "chrom": "chrS2",
+ "clinvar": null,
+ "cohort": {
+  "cohort_build": "SYNTHETIC-MINI-1",
+  "gene": "SYNG3",
+  "gene_frequency": 0.1,
+  "n_gene_mutated": 5,
+  "n_profiled": 50,
+  "n_protein_change": 0,
+  "protein_change": "p.S20L",
+  "protein_change_frequency": 0.0,
+  "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+  "study_id": "synthetic_demo_study",
+  "study_name": "Synthetic demo cohort (fictional)"
+ },
+ "consequence": "missense_variant",
+ "depth": 6,
+ "evidence": [],
+ "evidence_count": 0,
+ "filter_reasons": [
+  "LOW_DEPTH",
+  "LOW_ALT_DEPTH"
+ ],
+ "filter_status": "FILTERED",
+ "gene_symbol": "SYNG3",
+ "genotype": "0/1",
+ "gnomad_af": null,
+ "hgvs_c": "c.59C>T",
+ "hgvs_p": "p.Ser20Leu",
+ "id": "3358e9c2-360f-537e-a90c-b14d3051c562",
+ "impact": "MODERATE",
+ "key": "SYNTHETIC-MINI-1:chrS2:908:C:T",
+ "normal": null,
+ "normalization_changed": false,
+ "notes": [],
+ "original": {
+  "alt": "T",
+  "alt_index": 0,
+  "chrom": "chrS2",
+  "id": null,
+  "line": 26,
+  "n_alts": 1,
+  "pos": 908,
+  "ref": "C"
+ },
+ "points": 0,
+ "pos": 908,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "C",
+ "ref_depth": 4,
+ "review_status": "NOT_ASSESSED",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-001",
+ "synthetic": true,
+ "tier_hint": null,
+ "vaf": 0.3333333333333333,
+ "variant_class": "SNV"
+}

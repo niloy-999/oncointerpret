@@ -1,0 +1,47 @@
+{
+ "analyses": [
+  {
+   "case_code": "CASE-DEMO-001",
+   "case_id": "9774430f-31ef-5cea-a542-095e63b9dbf0",
+   "created_at": "2026-12-09T10:59:49+00:00",
+   "current_stage": "COMPLETED",
+   "duration_seconds": 0.186,
+   "error_code": null,
+   "finished_at": "2026-12-09T10:59:51+00:00",
+   "id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+   "n_variants": 20,
+   "pipeline_version": "0.1.0",
+   "profile_name": "default-somatic-v1",
+   "reference_build": "SYNTHETIC-MINI-1",
+   "sample_code": "SAMPLE-TUMOR-001",
+   "sample_id": "ba448187-117f-5112-8266-243d8fb2a71b",
+   "sample_type": "TUMOR",
+   "started_at": "2026-12-09T10:59:51+00:00",
+   "status": "COMPLETED",
+   "synthetic": true
+  }
+ ],
+ "case_code": "CASE-DEMO-001",
+ "created_at": "2026-12-09T10:59:49+00:00",
+ "disease_ontology_id": "SYNTHETIC:0001",
+ "id": "9774430f-31ef-5cea-a542-095e63b9dbf0",
+ "n_analyses": 1,
+ "n_samples": 1,
+ "project_id": "95b6ffc8-e617-5beb-add8-ad9068ed2fcb",
+ "project_name": "Demo Precision Oncology",
+ "samples": [
+  {
+   "assay_type": "SYNTHETIC-PANEL",
+   "callable_bases": null,
+   "id": "ba448187-117f-5112-8266-243d8fb2a71b",
+   "normal_sample": null,
+   "panel_name": "synthetic-panel-v1",
+   "reference_build": "SYNTHETIC-MINI-1",
+   "sample_code": "SAMPLE-TUMOR-001",
+   "sample_type": "TUMOR",
+   "vcf_sample_name": "SAMPLE-TUMOR-001"
+  }
+ ],
+ "synthetic": true,
+ "tumor_type": "Synthetic carcinoma (demo)"
+}

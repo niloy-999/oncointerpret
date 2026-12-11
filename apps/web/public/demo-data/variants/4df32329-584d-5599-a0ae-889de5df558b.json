@@ -1,0 +1,147 @@
+{
+ "alt": "GC",
+ "alt_depth": 19,
+ "analysis_id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+ "annotations": [
+  {
+   "amino_acids": null,
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": null,
+   "consequence": "frameshift_variant",
+   "consequences": [
+    "frameshift_variant"
+   ],
+   "exon": "1/2",
+   "gene_id": "SYNG0003",
+   "gene_symbol": "SYNG3",
+   "hgvs_c": "c.92dup",
+   "hgvs_p": "p.Asp32ArgfsTer8",
+   "impact": "HIGH",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "frameshift_variant",
+   "notes": [],
+   "protein_position": 32,
+   "strand": "+",
+   "transcript_id": "SYNT0003.1"
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "EVIDENCE_AVAILABLE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "NOT_ASSESSED",
+  "reasons": [
+   {
+    "points": 3,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence frameshift_variant (impact HIGH)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-4",
+    "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+   },
+   {
+    "points": 1,
+    "rule_id": "R-EVID-1",
+    "text": "CIViC prognostic evidence level D [EID9004]"
+   },
+   {
+    "points": 1,
+    "rule_id": "R-EVID-2",
+    "text": "Evidence disease context matches the sample tumor type"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+ },
+ "candidate_level": "CANDIDATE",
+ "case_code": "CASE-DEMO-001",
+ "chrom": "chrS2",
+ "clinvar": null,
+ "cohort": {
+  "cohort_build": "SYNTHETIC-MINI-1",
+  "gene": "SYNG3",
+  "gene_frequency": 0.1,
+  "n_gene_mutated": 5,
+  "n_profiled": 50,
+  "n_protein_change": null,
+  "protein_change": null,
+  "protein_change_frequency": null,
+  "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+  "study_id": "synthetic_demo_study",
+  "study_name": "Synthetic demo cohort (fictional)"
+ },
+ "consequence": "frameshift_variant",
+ "depth": 65,
+ "evidence": [
+  {
+   "assertion": "BETTER_OUTCOME",
+   "direction": "SUPPORTS",
+   "disease_context": "Synthetic carcinoma (demo)",
+   "evidence_category": "PROGNOSTIC",
+   "evidence_level": "D",
+   "evidence_type": "PROGNOSTIC",
+   "parser_version": "1.0.0",
+   "payload": {
+    "citation": "SYNTHETIC-CITATION-4",
+    "doid": "SYNTHETIC:0001",
+    "gene": "SYNG3",
+    "variant_id": "3",
+    "variant_name": "P31fs",
+    "variant_origin": "SOMATIC"
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": null,
+   "review_status": null,
+   "significance": "BETTER_OUTCOME",
+   "source": "CIViC",
+   "source_record_id": "EID9004",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": "synthetic://civic-fixture/evidence/9004",
+   "statement": "SYNTHETIC FIXTURE - fictitious record for software testing only; not real evidence.",
+   "therapy": null
+  }
+ ],
+ "evidence_count": 1,
+ "filter_reasons": [],
+ "filter_status": "PASS",
+ "gene_symbol": "SYNG3",
+ "genotype": "0/1",
+ "gnomad_af": null,
+ "hgvs_c": "c.92dup",
+ "hgvs_p": "p.Asp32ArgfsTer8",
+ "id": "4df32329-584d-5599-a0ae-889de5df558b",
+ "impact": "HIGH",
+ "key": "SYNTHETIC-MINI-1:chrS2:937:G:GC",
+ "normal": null,
+ "normalization_changed": true,
+ "notes": [],
+ "original": {
+  "alt": "CC",
+  "alt_index": 0,
+  "chrom": "chrS2",
+  "id": null,
+  "line": 27,
+  "n_alts": 1,
+  "pos": 941,
+  "ref": "C"
+ },
+ "points": 5,
+ "pos": 937,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "G",
+ "ref_depth": 46,
+ "review_status": "PENDING_REVIEW",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-001",
+ "synthetic": true,
+ "tier_hint": "III-hint",
+ "vaf": 0.2923076923076923,
+ "variant_class": "INS"
+}

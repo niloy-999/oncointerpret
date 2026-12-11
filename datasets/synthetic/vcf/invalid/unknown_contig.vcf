@@ -1,0 +1,13 @@
+##fileformat=VCFv4.2
+##source=synthetic-generator (SYNTHETIC DATA - fictional)
+##reference=SYNTHETIC-MINI-1
+##contig=<ID=chrS1,length=9000,assembly=SYNTHETIC-MINI-1>
+##contig=<ID=chrS2,length=12000,assembly=SYNTHETIC-MINI-1>
+##FILTER=<ID=PASS,Description="All filters passed">
+##FILTER=<ID=LowQual,Description="Low quality (synthetic)">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE-TUMOR-001
+chrUnknown	1020	.	G	A	100	PASS	.	GT:AD:DP	0/1:33,11:44

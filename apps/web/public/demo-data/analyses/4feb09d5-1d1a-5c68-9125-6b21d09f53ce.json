@@ -1,0 +1,273 @@
+{
+ "case_code": "CASE-DEMO-001",
+ "case_id": "9774430f-31ef-5cea-a542-095e63b9dbf0",
+ "config_snapshot_sha256": "de5770f5078ce096e2d500b564361bccb3fcd6544474145f3194c42992494ede",
+ "created_at": "2026-12-09T10:59:49+00:00",
+ "current_stage": "COMPLETED",
+ "duration_seconds": 0.186,
+ "error": null,
+ "error_code": null,
+ "finished_at": "2026-12-09T10:59:51+00:00",
+ "id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+ "input": {
+  "filename": "tumor_only_001.vcf",
+  "sha256": "647ac49a67ebd6fb70f2bd42b6d40087c55f316483b429a7c06a5805c76d2f3a",
+  "size_bytes": 1613
+ },
+ "limitations": [
+  "Research use only. This output is not a diagnosis and must not be used for patient-care decisions.",
+  "Candidate prioritization is automated and rule-based; it is distinct from expert-reviewed interpretation.",
+  "Tier hints are a simplified heuristic informed by AMP/ASCO/CAP concepts; no guideline compliance is claimed.",
+  "Evidence is limited to the locally configured source snapshots listed in section 9; absence of evidence is not evidence of absence.",
+  "Only SNVs and small indels are processed. CNVs, structural variants and fusions are not detected by this pipeline.",
+  "TMB is reported only when a callable territory and inclusion policy are defined; MSI is never inferred from a small-variant VCF.",
+  "Gene-drug entries are research information from curated sources, not treatment recommendations."
+ ],
+ "n_variants": 20,
+ "pipeline_version": "0.1.0",
+ "profile_name": "default-somatic-v1",
+ "reference_build": "SYNTHETIC-MINI-1",
+ "sample_code": "SAMPLE-TUMOR-001",
+ "sample_id": "ba448187-117f-5112-8266-243d8fb2a71b",
+ "sample_type": "TUMOR",
+ "sources": [
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": "05fdc6d7a3c59567efa734836ada74daedc7e0149273d40b6dd7c2bd4adac54a",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 5,
+   "name": "ClinVar",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+   "usable": true
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": "0e443008f810b3feb641ce780a0a6a1e68c16600ceed1cdbe987531162e57efd",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 3,
+   "name": "gnomAD",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://gnomad.broadinstitute.org/policies",
+   "usable": true
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": "a7c65f02145cb29a3a0121f9b5a659df",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 5,
+   "name": "CIViC",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://civicdb.org/about",
+   "usable": true
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": null,
+   "coverage": "none",
+   "kind": "variant",
+   "n_records": 0,
+   "name": "COSMIC",
+   "reason": "COSMIC requires a licence/API access under its terms. No credential configured; source not queried.",
+   "release_version": null,
+   "retrieved_at": null,
+   "status": "LICENSE_REQUIRED",
+   "synthetic": false,
+   "terms_url": "https://cancer.sanger.ac.uk/cosmic/license",
+   "usable": false
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": null,
+   "coverage": "none",
+   "kind": "variant",
+   "n_records": 0,
+   "name": "OncoKB",
+   "reason": "OncoKB requires a licence/API access under its terms. No credential configured; source not queried.",
+   "release_version": null,
+   "retrieved_at": null,
+   "status": "LICENSE_REQUIRED",
+   "synthetic": false,
+   "terms_url": "https://www.oncokb.org/terms",
+   "usable": false
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "kind": "cohort",
+   "n_profiled": 50,
+   "name": "cBioPortal-format cohort",
+   "reason": null,
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "AVAILABLE",
+   "study_id": "synthetic_demo_study",
+   "synthetic": true,
+   "terms_url": "https://docs.cbioportal.org/user-guide/faq/#what-are-the-data-use-terms",
+   "usable": true
+  }
+ ],
+ "stages": [
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "INGESTED",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-ingest",
+   "tool_version": "0.1.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0005,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "VALIDATING",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-vcf-validator",
+   "tool_version": "0.1.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0006,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "NORMALIZING",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-normalizer",
+   "tool_version": "1.0.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0012,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "ANNOTATING",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-genemodel",
+   "tool_version": "1.0.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0013,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "EVIDENCE_AGGREGATION",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-evidence",
+   "tool_version": "1.0.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "BIOMARKER_ANALYSIS",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-biomarkers",
+   "tool_version": "0.1.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0003,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "PRIORITIZATION",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-rules",
+   "tool_version": "oncointerpret-rules-1.0.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.1817,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "REPORTING",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-reports",
+   "tool_version": "0.1.0"
+  }
+ ],
+ "started_at": "2026-12-09T10:59:51+00:00",
+ "status": "COMPLETED",
+ "summary": {
+  "by_candidate_level": {
+   "CANDIDATE": 5,
+   "CANDIDATE_HIGH": 2,
+   "FILTERED_TECHNICAL": 3,
+   "INSUFFICIENT_EVIDENCE": 3,
+   "LOW_PRIORITY": 7
+  },
+  "by_consequence": {
+   "5_prime_UTR_variant": 1,
+   "frameshift_variant": 2,
+   "inframe_deletion": 1,
+   "intergenic_variant": 1,
+   "intron_variant": 2,
+   "missense_variant": 8,
+   "splice_donor_variant": 1,
+   "splice_region_variant": 1,
+   "stop_gained": 1,
+   "synonymous_variant": 2
+  },
+  "by_filter_status": {
+   "FILTERED": 3,
+   "PASS": 17
+  },
+  "n_annotated": 20,
+  "n_skipped": 0,
+  "n_variants": 20,
+  "n_with_any_evidence": 7,
+  "top_candidate_keys": [
+   "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+   "SYNTHETIC-MINI-1:chrS1:1529:G:A",
+   "SYNTHETIC-MINI-1:chrS2:937:G:GC",
+   "SYNTHETIC-MINI-1:chrS1:5977:C:T",
+   "SYNTHETIC-MINI-1:chrS1:1202:T:C",
+   "SYNTHETIC-MINI-1:chrS1:5517:CT:C",
+   "SYNTHETIC-MINI-1:chrS2:1458:C:T"
+  ],
+  "variants_with_evidence_by_source": {
+   "CIViC": 4,
+   "ClinVar": 5,
+   "gnomAD": 3
+  }
+ },
+ "synthetic": true,
+ "validation": {
+  "issues": [],
+  "n_records": 19,
+  "status": "VALID"
+ }
+}

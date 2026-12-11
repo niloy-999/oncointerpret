@@ -1,0 +1,5 @@
+type_of_cancer: synthetic
+cancer_study_identifier: synthetic_demo_study
+name: Synthetic demo cohort (fictional)
+description: SYNTHETIC fixture cohort of 50 fictional samples
+reference_genome: SYNTHETIC-MINI-1

@@ -1,0 +1,37 @@
+{
+ "items": [
+  {
+   "attempts": 1,
+   "case_code": "CASE-DEMO-001",
+   "created_at": "2026-12-09T10:59:49+00:00",
+   "error_code": null,
+   "finished_at": "2026-12-09T10:59:51+00:00",
+   "id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+   "stage": "COMPLETED",
+   "status": "COMPLETED"
+  },
+  {
+   "attempts": 1,
+   "case_code": "CASE-DEMO-003",
+   "created_at": "2026-12-09T11:01:19+00:00",
+   "error_code": "VALIDATION_FAILED",
+   "finished_at": "2026-12-09T11:01:21+00:00",
+   "id": "a7a4b03c-6976-58b8-b793-0e0cb0fa7d4d",
+   "stage": "VALIDATING",
+   "status": "FAILED"
+  },
+  {
+   "attempts": 1,
+   "case_code": "CASE-DEMO-002",
+   "created_at": "2026-12-09T11:02:49+00:00",
+   "error_code": null,
+   "finished_at": "2026-12-09T11:02:51+00:00",
+   "id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+   "stage": "COMPLETED",
+   "status": "COMPLETED"
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 3
+}

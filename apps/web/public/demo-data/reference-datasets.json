@@ -1,0 +1,67 @@
+{
+ "items": [
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "id": "e58af2a9-3b00-52ca-86df-6789a158858d",
+   "kind": "REFERENCE_GENOME",
+   "license": "CC0-1.0 (fictional)",
+   "name": "synthetic_mini.fa",
+   "status": "AVAILABLE",
+   "synthetic": true,
+   "version": "SYNTHETIC-FIXTURE-1"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "id": "72dddaee-ac5c-5ac3-ba07-c85c6fc6c5d9",
+   "kind": "GENE_MODEL",
+   "license": "CC0-1.0 (fictional)",
+   "name": "synthetic_genes.gff3",
+   "status": "AVAILABLE",
+   "synthetic": true,
+   "version": "SYNTHETIC-FIXTURE-1"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "id": "9a16fef9-2aed-5863-abfa-78c452dfdda6",
+   "kind": "EVIDENCE_SNAPSHOT",
+   "license": "CC0-1.0 (fictional)",
+   "name": "clinvar_synthetic.vcf",
+   "status": "AVAILABLE",
+   "synthetic": true,
+   "version": "SYNTHETIC-FIXTURE-1"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "id": "30d6047b-2409-5b96-b65d-cb824072b582",
+   "kind": "EVIDENCE_SNAPSHOT",
+   "license": "CC0-1.0 (fictional)",
+   "name": "gnomad_synthetic.vcf",
+   "status": "AVAILABLE",
+   "synthetic": true,
+   "version": "SYNTHETIC-FIXTURE-1"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "id": "e3661c4d-1c53-586a-9d15-4de571a3a9f4",
+   "kind": "EVIDENCE_SNAPSHOT",
+   "license": "CC0-1.0 (fictional)",
+   "name": "civic (synthetic)",
+   "status": "AVAILABLE",
+   "synthetic": true,
+   "version": "SYNTHETIC-FIXTURE-1"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "id": "501cd277-f555-553b-94ad-645c7d41cdd5",
+   "kind": "COHORT",
+   "license": "CC0-1.0 (fictional)",
+   "name": "synthetic_demo_study",
+   "status": "AVAILABLE",
+   "synthetic": true,
+   "version": "SYNTHETIC-FIXTURE-1"
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 6
+}

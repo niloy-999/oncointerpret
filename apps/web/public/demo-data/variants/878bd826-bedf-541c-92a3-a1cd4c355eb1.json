@@ -1,0 +1,174 @@
+{
+ "alt": "A",
+ "alt_depth": 39,
+ "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+ "annotations": [
+  {
+   "amino_acids": "D/N",
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": "Gat/Aat",
+   "consequence": "missense_variant",
+   "consequences": [
+    "missense_variant"
+   ],
+   "exon": "1/2",
+   "gene_id": "SYNG0003",
+   "gene_symbol": "SYNG3",
+   "hgvs_c": "c.133G>A",
+   "hgvs_p": "p.Asp45Asn",
+   "impact": "MODERATE",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "missense_variant",
+   "notes": [],
+   "protein_position": 45,
+   "strand": "+",
+   "transcript_id": "SYNT0003.1"
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "EVIDENCE_AVAILABLE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "COMMON",
+  "reasons": [
+   {
+    "points": 2,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence missense_variant (impact MODERATE)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-1",
+    "text": "Common in population snapshot (AF 0.21 > 0.05); low priority as a somatic candidate"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-CV-2",
+    "text": "ClinVar Benign (criteria provided, single submitter) [SYN0004]"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+ },
+ "candidate_level": "LOW_PRIORITY",
+ "case_code": "CASE-DEMO-002",
+ "chrom": "chrS2",
+ "clinvar": "Benign",
+ "cohort": {
+  "cohort_build": "SYNTHETIC-MINI-1",
+  "gene": "SYNG3",
+  "gene_frequency": 0.1,
+  "n_gene_mutated": 5,
+  "n_profiled": 50,
+  "n_protein_change": 0,
+  "protein_change": "p.D45N",
+  "protein_change_frequency": 0.0,
+  "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+  "study_id": "synthetic_demo_study",
+  "study_name": "Synthetic demo cohort (fictional)"
+ },
+ "consequence": "missense_variant",
+ "depth": 80,
+ "evidence": [
+  {
+   "assertion": "Benign",
+   "direction": null,
+   "disease_context": "not specified",
+   "evidence_category": "CLINICAL_SIGNIFICANCE",
+   "evidence_level": null,
+   "evidence_type": "GERMLINE_CLASSIFICATION",
+   "parser_version": "1.0.0",
+   "payload": {
+    "allele_id": "9000004",
+    "clnrevstat_raw": "criteria_provided,_single_submitter",
+    "clnsig_raw": "Benign",
+    "gene_info": "SYNG3:3"
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": 1,
+   "review_status": "criteria provided, single submitter",
+   "significance": null,
+   "source": "ClinVar",
+   "source_record_id": "SYN0004",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": null,
+   "statement": "ClinVar Benign (criteria provided, single submitter)",
+   "therapy": null
+  },
+  {
+   "assertion": "AF=0.21 (AC=31500/AN=150000)",
+   "direction": null,
+   "disease_context": null,
+   "evidence_category": "POPULATION_FREQUENCY",
+   "evidence_level": null,
+   "evidence_type": "ALLELE_FREQUENCY",
+   "parser_version": "1.0.0",
+   "payload": {
+    "ac": 31500.0,
+    "af": 0.21,
+    "an": 150000.0,
+    "grpmax": 0.25,
+    "hom": 3000.0
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": null,
+   "review_status": null,
+   "significance": null,
+   "source": "gnomAD",
+   "source_record_id": "SYNTHETIC-MINI-1:chrS2:982:G:A",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": null,
+   "statement": "Population allele frequency (not a clinical classification)",
+   "therapy": null
+  }
+ ],
+ "evidence_count": 2,
+ "filter_reasons": [],
+ "filter_status": "PASS",
+ "gene_symbol": "SYNG3",
+ "genotype": "0/1",
+ "gnomad_af": 0.21,
+ "hgvs_c": "c.133G>A",
+ "hgvs_p": "p.Asp45Asn",
+ "id": "878bd826-bedf-541c-92a3-a1cd4c355eb1",
+ "impact": "MODERATE",
+ "key": "SYNTHETIC-MINI-1:chrS2:982:G:A",
+ "normal": {
+  "alt_depth": 44,
+  "alt_detected": true,
+  "depth": 89,
+  "evaluable": true,
+  "genotype": "0/1",
+  "sample": "SAMPLE-NORMAL-002",
+  "vaf": 0.4943820224719101
+ },
+ "normalization_changed": false,
+ "notes": [],
+ "original": {
+  "alt": "A",
+  "alt_index": 0,
+  "chrom": "chrS2",
+  "id": null,
+  "line": 18,
+  "n_alts": 1,
+  "pos": 982,
+  "ref": "G"
+ },
+ "points": 2,
+ "pos": 982,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "G",
+ "ref_depth": 41,
+ "review_status": "PENDING_REVIEW",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-002",
+ "synthetic": true,
+ "tier_hint": "IV-hint",
+ "vaf": 0.4875,
+ "variant_class": "SNV"
+}

@@ -1,0 +1,140 @@
+{
+ "alt": "T",
+ "alt_depth": 21,
+ "analysis_id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+ "annotations": [
+  {
+   "amino_acids": "P/L",
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": "cCg/cTg",
+   "consequence": "missense_variant",
+   "consequences": [
+    "missense_variant"
+   ],
+   "exon": "2/2",
+   "gene_id": "SYNG0003",
+   "gene_symbol": "SYNG3",
+   "hgvs_c": "c.209C>T",
+   "hgvs_p": "p.Pro70Leu",
+   "impact": "MODERATE",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "missense_variant",
+   "notes": [],
+   "protein_position": 70,
+   "strand": "+",
+   "transcript_id": "SYNT0003.1"
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "EVIDENCE_AVAILABLE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "NOT_ASSESSED",
+  "reasons": [
+   {
+    "points": 2,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence missense_variant (impact MODERATE)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-4",
+    "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+   },
+   {
+    "points": 1,
+    "rule_id": "R-CV-3",
+    "text": "ClinVar conflicting classifications [SYN0005]"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+ },
+ "candidate_level": "CANDIDATE",
+ "case_code": "CASE-DEMO-001",
+ "chrom": "chrS2",
+ "clinvar": "Conflicting classifications of pathogenicity",
+ "cohort": {
+  "cohort_build": "SYNTHETIC-MINI-1",
+  "gene": "SYNG3",
+  "gene_frequency": 0.1,
+  "n_gene_mutated": 5,
+  "n_profiled": 50,
+  "n_protein_change": 5,
+  "protein_change": "p.P70L",
+  "protein_change_frequency": 0.1,
+  "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+  "study_id": "synthetic_demo_study",
+  "study_name": "Synthetic demo cohort (fictional)"
+ },
+ "consequence": "missense_variant",
+ "depth": 65,
+ "evidence": [
+  {
+   "assertion": "Conflicting classifications of pathogenicity",
+   "direction": null,
+   "disease_context": "Synthetic disorder B",
+   "evidence_category": "CLINICAL_SIGNIFICANCE",
+   "evidence_level": null,
+   "evidence_type": "GERMLINE_CLASSIFICATION",
+   "parser_version": "1.0.0",
+   "payload": {
+    "allele_id": "9000005",
+    "clnrevstat_raw": "criteria_provided,_conflicting_classifications",
+    "clnsig_raw": "Conflicting_classifications_of_pathogenicity",
+    "gene_info": "SYNG3:3"
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": 1,
+   "review_status": "criteria provided, conflicting classifications",
+   "significance": null,
+   "source": "ClinVar",
+   "source_record_id": "SYN0005",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": null,
+   "statement": "ClinVar Conflicting classifications of pathogenicity (criteria provided, conflicting classifications)",
+   "therapy": null
+  }
+ ],
+ "evidence_count": 1,
+ "filter_reasons": [],
+ "filter_status": "PASS",
+ "gene_symbol": "SYNG3",
+ "genotype": "0/1",
+ "gnomad_af": null,
+ "hgvs_c": "c.209C>T",
+ "hgvs_p": "p.Pro70Leu",
+ "id": "0e0b787d-3329-5a8b-b731-2efbe999f0f5",
+ "impact": "MODERATE",
+ "key": "SYNTHETIC-MINI-1:chrS2:1458:C:T",
+ "normal": null,
+ "normalization_changed": false,
+ "notes": [],
+ "original": {
+  "alt": "T",
+  "alt_index": 0,
+  "chrom": "chrS2",
+  "id": null,
+  "line": 30,
+  "n_alts": 1,
+  "pos": 1458,
+  "ref": "C"
+ },
+ "points": 3,
+ "pos": 1458,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "C",
+ "ref_depth": 44,
+ "review_status": "PENDING_REVIEW",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-001",
+ "synthetic": true,
+ "tier_hint": "III-hint",
+ "vaf": 0.3230769230769231,
+ "variant_class": "SNV"
+}

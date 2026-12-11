@@ -1,0 +1,67 @@
+{
+ "items": [
+  {
+   "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+   "case_code": "CASE-DEMO-002",
+   "created_at": "2026-12-09T11:02:51+00:00",
+   "created_by": "Demo Analyst",
+   "filename": "report.json",
+   "format": "json",
+   "id": "fe93e652-9cc7-590d-ac5a-c872f324aca9",
+   "sample_code": "SAMPLE-TUMOR-002",
+   "sha256": "ffe4c0bd1eb51dfb21c8b1a6f567b0d19b77016a4d52671495171462bf9a1b79",
+   "size_bytes": 56319
+  },
+  {
+   "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+   "case_code": "CASE-DEMO-002",
+   "created_at": "2026-12-09T11:02:51+00:00",
+   "created_by": "Demo Analyst",
+   "filename": "variants.csv",
+   "format": "csv",
+   "id": "ecd0a5ad-1a55-5044-bb18-8ee6aab8d1af",
+   "sample_code": "SAMPLE-TUMOR-002",
+   "sha256": "6d6a617c225668b762f066da6e47d2d0ec36702b70459273a0771f7df4cca5e5",
+   "size_bytes": 1283
+  },
+  {
+   "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+   "case_code": "CASE-DEMO-002",
+   "created_at": "2026-12-09T11:02:51+00:00",
+   "created_by": "Demo Analyst",
+   "filename": "variants.tsv",
+   "format": "tsv",
+   "id": "3b5b401a-82ed-5f90-b0c6-d08f7c6e7c83",
+   "sample_code": "SAMPLE-TUMOR-002",
+   "sha256": "6c51d8403fb7e7aed08c376c59a4d6a7c4cfd51acb706e777394ab682f4adef2",
+   "size_bytes": 1283
+  },
+  {
+   "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+   "case_code": "CASE-DEMO-002",
+   "created_at": "2026-12-09T11:02:51+00:00",
+   "created_by": "Demo Analyst",
+   "filename": "report.html",
+   "format": "html",
+   "id": "3d56f100-5f96-5423-a793-1f45ebda1cfc",
+   "sample_code": "SAMPLE-TUMOR-002",
+   "sha256": "a7dc554c67a5657bd8471017328ca5ad4b0a6c499afdc30bd88488fccae32803",
+   "size_bytes": 12651
+  },
+  {
+   "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+   "case_code": "CASE-DEMO-002",
+   "created_at": "2026-12-09T11:02:51+00:00",
+   "created_by": "Demo Analyst",
+   "filename": "report.pdf",
+   "format": "pdf",
+   "id": "90e71d99-1e89-5259-a49b-d7079e6b691b",
+   "sample_code": "SAMPLE-TUMOR-002",
+   "sha256": "6f9ed58a7cb2e640a15b591468e7dd8cf1979719ac1e54093ee390a0aad9b48b",
+   "size_bytes": 12157
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 5
+}

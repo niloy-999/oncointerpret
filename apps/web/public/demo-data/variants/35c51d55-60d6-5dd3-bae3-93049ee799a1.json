@@ -1,0 +1,265 @@
+{
+ "alt": "A",
+ "alt_depth": 40,
+ "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+ "annotations": [
+  {
+   "amino_acids": "R/Q",
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": "cGg/cAg",
+   "consequence": "missense_variant",
+   "consequences": [
+    "missense_variant"
+   ],
+   "exon": "1/4",
+   "gene_id": "SYNG0001",
+   "gene_symbol": "SYNG1",
+   "hgvs_c": "c.119G>A",
+   "hgvs_p": "p.Arg40Gln",
+   "impact": "MODERATE",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "missense_variant",
+   "notes": [],
+   "protein_position": 40,
+   "strand": "+",
+   "transcript_id": "SYNT0001.1"
+  },
+  {
+   "amino_acids": null,
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": null,
+   "consequence": "downstream_gene_variant",
+   "consequences": [
+    "downstream_gene_variant"
+   ],
+   "exon": null,
+   "gene_id": "SYNG0002",
+   "gene_symbol": "SYNG2",
+   "hgvs_c": null,
+   "hgvs_p": null,
+   "impact": "MODIFIER",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "downstream_gene_variant",
+   "notes": [
+    "distance=3831"
+   ],
+   "protein_position": null,
+   "strand": "-",
+   "transcript_id": "SYNT0002.1"
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "EVIDENCE_AVAILABLE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "RARE",
+  "reasons": [
+   {
+    "points": 2,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence missense_variant (impact MODERATE)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-3",
+    "text": "Present in population snapshot (AF 2e-05)"
+   },
+   {
+    "points": 2,
+    "rule_id": "R-CV-1",
+    "text": "ClinVar Pathogenic (criteria provided, multiple submitters, no conflicts) [SYN0001]"
+   },
+   {
+    "points": 3,
+    "rule_id": "R-EVID-1",
+    "text": "CIViC therapeutic association evidence level B [EID9001]"
+   },
+   {
+    "points": 1,
+    "rule_id": "R-EVID-2",
+    "text": "Evidence disease context matches the sample tumor type"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+ },
+ "candidate_level": "CANDIDATE_HIGH",
+ "case_code": "CASE-DEMO-002",
+ "chrom": "chrS1",
+ "clinvar": "Pathogenic",
+ "cohort": {
+  "cohort_build": "SYNTHETIC-MINI-1",
+  "gene": "SYNG1",
+  "gene_frequency": 0.28,
+  "n_gene_mutated": 14,
+  "n_profiled": 50,
+  "n_protein_change": 6,
+  "protein_change": "p.R40Q",
+  "protein_change_frequency": 0.12,
+  "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+  "study_id": "synthetic_demo_study",
+  "study_name": "Synthetic demo cohort (fictional)"
+ },
+ "consequence": "missense_variant",
+ "depth": 100,
+ "evidence": [
+  {
+   "assertion": "Pathogenic",
+   "direction": null,
+   "disease_context": "Synthetic disorder A",
+   "evidence_category": "CLINICAL_SIGNIFICANCE",
+   "evidence_level": null,
+   "evidence_type": "GERMLINE_CLASSIFICATION",
+   "parser_version": "1.0.0",
+   "payload": {
+    "allele_id": "9000001",
+    "clnrevstat_raw": "criteria_provided,_multiple_submitters,_no_conflicts",
+    "clnsig_raw": "Pathogenic",
+    "gene_info": "SYNG1:1"
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": 2,
+   "review_status": "criteria provided, multiple submitters, no conflicts",
+   "significance": null,
+   "source": "ClinVar",
+   "source_record_id": "SYN0001",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": null,
+   "statement": "ClinVar Pathogenic (criteria provided, multiple submitters, no conflicts)",
+   "therapy": null
+  },
+  {
+   "assertion": "AF=2e-05 (AC=3/AN=150000)",
+   "direction": null,
+   "disease_context": null,
+   "evidence_category": "POPULATION_FREQUENCY",
+   "evidence_level": null,
+   "evidence_type": "ALLELE_FREQUENCY",
+   "parser_version": "1.0.0",
+   "payload": {
+    "ac": 3.0,
+    "af": 2e-05,
+    "an": 150000.0,
+    "grpmax": 4e-05,
+    "hom": 0.0
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": null,
+   "review_status": null,
+   "significance": null,
+   "source": "gnomAD",
+   "source_record_id": "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": null,
+   "statement": "Population allele frequency (not a clinical classification)",
+   "therapy": null
+  },
+  {
+   "assertion": "SENSITIVITYRESPONSE",
+   "direction": "SUPPORTS",
+   "disease_context": "Synthetic carcinoma (demo)",
+   "evidence_category": "THERAPEUTIC_ASSOCIATION",
+   "evidence_level": "B",
+   "evidence_type": "PREDICTIVE",
+   "parser_version": "1.0.0",
+   "payload": {
+    "citation": "SYNTHETIC-CITATION-1",
+    "doid": "SYNTHETIC:0001",
+    "gene": "SYNG1",
+    "variant_id": "1",
+    "variant_name": "R40Q",
+    "variant_origin": "SOMATIC"
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": null,
+   "review_status": null,
+   "significance": "SENSITIVITYRESPONSE",
+   "source": "CIViC",
+   "source_record_id": "EID9001",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": "synthetic://civic-fixture/evidence/9001",
+   "statement": "SYNTHETIC FIXTURE - fictitious record for software testing only; not real evidence.",
+   "therapy": "DEMO-THERAPY-A"
+  },
+  {
+   "assertion": "POOR_OUTCOME",
+   "direction": "SUPPORTS",
+   "disease_context": "Synthetic carcinoma (demo)",
+   "evidence_category": "PROGNOSTIC",
+   "evidence_level": "C",
+   "evidence_type": "PROGNOSTIC",
+   "parser_version": "1.0.0",
+   "payload": {
+    "citation": "SYNTHETIC-CITATION-2",
+    "doid": "SYNTHETIC:0001",
+    "gene": "SYNG1",
+    "variant_id": "1",
+    "variant_name": "R40Q",
+    "variant_origin": "SOMATIC"
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": null,
+   "review_status": null,
+   "significance": "POOR_OUTCOME",
+   "source": "CIViC",
+   "source_record_id": "EID9002",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": "synthetic://civic-fixture/evidence/9002",
+   "statement": "SYNTHETIC FIXTURE - fictitious record for software testing only; not real evidence.",
+   "therapy": null
+  }
+ ],
+ "evidence_count": 4,
+ "filter_reasons": [],
+ "filter_status": "PASS",
+ "gene_symbol": "SYNG1",
+ "genotype": "0/1",
+ "gnomad_af": 2e-05,
+ "hgvs_c": "c.119G>A",
+ "hgvs_p": "p.Arg40Gln",
+ "id": "35c51d55-60d6-5dd3-bae3-93049ee799a1",
+ "impact": "MODERATE",
+ "key": "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+ "normal": {
+  "alt_depth": 0,
+  "alt_detected": false,
+  "depth": 60,
+  "evaluable": true,
+  "genotype": "0/0",
+  "sample": "SAMPLE-NORMAL-002",
+  "vaf": 0.0
+ },
+ "normalization_changed": false,
+ "notes": [],
+ "original": {
+  "alt": "A",
+  "alt_index": 0,
+  "chrom": "chrS1",
+  "id": null,
+  "line": 13,
+  "n_alts": 1,
+  "pos": 1169,
+  "ref": "G"
+ },
+ "points": 8,
+ "pos": 1169,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "G",
+ "ref_depth": 60,
+ "review_status": "PENDING_REVIEW",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-002",
+ "synthetic": true,
+ "tier_hint": "I-hint",
+ "vaf": 0.4,
+ "variant_class": "SNV"
+}

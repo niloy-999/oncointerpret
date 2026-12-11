@@ -1,0 +1,141 @@
+{
+ "alt": "T",
+ "alt_depth": 12,
+ "analysis_id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+ "annotations": [
+  {
+   "amino_acids": "D/V",
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": "gAc/gTc",
+   "consequence": "missense_variant",
+   "consequences": [
+    "missense_variant"
+   ],
+   "exon": "2/4",
+   "gene_id": "SYNG0001",
+   "gene_symbol": "SYNG1",
+   "hgvs_c": "c.269A>T",
+   "hgvs_p": "p.Asp90Val",
+   "impact": "MODERATE",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "missense_variant",
+   "notes": [],
+   "protein_position": 90,
+   "strand": "+",
+   "transcript_id": "SYNT0001.1"
+  },
+  {
+   "amino_acids": null,
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": null,
+   "consequence": "downstream_gene_variant",
+   "consequences": [
+    "downstream_gene_variant"
+   ],
+   "exon": null,
+   "gene_id": "SYNG0002",
+   "gene_symbol": "SYNG2",
+   "hgvs_c": null,
+   "hgvs_p": null,
+   "impact": "MODIFIER",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "downstream_gene_variant",
+   "notes": [
+    "distance=3382"
+   ],
+   "protein_position": null,
+   "strand": "-",
+   "transcript_id": "SYNT0002.1"
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "NO_EXTERNAL_EVIDENCE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "NOT_ASSESSED",
+  "reasons": [
+   {
+    "points": 2,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence missense_variant (impact MODERATE)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-4",
+    "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-INS-1",
+    "text": "Potentially protein-altering but no supporting external evidence; insufficient evidence to prioritize"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+ },
+ "candidate_level": "INSUFFICIENT_EVIDENCE",
+ "case_code": "CASE-DEMO-001",
+ "chrom": "chrS1",
+ "clinvar": null,
+ "cohort": {
+  "cohort_build": "SYNTHETIC-MINI-1",
+  "gene": "SYNG1",
+  "gene_frequency": 0.28,
+  "n_gene_mutated": 14,
+  "n_profiled": 50,
+  "n_protein_change": 0,
+  "protein_change": "p.D90V",
+  "protein_change_frequency": 0.0,
+  "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+  "study_id": "synthetic_demo_study",
+  "study_name": "Synthetic demo cohort (fictional)"
+ },
+ "consequence": "missense_variant",
+ "depth": 82,
+ "evidence": [],
+ "evidence_count": 0,
+ "filter_reasons": [],
+ "filter_status": "PASS",
+ "gene_symbol": "SYNG1",
+ "genotype": "0/1/2",
+ "gnomad_af": null,
+ "hgvs_c": "c.269A>T",
+ "hgvs_p": "p.Asp90Val",
+ "id": "747afe1c-0c6b-5655-95da-e7ac7647fa37",
+ "impact": "MODERATE",
+ "key": "SYNTHETIC-MINI-1:chrS1:1618:A:T",
+ "normal": null,
+ "normalization_changed": false,
+ "notes": [],
+ "original": {
+  "alt": "T",
+  "alt_index": 1,
+  "chrom": "chrS1",
+  "id": null,
+  "line": 21,
+  "n_alts": 2,
+  "pos": 1618,
+  "ref": "A"
+ },
+ "points": 2,
+ "pos": 1618,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "A",
+ "ref_depth": 50,
+ "review_status": "PENDING_REVIEW",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-001",
+ "synthetic": true,
+ "tier_hint": "III-hint",
+ "vaf": 0.14634146341463414,
+ "variant_class": "SNV"
+}

@@ -1,0 +1,47 @@
+{
+ "items": [
+  {
+   "email": "demo.analyst@example.org",
+   "full_name": "Demo Analyst",
+   "id": "c1ddd980-7eba-5f15-93f9-50a6dfb961d6",
+   "is_active": true,
+   "last_login_at": null,
+   "roles": [
+    "admin"
+   ]
+  },
+  {
+   "email": "demo.reviewer@example.org",
+   "full_name": "Demo Reviewer",
+   "id": "6eb19602-a052-56fb-a1d1-72042458bd70",
+   "is_active": true,
+   "last_login_at": null,
+   "roles": [
+    "reviewer"
+   ]
+  },
+  {
+   "email": "demo.viewer@example.org",
+   "full_name": "Demo Viewer",
+   "id": "616c54ec-f511-5f4e-ac55-eb9d9b96d2d2",
+   "is_active": true,
+   "last_login_at": null,
+   "roles": [
+    "viewer"
+   ]
+  },
+  {
+   "email": "demo.pipeline.analyst@example.org",
+   "full_name": "Demo Pipeline Analyst",
+   "id": "6ac3f86e-ac39-5970-bd7a-1f52cae36129",
+   "is_active": true,
+   "last_login_at": null,
+   "roles": [
+    "analyst"
+   ]
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 4
+}

@@ -1,0 +1,15 @@
+# Copy to datasets/manifests/<name>.yaml for every dataset you load. Record it BEFORE use.
+dataset: ""                 # human name, e.g. clinvar-grch38
+provider: ""                # e.g. NCBI ClinVar
+version: ""                 # release / date / accession
+assembly: ""                # GRCh38 | GRCh37 | ...
+download_url: ""
+download_date: ""           # ISO 8601
+sha256: ""                  # of the file you actually use (after any decompression/subsetting)
+license: ""                 # link + short summary; confirm redistribution is NOT implied
+terms_url: ""
+subset: ""                  # how it was restricted (regions/BED, tool + version), or "full"
+coverage: ""                # full | subset   (controls how absence is interpreted)
+intended_use: ""            # research only
+known_limitations: ""
+contains_personal_data: false   # must be false for anything committed to git

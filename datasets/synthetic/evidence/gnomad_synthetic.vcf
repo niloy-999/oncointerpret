@@ -1,0 +1,15 @@
+##fileformat=VCFv4.2
+##source=gnomAD-format SYNTHETIC FIXTURE (fictional frequencies)
+##fileDate=2026-01-01
+##reference=SYNTHETIC-MINI-1
+##INFO=<ID=AF,Number=A,Type=Float,Description="Alt allele frequency">
+##INFO=<ID=AC,Number=A,Type=Integer,Description="Alt allele count">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Total alleles">
+##INFO=<ID=nhomalt,Number=A,Type=Integer,Description="Homozygotes">
+##INFO=<ID=AF_grpmax,Number=A,Type=Float,Description="Max group AF">
+##contig=<ID=chrS1,length=9000>
+##contig=<ID=chrS2,length=12000>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chrS1	1110	.	G	A	.	.	AF=0.12;AC=18000;AN=150000;nhomalt=1200;AF_grpmax=0.15
+chrS1	1169	.	G	A	.	.	AF=2e-05;AC=3;AN=150000;nhomalt=0;AF_grpmax=4e-05
+chrS2	982	.	G	A	.	.	AF=0.21;AC=31500;AN=150000;nhomalt=3000;AF_grpmax=0.25

@@ -1,0 +1,163 @@
+{
+ "alt": "A",
+ "alt_depth": 50,
+ "analysis_id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+ "annotations": [
+  {
+   "amino_acids": null,
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": "ctG/ctA",
+   "consequence": "synonymous_variant",
+   "consequences": [
+    "synonymous_variant"
+   ],
+   "exon": "1/4",
+   "gene_id": "SYNG0001",
+   "gene_symbol": "SYNG1",
+   "hgvs_c": "c.60G>A",
+   "hgvs_p": "p.Leu20=",
+   "impact": "LOW",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "synonymous_variant",
+   "notes": [],
+   "protein_position": 20,
+   "strand": "+",
+   "transcript_id": "SYNT0001.1"
+  },
+  {
+   "amino_acids": null,
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": null,
+   "consequence": "downstream_gene_variant",
+   "consequences": [
+    "downstream_gene_variant"
+   ],
+   "exon": null,
+   "gene_id": "SYNG0002",
+   "gene_symbol": "SYNG2",
+   "hgvs_c": null,
+   "hgvs_p": null,
+   "impact": "MODIFIER",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "downstream_gene_variant",
+   "notes": [
+    "distance=3890"
+   ],
+   "protein_position": null,
+   "strand": "-",
+   "transcript_id": "SYNT0002.1"
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "EVIDENCE_AVAILABLE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "COMMON",
+  "reasons": [
+   {
+    "points": 0,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence synonymous_variant (impact LOW)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-1",
+    "text": "Common in population snapshot (AF 0.12 > 0.05); low priority as a somatic candidate"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+ },
+ "candidate_level": "LOW_PRIORITY",
+ "case_code": "CASE-DEMO-001",
+ "chrom": "chrS1",
+ "clinvar": null,
+ "cohort": {
+  "cohort_build": "SYNTHETIC-MINI-1",
+  "gene": "SYNG1",
+  "gene_frequency": 0.28,
+  "n_gene_mutated": 14,
+  "n_profiled": 50,
+  "n_protein_change": null,
+  "protein_change": null,
+  "protein_change_frequency": null,
+  "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+  "study_id": "synthetic_demo_study",
+  "study_name": "Synthetic demo cohort (fictional)"
+ },
+ "consequence": "synonymous_variant",
+ "depth": 100,
+ "evidence": [
+  {
+   "assertion": "AF=0.12 (AC=18000/AN=150000)",
+   "direction": null,
+   "disease_context": null,
+   "evidence_category": "POPULATION_FREQUENCY",
+   "evidence_level": null,
+   "evidence_type": "ALLELE_FREQUENCY",
+   "parser_version": "1.0.0",
+   "payload": {
+    "ac": 18000.0,
+    "af": 0.12,
+    "an": 150000.0,
+    "grpmax": 0.15,
+    "hom": 1200.0
+   },
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "review_stars": null,
+   "review_status": null,
+   "significance": null,
+   "source": "gnomAD",
+   "source_record_id": "SYNTHETIC-MINI-1:chrS1:1110:G:A",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": null,
+   "statement": "Population allele frequency (not a clinical classification)",
+   "therapy": null
+  }
+ ],
+ "evidence_count": 1,
+ "filter_reasons": [],
+ "filter_status": "PASS",
+ "gene_symbol": "SYNG1",
+ "genotype": "0/1",
+ "gnomad_af": 0.12,
+ "hgvs_c": "c.60G>A",
+ "hgvs_p": "p.Leu20=",
+ "id": "80bf0cad-daa6-57e2-83ec-be63cd33ebcc",
+ "impact": "LOW",
+ "key": "SYNTHETIC-MINI-1:chrS1:1110:G:A",
+ "normal": null,
+ "normalization_changed": false,
+ "notes": [],
+ "original": {
+  "alt": "A",
+  "alt_index": 0,
+  "chrom": "chrS1",
+  "id": null,
+  "line": 14,
+  "n_alts": 1,
+  "pos": 1110,
+  "ref": "G"
+ },
+ "points": 0,
+ "pos": 1110,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "G",
+ "ref_depth": 50,
+ "review_status": "PENDING_REVIEW",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-001",
+ "synthetic": true,
+ "tier_hint": "IV-hint",
+ "vaf": 0.5,
+ "variant_class": "SNV"
+}

@@ -1,0 +1,74 @@
+# OncoInterpret local stack. Research use only.  Usage: make setup && make up   (see README)
+# Ports are bound to 127.0.0.1 only. Secrets come from .env (never committed); `make setup` generates strong random ones.
+x-api-env: &api-env
+  ONCO_ENVIRONMENT: ${ONCO_ENVIRONMENT:-prod}
+  ONCO_DATABASE_URL: postgresql+psycopg://onco:${POSTGRES_PASSWORD:?run `make setup` to create .env}@db:5432/oncointerpret
+  ONCO_SECRET_KEY: ${ONCO_SECRET_KEY:?run `make setup` to create .env}
+  ONCO_ADMIN_EMAIL: ${ONCO_ADMIN_EMAIL:-admin@example.org}
+  ONCO_ADMIN_PASSWORD: ${ONCO_ADMIN_PASSWORD:?run `make setup` to create .env}
+  ONCO_DEMO_PASSWORD: ${ONCO_DEMO_PASSWORD:?run `make setup` to create .env}
+  ONCO_ORG_NAME: ${ONCO_ORG_NAME:-Your Organization}
+  ONCO_ORG_TAGLINE: ${ONCO_ORG_TAGLINE:-Research genomics workspace}
+  ONCO_SYNTHETIC_MODE: ${ONCO_SYNTHETIC_MODE:-true}
+  ONCO_JOB_BACKEND: rq
+  ONCO_REDIS_URL: redis://redis:6379/0
+  ONCO_STORAGE_DIR: /app/data/storage
+  ONCO_DATASETS_DIR: /app/datasets/synthetic
+  ONCO_CORS_ORIGINS: '["http://localhost:3000"]'
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: onco
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run `make setup` to create .env}
+      POSTGRES_DB: oncointerpret
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U onco -d oncointerpret"], interval: 5s, timeout: 3s, retries: 20 }
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+    restart: unless-stopped
+
+  migrate:   # one-shot: schema migrations, then bootstrap (+ synthetic demo when ONCO_SEED_ARGS=--demo)
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    image: oncointerpret-api
+    environment: *api-env
+    command: ["sh", "-c", "alembic upgrade head && python -m app.seed ${ONCO_SEED_ARGS:---demo}"]
+    volumes: [appdata:/app/data]
+    depends_on: { db: { condition: service_healthy } }
+    restart: "no"
+
+  api:
+    image: oncointerpret-api
+    environment: *api-env
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [appdata:/app/data]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  worker:
+    image: oncointerpret-api
+    environment: *api-env
+    command: ["rq", "worker", "onco", "--url", "redis://redis:6379/0"]
+    volumes: [appdata:/app/data]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./apps/web
+      args: { NEXT_PUBLIC_API_BASE_URL: "${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000/api/v1}" }
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  appdata:

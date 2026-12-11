@@ -1,0 +1,160 @@
+{
+ "case_code": "CASE-DEMO-003",
+ "case_id": "ef384762-60e5-5b00-be58-cf9e50508895",
+ "config_snapshot_sha256": "6d697e1c1d41600ab51b95dd0adad6f63f4f90c034dbf538ce2bc93cc7505c5c",
+ "created_at": "2026-12-09T11:01:19+00:00",
+ "current_stage": "VALIDATING",
+ "duration_seconds": 0.0,
+ "error": {
+  "code": "VALIDATION_FAILED",
+  "message": "VCF validation failed: E_REF_MISMATCH"
+ },
+ "error_code": "VALIDATION_FAILED",
+ "finished_at": "2026-12-09T11:01:21+00:00",
+ "id": "a7a4b03c-6976-58b8-b793-0e0cb0fa7d4d",
+ "input": {
+  "filename": "ref_mismatch.vcf",
+  "sha256": "878b337cc55d09563a1183a5d8e6c6b3da68f7c9df0555e19a407903cdc1aaec",
+  "size_bytes": 1613
+ },
+ "limitations": [
+  "Research use only. This output is not a diagnosis and must not be used for patient-care decisions.",
+  "Candidate prioritization is automated and rule-based; it is distinct from expert-reviewed interpretation.",
+  "Tier hints are a simplified heuristic informed by AMP/ASCO/CAP concepts; no guideline compliance is claimed.",
+  "Evidence is limited to the locally configured source snapshots listed in section 9; absence of evidence is not evidence of absence.",
+  "Only SNVs and small indels are processed. CNVs, structural variants and fusions are not detected by this pipeline.",
+  "TMB is reported only when a callable territory and inclusion policy are defined; MSI is never inferred from a small-variant VCF.",
+  "Gene-drug entries are research information from curated sources, not treatment recommendations."
+ ],
+ "n_variants": null,
+ "pipeline_version": "0.1.0",
+ "profile_name": "default-somatic-v1",
+ "reference_build": "SYNTHETIC-MINI-1",
+ "sample_code": "SAMPLE-TUMOR-001",
+ "sample_id": "077fb435-c12b-53a9-8e15-94768be8dbbc",
+ "sample_type": "TUMOR",
+ "sources": [],
+ "stages": [
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0,
+   "error": null,
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "INGESTED",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-ingest",
+   "tool_version": "0.1.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0004,
+   "error": {
+    "code": "VALIDATION_FAILED",
+    "details": {
+     "codes": [
+      "E_REF_MISMATCH"
+     ]
+    },
+    "message": "VCF validation failed: E_REF_MISMATCH",
+    "type": "ValidationFailed"
+   },
+   "finished_at": "2026-12-09T11:04:19+00:00",
+   "name": "VALIDATING",
+   "reused": false,
+   "started_at": "2026-12-09T11:04:19+00:00",
+   "status": "FAILED",
+   "tool": null,
+   "tool_version": null
+  },
+  {
+   "attempt": 0,
+   "duration_seconds": null,
+   "error": null,
+   "finished_at": null,
+   "name": "NORMALIZING",
+   "reused": false,
+   "started_at": null,
+   "status": "PENDING",
+   "tool": null,
+   "tool_version": null
+  },
+  {
+   "attempt": 0,
+   "duration_seconds": null,
+   "error": null,
+   "finished_at": null,
+   "name": "ANNOTATING",
+   "reused": false,
+   "started_at": null,
+   "status": "PENDING",
+   "tool": null,
+   "tool_version": null
+  },
+  {
+   "attempt": 0,
+   "duration_seconds": null,
+   "error": null,
+   "finished_at": null,
+   "name": "EVIDENCE_AGGREGATION",
+   "reused": false,
+   "started_at": null,
+   "status": "PENDING",
+   "tool": null,
+   "tool_version": null
+  },
+  {
+   "attempt": 0,
+   "duration_seconds": null,
+   "error": null,
+   "finished_at": null,
+   "name": "BIOMARKER_ANALYSIS",
+   "reused": false,
+   "started_at": null,
+   "status": "PENDING",
+   "tool": null,
+   "tool_version": null
+  },
+  {
+   "attempt": 0,
+   "duration_seconds": null,
+   "error": null,
+   "finished_at": null,
+   "name": "PRIORITIZATION",
+   "reused": false,
+   "started_at": null,
+   "status": "PENDING",
+   "tool": null,
+   "tool_version": null
+  },
+  {
+   "attempt": 0,
+   "duration_seconds": null,
+   "error": null,
+   "finished_at": null,
+   "name": "REPORTING",
+   "reused": false,
+   "started_at": null,
+   "status": "PENDING",
+   "tool": null,
+   "tool_version": null
+  }
+ ],
+ "started_at": "2026-12-09T11:01:21+00:00",
+ "status": "FAILED",
+ "summary": null,
+ "synthetic": true,
+ "validation": {
+  "issues": [
+   {
+    "code": "E_REF_MISMATCH",
+    "line": 13,
+    "message": "REF allele does not match reference at chrS1:1020 (wrong build or unsorted/edited file?)",
+    "severity": "ERROR"
+   }
+  ],
+  "n_records": 19,
+  "status": "INVALID"
+ }
+}

@@ -1,0 +1,26 @@
+[project]
+name = "oncointerpret"
+version = "0.1.0"
+description = "Cancer genomics variant interpretation workspace (research use only)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests", "apps/api/tests"]
+pythonpath = [".", "apps/api"]
+filterwarnings = ["error::ResourceWarning"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py311"
+extend-exclude = ["datasets"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B", "UP", "S101"]
+ignore = ["B008", "UP035", "UP037"]  # B008: FastAPI Depends() defaults are idiomatic
+per-file-ignores = { "**/tests/**" = ["S101"], "scripts/**" = ["S101"] }
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false

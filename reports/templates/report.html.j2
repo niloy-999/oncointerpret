@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OncoInterpret research report — {{ r.sample.sample_code }}</title>
+<style>
+body{font:14px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#111827;max-width:1100px;margin:24px auto;padding:0 16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px;border-bottom:1px solid #d1d5db;padding-bottom:4px}
+.banner{background:#fef3c7;border:1px solid #f59e0b;padding:10px 12px;border-radius:6px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{border:1px solid #d1d5db;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f3f4f6}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}.muted{color:#6b7280}.tag{display:inline-block;padding:1px 6px;border-radius:10px;background:#e5e7eb;font-size:11px}
+.syn{background:#ede9fe;color:#5b21b6}
+</style></head><body>
+<div class="banner">{{ r.notice }}</div>
+<h1>OncoInterpret research report</h1>
+<div class="muted">Run {{ r.run_id }} · generated {{ r.generated_at }} · pipeline {{ r.pipeline_version }} · rule set {{ r.rule_set_version }}</div>
+{% if r.synthetic %}<p><span class="tag syn">SYNTHETIC DEMONSTRATION DATA</span> All genes, evidence and cohort records in this report are fictional test fixtures.</p>{% endif %}
+<h2>1. Sample and assay</h2>
+<table><tr><th>Sample</th><td>{{ r.sample.sample_code }} ({{ r.sample.sample_type }})</td><th>Reference build</th><td>{{ r.reference.build }}</td></tr>
+<tr><th>Assay / panel</th><td>{{ r.sample.assay_type or 'n/a' }} / {{ r.sample.panel_name or 'n/a' }}</td><th>Callable bases</th><td>{{ r.sample.callable_bases if r.sample.callable_bases else 'not defined' }}</td></tr>
+<tr><th>Tumor type (context)</th><td>{{ r.sample.tumor_type or 'n/a' }}</td><th>Input checksum (sha256)</th><td class="mono">{{ r.input.sha256 }}</td></tr></table>
+<h2>2. Provenance</h2>
+<table><tr><th>Stage</th><th>Status</th><th>Tool</th><th>Version</th><th>Started</th><th>Finished</th></tr>
+{% for s in r.stages %}<tr><td>{{ s.name }}</td><td>{{ s.status }}</td><td>{{ s.tool }}</td><td>{{ s.tool_version }}</td><td>{{ s.started_at }}</td><td>{{ s.finished_at }}</td></tr>{% endfor %}</table>
+<h2>3. QC summary</h2>
+<p>{{ r.summary.n_variants }} variants: {{ r.summary.by_filter_status.get('PASS',0) }} passed technical filters, {{ r.summary.by_filter_status.get('FILTERED',0) }} filtered (retained and listed below). Skipped non-small-variant alleles: {{ r.summary.n_skipped }}.</p>
+<h2>4. Biomarkers</h2>
+<table><tr><th>Biomarker</th><th>Status</th><th>Value</th><th>Method</th><th>Reason / limitations</th></tr>
+{% for b in r.biomarkers %}<tr><td>{{ b.biomarker_type }}</td><td>{{ b.status }}</td><td>{% if b.value is not none %}{{ '%.2f' % b.value }} {{ b.unit or '' }}{% else %}—{% endif %}</td><td>{{ b.method }} {{ b.method_version }}</td>
+<td>{{ b.reason or '' }}{% for l in b.limitations %}<br>• {{ l }}{% endfor %}</td></tr>{% endfor %}</table>
+<h2>5. Variants (automated candidate prioritization — not expert-reviewed)</h2>
+<table><tr><th>Gene</th><th>Variant</th><th>Consequence</th><th>VAF</th><th>Depth</th><th>ClinVar</th><th>gnomAD AF</th><th>Candidate level</th><th>Tier hint</th><th>Technical filter</th><th>Review</th></tr>
+{% for v in r.variants %}<tr><td>{{ v.gene_symbol or '—' }}</td><td class="mono">{{ v.hgvs_c or v.key }}{% if v.hgvs_p %} ({{ v.hgvs_p }}){% endif %}</td><td>{{ v.consequence or '—' }}</td>
+<td>{{ '%.2f' % v.vaf if v.vaf is not none else '—' }}</td><td>{{ v.depth if v.depth is not none else '—' }}</td><td>{{ v.clinvar or '—' }}</td><td>{{ '%.3g' % v.gnomad_af if v.gnomad_af is not none else '—' }}</td>
+<td>{{ v.candidate_level }}</td><td>{{ v.tier_hint or '—' }}</td><td>{{ v.filter_status }}{% if v.filter_reasons %}: {{ v.filter_reasons|join(', ') }}{% endif %}</td><td>{{ v.review_status }}</td></tr>{% endfor %}</table>
+<h2>6. Evidence (source records)</h2>
+<table><tr><th>Variant</th><th>Source</th><th>Record</th><th>Category</th><th>Level</th><th>Disease</th><th>Assertion</th><th>Release</th><th>Retrieved</th></tr>
+{% for e in r.evidence_rows %}<tr><td class="mono">{{ e.variant }}</td><td>{{ e.source }}</td><td class="mono">{{ e.source_record_id }}</td><td>{{ e.evidence_category }}</td><td>{{ e.evidence_level or '—' }}</td><td>{{ e.disease_context or '—' }}</td><td>{{ e.assertion or '—' }}</td><td>{{ e.source_release }}</td><td>{{ e.retrieved_at }}</td></tr>{% endfor %}</table>
+<h2>7. Gene–drug evidence (research information; not a treatment recommendation)</h2>
+{% if r.gene_drug %}<table><tr><th>Gene</th><th>Alteration</th><th>Therapy (as recorded by source)</th><th>Disease</th><th>Level</th><th>Direction</th><th>Source</th></tr>
+{% for g in r.gene_drug %}<tr><td>{{ g.gene_symbol }}</td><td>{{ g.alteration or '—' }}</td><td>{{ g.therapy }}</td><td>{{ g.disease_context }}</td><td>{{ g.evidence_level }}</td><td>{{ g.direction }} / {{ g.significance }}</td><td>{{ g.source }} {{ g.source_record_id }}</td></tr>{% endfor %}</table>{% else %}<p class="muted">None found in available sources.</p>{% endif %}
+<h2>8. Reviewer notes</h2>
+{% if r.reviews %}<table><tr><th>Variant</th><th>Status</th><th>Tier/classification</th><th>Rationale</th><th>Reviewer</th><th>When</th></tr>{% for x in r.reviews %}<tr><td>{{ x.variant }}</td><td>{{ x.review_status }}</td><td>{{ x.tier or '' }} {{ x.classification or '' }}</td><td>{{ x.rationale }}</td><td>{{ x.reviewed_by }}</td><td>{{ x.reviewed_at }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No reviewer decisions recorded. All interpretations above are automated.</p>{% endif %}
+<h2>9. Data sources</h2>
+<table><tr><th>Source</th><th>Status</th><th>Release</th><th>Retrieved</th><th>Assembly</th><th>Coverage</th><th>Note</th></tr>
+{% for s in r.sources %}<tr><td>{{ s.name }}</td><td>{{ s.status }}</td><td>{{ s.release_version or '—' }}</td><td>{{ s.retrieved_at or '—' }}</td><td>{{ s.assembly or '—' }}</td><td>{{ s.coverage or '—' }}</td><td>{{ s.reason or '' }}</td></tr>{% endfor %}</table>
+<h2>10. Limitations</h2><ul>{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+<p class="muted">{{ r.notice }}</p></body></html>

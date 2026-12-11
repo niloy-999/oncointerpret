@@ -1,0 +1,44 @@
+{
+ "items": [
+  {
+   "config": {
+    "annotation_on_unavailable": "fail",
+    "description": "Default research profile: small-variant somatic/germline review. TMB requires a declared callable territory; MSI is import-only.",
+    "name": "default-somatic-v1",
+    "normalizer": "python",
+    "qc": {
+     "accepted_caller_filters": [
+      "PASS"
+     ],
+     "min_alt_depth": 3,
+     "min_depth": 10,
+     "min_qual": null,
+     "min_vaf": 0.05,
+     "normal_min_depth": 8,
+     "normal_vaf_germline_flag": 0.1
+    },
+    "rules": {
+     "common_af": 0.05,
+     "priority_genes": [],
+     "rare_af": 0.001
+    },
+    "stale_after_days": 180,
+    "tmb_policy": {
+     "germline_handling": "auto",
+     "include_indels": true,
+     "population_af_threshold": 0.001,
+     "reference_threshold": null,
+     "require_filter_pass": true
+    },
+    "version": "1.0.0"
+   },
+   "id": "b494cad6-95dd-5826-8713-55e6cfa17c14",
+   "is_active": true,
+   "name": "default-somatic-v1",
+   "version": "1.0.0"
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 1
+}

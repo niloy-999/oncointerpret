@@ -1,0 +1,33 @@
+# secrets & local state
+.env
+.env.*
+!.env.example
+*.db
+data/
+demo_output/
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+requirements.lock
+# node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
+# generated artefacts (regenerate with make synthetic / make demo-data)
+datasets/synthetic/reference/*.fai
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+datasets/downloads/
+
+._*

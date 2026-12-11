@@ -1,0 +1,1920 @@
+{
+ "biomarkers": [
+  {
+   "biomarker_type": "TMB",
+   "details": {
+    "counted_variant_keys": [
+     "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+     "SYNTHETIC-MINI-1:chrS1:1529:G:A",
+     "SYNTHETIC-MINI-1:chrS1:5977:C:T",
+     "SYNTHETIC-MINI-1:chrS2:1458:C:T"
+    ],
+    "denominator_bases": 1000000,
+    "denominator_mb": 1.0,
+    "excluded": {
+     "CONSEQUENCE_NOT_COUNTED": 1,
+     "GERMLINE_IN_MATCHED_NORMAL": 2
+    },
+    "numerator": 4,
+    "resolved_germline_mode": "matched_normal_and_population_db",
+    "scope": "SYNTHETIC-PANEL / synthetic-panel-v1",
+    "variants_considered": 7
+   },
+   "limitations": [
+    "Callable territory is a user-declared value and is not verified against an assay BED file.",
+    "TMB values are not comparable across assays, territories, or inclusion policies; thresholds are assay-specific.",
+    "Germline handling mode: matched_normal_and_population_db.",
+    "Population filtering used a SUBSET snapshot: absence from the snapshot does not exclude a germline variant.",
+    "Very few counted variants: the estimate has high statistical uncertainty."
+   ],
+   "method": "oncointerpret-tmb",
+   "method_version": "1.0.0",
+   "parameters": {
+    "assay_type": "SYNTHETIC-PANEL",
+    "callable_bases": 1000000,
+    "panel_name": "synthetic-panel-v1",
+    "policy": {
+     "counted_consequences": [
+      "missense_variant",
+      "stop_gained",
+      "stop_lost",
+      "start_lost",
+      "frameshift_variant",
+      "inframe_insertion",
+      "inframe_deletion",
+      "protein_altering_variant",
+      "splice_acceptor_variant",
+      "splice_donor_variant"
+     ],
+     "germline_handling": "auto",
+     "include_indels": true,
+     "population_af_threshold": 0.001,
+     "reference_threshold": null,
+     "require_filter_pass": true
+    },
+    "resolved_germline_mode": "matched_normal_and_population_db"
+   },
+   "reason": null,
+   "status": "AVAILABLE",
+   "unit": "mutations/Mb",
+   "value": 4.0
+  },
+  {
+   "biomarker_type": "MSI",
+   "details": {},
+   "limitations": [
+    "MSI status requires a validated upstream method and suitable input data."
+   ],
+   "method": "imported-msi-result",
+   "method_version": "n/a",
+   "parameters": {},
+   "reason": "No MSI tool result was supplied. MSI cannot be inferred from a small-variant VCF; import the output of a dedicated MSI method (e.g. MSIsensor-pro, MSIsensor2, mSINGS) with its QC.",
+   "status": "NOT_AVAILABLE",
+   "unit": null,
+   "value": null
+  },
+  {
+   "biomarker_type": "HRD",
+   "details": {},
+   "limitations": [],
+   "method": "n/a",
+   "method_version": "n/a",
+   "parameters": {},
+   "reason": "HRD module is planned and not implemented (requires genome-wide CNV/LOH or signature inputs and separate validation).",
+   "status": "NOT_AVAILABLE",
+   "unit": null,
+   "value": null
+  }
+ ],
+ "config_snapshot_sha256": "a10baaffad37ca70c9253ddc06fa60f9f04887c30fe91276fe587e21346ee36d",
+ "evidence_rows": [
+  {
+   "assertion": "Pathogenic",
+   "disease_context": "Synthetic disorder A",
+   "evidence_category": "CLINICAL_SIGNIFICANCE",
+   "evidence_level": null,
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "ClinVar",
+   "source_record_id": "SYN0001",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.119G>A"
+  },
+  {
+   "assertion": "AF=2e-05 (AC=3/AN=150000)",
+   "disease_context": null,
+   "evidence_category": "POPULATION_FREQUENCY",
+   "evidence_level": null,
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "gnomAD",
+   "source_record_id": "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.119G>A"
+  },
+  {
+   "assertion": "SENSITIVITYRESPONSE",
+   "disease_context": "Synthetic carcinoma (demo)",
+   "evidence_category": "THERAPEUTIC_ASSOCIATION",
+   "evidence_level": "B",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "CIViC",
+   "source_record_id": "EID9001",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.119G>A"
+  },
+  {
+   "assertion": "POOR_OUTCOME",
+   "disease_context": "Synthetic carcinoma (demo)",
+   "evidence_category": "PROGNOSTIC",
+   "evidence_level": "C",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "CIViC",
+   "source_record_id": "EID9002",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.119G>A"
+  },
+  {
+   "assertion": "Pathogenic",
+   "disease_context": "Synthetic disorder A",
+   "evidence_category": "CLINICAL_SIGNIFICANCE",
+   "evidence_level": null,
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "ClinVar",
+   "source_record_id": "SYN0002",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.180G>A"
+  },
+  {
+   "assertion": "SENSITIVITYRESPONSE",
+   "disease_context": "Synthetic carcinoma (demo)",
+   "evidence_category": "THERAPEUTIC_ASSOCIATION",
+   "evidence_level": "D",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "CIViC",
+   "source_record_id": "EID9005",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.180G>A"
+  },
+  {
+   "assertion": "Uncertain significance",
+   "disease_context": "not provided",
+   "evidence_category": "CLINICAL_SIGNIFICANCE",
+   "evidence_level": null,
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "ClinVar",
+   "source_record_id": "SYN0003",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.73G>A"
+  },
+  {
+   "assertion": "SENSITIVITYRESPONSE",
+   "disease_context": "Synthetic sarcoma (demo)",
+   "evidence_category": "THERAPEUTIC_ASSOCIATION",
+   "evidence_level": "C",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "CIViC",
+   "source_record_id": "EID9003",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.73G>A"
+  },
+  {
+   "assertion": "Benign",
+   "disease_context": "not specified",
+   "evidence_category": "CLINICAL_SIGNIFICANCE",
+   "evidence_level": null,
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "ClinVar",
+   "source_record_id": "SYN0004",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.133G>A"
+  },
+  {
+   "assertion": "AF=0.21 (AC=31500/AN=150000)",
+   "disease_context": null,
+   "evidence_category": "POPULATION_FREQUENCY",
+   "evidence_level": null,
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "gnomAD",
+   "source_record_id": "SYNTHETIC-MINI-1:chrS2:982:G:A",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.133G>A"
+  },
+  {
+   "assertion": "Conflicting classifications of pathogenicity",
+   "disease_context": "Synthetic disorder B",
+   "evidence_category": "CLINICAL_SIGNIFICANCE",
+   "evidence_level": null,
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "source": "ClinVar",
+   "source_record_id": "SYN0005",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "variant": "c.209C>T"
+  }
+ ],
+ "gene_drug": [
+  {
+   "alteration": "R40Q",
+   "direction": "SUPPORTS",
+   "disease_context": "Synthetic carcinoma (demo)",
+   "evidence_level": "B",
+   "gene_symbol": "SYNG1",
+   "notice": "Research information from a curated source; not a treatment recommendation.",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "significance": "SENSITIVITYRESPONSE",
+   "source": "CIViC",
+   "source_record_id": "EID9001",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": "synthetic://civic-fixture/evidence/9001",
+   "therapy": "DEMO-THERAPY-A",
+   "variant_key": "SYNTHETIC-MINI-1:chrS1:1169:G:A"
+  },
+  {
+   "alteration": "W60*",
+   "direction": "SUPPORTS",
+   "disease_context": "Synthetic carcinoma (demo)",
+   "evidence_level": "D",
+   "gene_symbol": "SYNG1",
+   "notice": "Research information from a curated source; not a treatment recommendation.",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "significance": "SENSITIVITYRESPONSE",
+   "source": "CIViC",
+   "source_record_id": "EID9005",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": "synthetic://civic-fixture/evidence/9005",
+   "therapy": "DEMO-THERAPY-A",
+   "variant_key": "SYNTHETIC-MINI-1:chrS1:1529:G:A"
+  },
+  {
+   "alteration": "E25K",
+   "direction": "SUPPORTS",
+   "disease_context": "Synthetic sarcoma (demo)",
+   "evidence_level": "C",
+   "gene_symbol": "SYNG2",
+   "notice": "Research information from a curated source; not a treatment recommendation.",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "significance": "SENSITIVITYRESPONSE",
+   "source": "CIViC",
+   "source_record_id": "EID9003",
+   "source_release": "SYNTHETIC-FIXTURE-1",
+   "source_url": "synthetic://civic-fixture/evidence/9003",
+   "therapy": "DEMO-THERAPY-B",
+   "variant_key": "SYNTHETIC-MINI-1:chrS1:5977:C:T"
+  }
+ ],
+ "generated_at": "2026-12-09T21:13:17+00:00",
+ "input": {
+  "filename": "tumor_normal_002.vcf",
+  "sha256": "f4ac6b231379f937d2678bae02652eabb28264979cfa96009cd15d7437b7c269",
+  "size_bytes": 1111
+ },
+ "limitations": [
+  "Research use only. This output is not a diagnosis and must not be used for patient-care decisions.",
+  "Candidate prioritization is automated and rule-based; it is distinct from expert-reviewed interpretation.",
+  "Tier hints are a simplified heuristic informed by AMP/ASCO/CAP concepts; no guideline compliance is claimed.",
+  "Evidence is limited to the locally configured source snapshots listed in section 9; absence of evidence is not evidence of absence.",
+  "Only SNVs and small indels are processed. CNVs, structural variants and fusions are not detected by this pipeline.",
+  "TMB is reported only when a callable territory and inclusion policy are defined; MSI is never inferred from a small-variant VCF.",
+  "Gene-drug entries are research information from curated sources, not treatment recommendations."
+ ],
+ "notice": "Research use only \u2014 not for clinical decision-making.",
+ "pipeline_version": "0.1.0",
+ "reference": {
+  "build": "SYNTHETIC-MINI-1",
+  "fasta_name": "synthetic_mini.fa",
+  "fasta_sha256": "cb9591fb9c25a8274efd2d7ebfc57c0753f58553ab7c16dc5e776d30a6a11362",
+  "n_contigs": 2
+ },
+ "reviews": [],
+ "rule_set_version": "oncointerpret-rules-1.0.0",
+ "run_id": "5329a067-9e93-48f8-8ec7-82a7c116f3d4",
+ "sample": {
+  "assay_type": "SYNTHETIC-PANEL",
+  "callable_bases": 1000000,
+  "disease_ontology_id": "SYNTHETIC:0001",
+  "normal_sample": "SAMPLE-NORMAL-002",
+  "panel_name": "synthetic-panel-v1",
+  "reference_build": "SYNTHETIC-MINI-1",
+  "sample_code": "SAMPLE-TUMOR-002",
+  "sample_type": "TUMOR",
+  "tumor_type": "Synthetic carcinoma (demo)",
+  "vcf_sample_name": "SAMPLE-TUMOR-002"
+ },
+ "sources": [
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": "05fdc6d7a3c59567efa734836ada74daedc7e0149273d40b6dd7c2bd4adac54a",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 5,
+   "name": "ClinVar",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+   "usable": true
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": "0e443008f810b3feb641ce780a0a6a1e68c16600ceed1cdbe987531162e57efd",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 3,
+   "name": "gnomAD",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://gnomad.broadinstitute.org/policies",
+   "usable": true
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": "a7c65f02145cb29a3a0121f9b5a659df",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 5,
+   "name": "CIViC",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://civicdb.org/about",
+   "usable": true
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": null,
+   "coverage": "none",
+   "kind": "variant",
+   "n_records": 0,
+   "name": "COSMIC",
+   "reason": "COSMIC requires a licence/API access under its terms. No credential configured; source not queried.",
+   "release_version": null,
+   "retrieved_at": null,
+   "status": "LICENSE_REQUIRED",
+   "synthetic": false,
+   "terms_url": "https://cancer.sanger.ac.uk/cosmic/license",
+   "usable": false
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "checksum": null,
+   "coverage": "none",
+   "kind": "variant",
+   "n_records": 0,
+   "name": "OncoKB",
+   "reason": "OncoKB requires a licence/API access under its terms. No credential configured; source not queried.",
+   "release_version": null,
+   "retrieved_at": null,
+   "status": "LICENSE_REQUIRED",
+   "synthetic": false,
+   "terms_url": "https://www.oncokb.org/terms",
+   "usable": false
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "kind": "cohort",
+   "n_profiled": 50,
+   "name": "cBioPortal-format cohort",
+   "reason": null,
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "AVAILABLE",
+   "study_id": "synthetic_demo_study",
+   "synthetic": true,
+   "terms_url": "https://docs.cbioportal.org/user-guide/faq/#what-are-the-data-use-terms",
+   "usable": true
+  }
+ ],
+ "stages": [
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0,
+   "error": null,
+   "finished_at": "2026-12-09T21:13:17+00:00",
+   "input_fingerprint": "6143eb00f1d3b7cd654cfd7fb542c2dfd16d038896e8547e0b65125ea35108cb",
+   "name": "INGESTED",
+   "output_sha256": "95e8dc895670a0890b62912cbe6027b56b404070a6323d5d205e12a6bcd44d9a",
+   "parameters": {
+    "filename": "tumor_normal_002.vcf"
+   },
+   "reused": false,
+   "started_at": "2026-12-09T21:13:17+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-ingest",
+   "tool_version": "0.1.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0004,
+   "error": null,
+   "finished_at": "2026-12-09T21:13:17+00:00",
+   "input_fingerprint": "a08599738b687a078f0204a0fc1e0c23fce3c432bbd80d663938819102ee670c",
+   "name": "VALIDATING",
+   "output_sha256": "b2a9d37ffdc26b0666cb1d98665c3d77c9a535b67222fb77113287a5c0eb690d",
+   "parameters": {
+    "declared_build": "SYNTHETIC-MINI-1",
+    "reference_build": "SYNTHETIC-MINI-1"
+   },
+   "reused": false,
+   "started_at": "2026-12-09T21:13:17+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-vcf-validator",
+   "tool_version": "0.1.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0003,
+   "error": null,
+   "finished_at": "2026-12-09T21:13:17+00:00",
+   "input_fingerprint": "168f6d2fe74e3d8f30c9329c511207bea41404e3b5e984d44d50e285595031dc",
+   "name": "NORMALIZING",
+   "output_sha256": "1b7cd431483b3c2cd187991f97ce24f6e59fab1b0c4d6a3280a5981f63b5f408",
+   "parameters": {
+    "assembly": "SYNTHETIC-MINI-1",
+    "bcftools_crosscheck": null,
+    "qc": {
+     "accepted_caller_filters": [
+      "PASS"
+     ],
+     "min_alt_depth": 3,
+     "min_depth": 10,
+     "min_qual": null,
+     "min_vaf": 0.05,
+     "normal_min_depth": 8,
+     "normal_vaf_germline_flag": 0.1
+    }
+   },
+   "reused": false,
+   "started_at": "2026-12-09T21:13:17+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-normalizer",
+   "tool_version": "1.0.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0006,
+   "error": null,
+   "finished_at": "2026-12-09T21:13:17+00:00",
+   "input_fingerprint": "8a155af201e335544b04f579ad982dc13683ccd8e63c4c804f5295bfd285e0cb",
+   "name": "ANNOTATING",
+   "output_sha256": "b06ee8061f2f650b42792d542908abea6d95f4526efb4bb3cfec397c84895000",
+   "parameters": {
+    "assembly": "SYNTHETIC-MINI-1",
+    "model": "synthetic_genes.gff3",
+    "model_sha256": "07bae8cef20ade19d13225882e84704e2d673341fe478c87dd156fdfcec64607",
+    "n_transcripts": 3
+   },
+   "reused": false,
+   "started_at": "2026-12-09T21:13:17+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-genemodel",
+   "tool_version": "1.0.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0009,
+   "error": null,
+   "finished_at": "2026-12-09T21:13:17+00:00",
+   "input_fingerprint": "af67c4893481628f98edfdb3ff0782c3a50df997b1b2332035996500968f6037",
+   "name": "EVIDENCE_AGGREGATION",
+   "output_sha256": "dc78c87d2263712bc3f80eb43b954324aa3b6072439859fa91658a86007581f5",
+   "parameters": {
+    "sources": [
+     {
+      "name": "ClinVar",
+      "release": "SYNTHETIC-FIXTURE-1",
+      "status": "STALE"
+     },
+     {
+      "name": "gnomAD",
+      "release": "SYNTHETIC-FIXTURE-1",
+      "status": "STALE"
+     },
+     {
+      "name": "CIViC",
+      "release": "SYNTHETIC-FIXTURE-1",
+      "status": "STALE"
+     },
+     {
+      "name": "COSMIC",
+      "release": null,
+      "status": "LICENSE_REQUIRED"
+     },
+     {
+      "name": "OncoKB",
+      "release": null,
+      "status": "LICENSE_REQUIRED"
+     }
+    ]
+   },
+   "reused": false,
+   "started_at": "2026-12-09T21:13:17+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-evidence",
+   "tool_version": "1.0.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0001,
+   "error": null,
+   "finished_at": "2026-12-09T21:13:17+00:00",
+   "input_fingerprint": "6148afb079537829d703d390469adedcfadb5fad3eab12f895d579a65acbd2b4",
+   "name": "BIOMARKER_ANALYSIS",
+   "output_sha256": "ce6092fc653ef087ec1e521f675c8a5789b9704fcaa45c19a7d6796a74f03137",
+   "parameters": {
+    "msi_import_supplied": false,
+    "tmb_policy": {
+     "germline_handling": "auto",
+     "include_indels": true,
+     "population_af_threshold": 0.001,
+     "reference_threshold": null,
+     "require_filter_pass": true
+    }
+   },
+   "reused": false,
+   "started_at": "2026-12-09T21:13:17+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-biomarkers",
+   "tool_version": "0.1.0"
+  },
+  {
+   "attempt": 1,
+   "duration_seconds": 0.0001,
+   "error": null,
+   "finished_at": "2026-12-09T21:13:17+00:00",
+   "input_fingerprint": "1ba0429dad7cb426c0a2e8c15b108601e1deb11098523911b1e56dc96d6fff63",
+   "name": "PRIORITIZATION",
+   "output_sha256": "d02a3b7137942c366ba4aa5321108a12681bd2cf9ef0cde4025fe67b4e957d59",
+   "parameters": {
+    "rules": {
+     "common_af": 0.05,
+     "priority_genes": [],
+     "rare_af": 0.001
+    }
+   },
+   "reused": false,
+   "started_at": "2026-12-09T21:13:17+00:00",
+   "status": "SUCCEEDED",
+   "tool": "oncointerpret-rules",
+   "tool_version": "oncointerpret-rules-1.0.0"
+  }
+ ],
+ "summary": {
+  "by_candidate_level": {
+   "CANDIDATE": 2,
+   "CANDIDATE_HIGH": 2,
+   "INSUFFICIENT_EVIDENCE": 1,
+   "LOW_PRIORITY": 2
+  },
+  "by_consequence": {
+   "missense_variant": 5,
+   "stop_gained": 1,
+   "synonymous_variant": 1
+  },
+  "by_filter_status": {
+   "PASS": 7
+  },
+  "n_annotated": 7,
+  "n_skipped": 0,
+  "n_variants": 7,
+  "n_with_any_evidence": 5,
+  "top_candidate_keys": [
+   "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+   "SYNTHETIC-MINI-1:chrS1:1529:G:A",
+   "SYNTHETIC-MINI-1:chrS1:5977:C:T",
+   "SYNTHETIC-MINI-1:chrS2:1458:C:T"
+  ],
+  "variants_with_evidence_by_source": {
+   "CIViC": 3,
+   "ClinVar": 5,
+   "gnomAD": 2
+  }
+ },
+ "synthetic": true,
+ "variants": [
+  {
+   "alt": "A",
+   "alt_depth": 40,
+   "annotations": [
+    {
+     "amino_acids": "R/Q",
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": "cGg/cAg",
+     "consequence": "missense_variant",
+     "consequences": [
+      "missense_variant"
+     ],
+     "exon": "1/4",
+     "gene_id": "SYNG0001",
+     "gene_symbol": "SYNG1",
+     "hgvs_c": "c.119G>A",
+     "hgvs_p": "p.Arg40Gln",
+     "impact": "MODERATE",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "missense_variant",
+     "notes": [],
+     "protein_position": 40,
+     "strand": "+",
+     "transcript_id": "SYNT0001.1"
+    },
+    {
+     "amino_acids": null,
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": null,
+     "consequence": "downstream_gene_variant",
+     "consequences": [
+      "downstream_gene_variant"
+     ],
+     "exon": null,
+     "gene_id": "SYNG0002",
+     "gene_symbol": "SYNG2",
+     "hgvs_c": null,
+     "hgvs_p": null,
+     "impact": "MODIFIER",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "downstream_gene_variant",
+     "notes": [
+      "distance=3831"
+     ],
+     "protein_position": null,
+     "strand": "-",
+     "transcript_id": "SYNT0002.1"
+    }
+   ],
+   "assembly": "SYNTHETIC-MINI-1",
+   "assessment": {
+    "candidate_level": "CANDIDATE_HIGH",
+    "disease_match": true,
+    "evidence_state": "EVIDENCE_AVAILABLE",
+    "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+    "points": 8,
+    "population_class": "RARE",
+    "reasons": [
+     {
+      "points": 2,
+      "rule_id": "R-CSQ-1",
+      "text": "Consequence missense_variant (impact MODERATE)"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-POP-3",
+      "text": "Present in population snapshot (AF 2e-05)"
+     },
+     {
+      "points": 2,
+      "rule_id": "R-CV-1",
+      "text": "ClinVar Pathogenic (criteria provided, multiple submitters, no conflicts) [SYN0001]"
+     },
+     {
+      "points": 3,
+      "rule_id": "R-EVID-1",
+      "text": "CIViC therapeutic association evidence level B [EID9001]"
+     },
+     {
+      "points": 1,
+      "rule_id": "R-EVID-2",
+      "text": "Evidence disease context matches the sample tumor type"
+     }
+    ],
+    "rule_set_version": "oncointerpret-rules-1.0.0",
+    "tier_hint": "I-hint",
+    "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+   },
+   "caller_filters": [
+    "PASS"
+   ],
+   "candidate_level": "CANDIDATE_HIGH",
+   "chrom": "chrS1",
+   "clinvar": "Pathogenic",
+   "clinvar_review_stars": 2,
+   "cohort": {
+    "cohort_build": "SYNTHETIC-MINI-1",
+    "gene": "SYNG1",
+    "gene_frequency": 0.28,
+    "n_gene_mutated": 14,
+    "n_profiled": 50,
+    "n_protein_change": 6,
+    "protein_change": "p.R40Q",
+    "protein_change_frequency": 0.12,
+    "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+    "study_id": "synthetic_demo_study",
+    "study_name": "Synthetic demo cohort (fictional)"
+   },
+   "consequence": "missense_variant",
+   "depth": 100,
+   "evidence": [
+    {
+     "assertion": "Pathogenic",
+     "direction": null,
+     "disease_context": "Synthetic disorder A",
+     "evidence_category": "CLINICAL_SIGNIFICANCE",
+     "evidence_level": null,
+     "evidence_type": "GERMLINE_CLASSIFICATION",
+     "parser_version": "1.0.0",
+     "payload": {
+      "allele_id": "9000001",
+      "clnrevstat_raw": "criteria_provided,_multiple_submitters,_no_conflicts",
+      "clnsig_raw": "Pathogenic",
+      "gene_info": "SYNG1:1"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": 2,
+     "review_status": "criteria provided, multiple submitters, no conflicts",
+     "significance": null,
+     "source": "ClinVar",
+     "source_record_id": "SYN0001",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": null,
+     "statement": "ClinVar Pathogenic (criteria provided, multiple submitters, no conflicts)",
+     "therapy": null
+    },
+    {
+     "assertion": "AF=2e-05 (AC=3/AN=150000)",
+     "direction": null,
+     "disease_context": null,
+     "evidence_category": "POPULATION_FREQUENCY",
+     "evidence_level": null,
+     "evidence_type": "ALLELE_FREQUENCY",
+     "parser_version": "1.0.0",
+     "payload": {
+      "ac": 3.0,
+      "af": 2e-05,
+      "an": 150000.0,
+      "grpmax": 4e-05,
+      "hom": 0.0
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": null,
+     "review_status": null,
+     "significance": null,
+     "source": "gnomAD",
+     "source_record_id": "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": null,
+     "statement": "Population allele frequency (not a clinical classification)",
+     "therapy": null
+    },
+    {
+     "assertion": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "disease_context": "Synthetic carcinoma (demo)",
+     "evidence_category": "THERAPEUTIC_ASSOCIATION",
+     "evidence_level": "B",
+     "evidence_type": "PREDICTIVE",
+     "parser_version": "1.0.0",
+     "payload": {
+      "citation": "SYNTHETIC-CITATION-1",
+      "doid": "SYNTHETIC:0001",
+      "gene": "SYNG1",
+      "variant_id": "1",
+      "variant_name": "R40Q",
+      "variant_origin": "SOMATIC"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": null,
+     "review_status": null,
+     "significance": "SENSITIVITYRESPONSE",
+     "source": "CIViC",
+     "source_record_id": "EID9001",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": "synthetic://civic-fixture/evidence/9001",
+     "statement": "SYNTHETIC FIXTURE - fictitious record for software testing only; not real evidence.",
+     "therapy": "DEMO-THERAPY-A"
+    },
+    {
+     "assertion": "POOR_OUTCOME",
+     "direction": "SUPPORTS",
+     "disease_context": "Synthetic carcinoma (demo)",
+     "evidence_category": "PROGNOSTIC",
+     "evidence_level": "C",
+     "evidence_type": "PROGNOSTIC",
+     "parser_version": "1.0.0",
+     "payload": {
+      "citation": "SYNTHETIC-CITATION-2",
+      "doid": "SYNTHETIC:0001",
+      "gene": "SYNG1",
+      "variant_id": "1",
+      "variant_name": "R40Q",
+      "variant_origin": "SOMATIC"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": null,
+     "review_status": null,
+     "significance": "POOR_OUTCOME",
+     "source": "CIViC",
+     "source_record_id": "EID9002",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": "synthetic://civic-fixture/evidence/9002",
+     "statement": "SYNTHETIC FIXTURE - fictitious record for software testing only; not real evidence.",
+     "therapy": null
+    }
+   ],
+   "evidence_count": 4,
+   "filter_reasons": [],
+   "filter_status": "PASS",
+   "gene_symbol": "SYNG1",
+   "genotype": "0/1",
+   "gnomad_af": 2e-05,
+   "hgvs_c": "c.119G>A",
+   "hgvs_p": "p.Arg40Gln",
+   "impact": "MODERATE",
+   "key": "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+   "normal": {
+    "alt_depth": 0,
+    "alt_detected": false,
+    "depth": 60,
+    "evaluable": true,
+    "genotype": "0/0",
+    "sample": "SAMPLE-NORMAL-002",
+    "vaf": 0.0
+   },
+   "normalization_changed": false,
+   "original": {
+    "alt": "A",
+    "alt_index": 0,
+    "chrom": "chrS1",
+    "id": null,
+    "line": 13,
+    "n_alts": 1,
+    "pos": 1169,
+    "ref": "G"
+   },
+   "points": 8,
+   "pos": 1169,
+   "protein_position": 40,
+   "qc_notes": [],
+   "qual": 100.0,
+   "ref": "G",
+   "ref_depth": 60,
+   "review_status": "PENDING_REVIEW",
+   "tier_hint": "I-hint",
+   "transcript_id": "SYNT0001.1",
+   "vaf": 0.4,
+   "variant_class": "SNV"
+  },
+  {
+   "alt": "A",
+   "alt_depth": 25,
+   "annotations": [
+    {
+     "amino_acids": "W/*",
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": "tgG/tgA",
+     "consequence": "stop_gained",
+     "consequences": [
+      "stop_gained"
+     ],
+     "exon": "2/4",
+     "gene_id": "SYNG0001",
+     "gene_symbol": "SYNG1",
+     "hgvs_c": "c.180G>A",
+     "hgvs_p": "p.Trp60Ter",
+     "impact": "HIGH",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "stop_gained",
+     "notes": [],
+     "protein_position": 60,
+     "strand": "+",
+     "transcript_id": "SYNT0001.1"
+    },
+    {
+     "amino_acids": null,
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": null,
+     "consequence": "downstream_gene_variant",
+     "consequences": [
+      "downstream_gene_variant"
+     ],
+     "exon": null,
+     "gene_id": "SYNG0002",
+     "gene_symbol": "SYNG2",
+     "hgvs_c": null,
+     "hgvs_p": null,
+     "impact": "MODIFIER",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "downstream_gene_variant",
+     "notes": [
+      "distance=3471"
+     ],
+     "protein_position": null,
+     "strand": "-",
+     "transcript_id": "SYNT0002.1"
+    }
+   ],
+   "assembly": "SYNTHETIC-MINI-1",
+   "assessment": {
+    "candidate_level": "CANDIDATE_HIGH",
+    "disease_match": true,
+    "evidence_state": "EVIDENCE_AVAILABLE",
+    "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+    "points": 7,
+    "population_class": "NOT_ASSESSED",
+    "reasons": [
+     {
+      "points": 3,
+      "rule_id": "R-CSQ-1",
+      "text": "Consequence stop_gained (impact HIGH)"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-POP-4",
+      "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+     },
+     {
+      "points": 2,
+      "rule_id": "R-CV-1",
+      "text": "ClinVar Pathogenic (reviewed by expert panel) [SYN0002]"
+     },
+     {
+      "points": 1,
+      "rule_id": "R-EVID-1",
+      "text": "CIViC therapeutic association evidence level D [EID9005]"
+     },
+     {
+      "points": 1,
+      "rule_id": "R-EVID-2",
+      "text": "Evidence disease context matches the sample tumor type"
+     }
+    ],
+    "rule_set_version": "oncointerpret-rules-1.0.0",
+    "tier_hint": "II-hint",
+    "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+   },
+   "caller_filters": [
+    "PASS"
+   ],
+   "candidate_level": "CANDIDATE_HIGH",
+   "chrom": "chrS1",
+   "clinvar": "Pathogenic",
+   "clinvar_review_stars": 3,
+   "cohort": {
+    "cohort_build": "SYNTHETIC-MINI-1",
+    "gene": "SYNG1",
+    "gene_frequency": 0.28,
+    "n_gene_mutated": 14,
+    "n_profiled": 50,
+    "n_protein_change": 3,
+    "protein_change": "p.W60*",
+    "protein_change_frequency": 0.06,
+    "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+    "study_id": "synthetic_demo_study",
+    "study_name": "Synthetic demo cohort (fictional)"
+   },
+   "consequence": "stop_gained",
+   "depth": 80,
+   "evidence": [
+    {
+     "assertion": "Pathogenic",
+     "direction": null,
+     "disease_context": "Synthetic disorder A",
+     "evidence_category": "CLINICAL_SIGNIFICANCE",
+     "evidence_level": null,
+     "evidence_type": "GERMLINE_CLASSIFICATION",
+     "parser_version": "1.0.0",
+     "payload": {
+      "allele_id": "9000002",
+      "clnrevstat_raw": "reviewed_by_expert_panel",
+      "clnsig_raw": "Pathogenic",
+      "gene_info": "SYNG1:1"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": 3,
+     "review_status": "reviewed by expert panel",
+     "significance": null,
+     "source": "ClinVar",
+     "source_record_id": "SYN0002",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": null,
+     "statement": "ClinVar Pathogenic (reviewed by expert panel)",
+     "therapy": null
+    },
+    {
+     "assertion": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "disease_context": "Synthetic carcinoma (demo)",
+     "evidence_category": "THERAPEUTIC_ASSOCIATION",
+     "evidence_level": "D",
+     "evidence_type": "PREDICTIVE",
+     "parser_version": "1.0.0",
+     "payload": {
+      "citation": "SYNTHETIC-CITATION-5",
+      "doid": "SYNTHETIC:0001",
+      "gene": "SYNG1",
+      "variant_id": "4",
+      "variant_name": "W60*",
+      "variant_origin": "SOMATIC"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": null,
+     "review_status": null,
+     "significance": "SENSITIVITYRESPONSE",
+     "source": "CIViC",
+     "source_record_id": "EID9005",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": "synthetic://civic-fixture/evidence/9005",
+     "statement": "SYNTHETIC FIXTURE - fictitious record for software testing only; not real evidence.",
+     "therapy": "DEMO-THERAPY-A"
+    }
+   ],
+   "evidence_count": 2,
+   "filter_reasons": [],
+   "filter_status": "PASS",
+   "gene_symbol": "SYNG1",
+   "genotype": "0/1",
+   "gnomad_af": null,
+   "hgvs_c": "c.180G>A",
+   "hgvs_p": "p.Trp60Ter",
+   "impact": "HIGH",
+   "key": "SYNTHETIC-MINI-1:chrS1:1529:G:A",
+   "normal": {
+    "alt_depth": 0,
+    "alt_detected": false,
+    "depth": 50,
+    "evaluable": true,
+    "genotype": "0/0",
+    "sample": "SAMPLE-NORMAL-002",
+    "vaf": 0.0
+   },
+   "normalization_changed": false,
+   "original": {
+    "alt": "A",
+    "alt_index": 0,
+    "chrom": "chrS1",
+    "id": null,
+    "line": 14,
+    "n_alts": 1,
+    "pos": 1529,
+    "ref": "G"
+   },
+   "points": 7,
+   "pos": 1529,
+   "protein_position": 60,
+   "qc_notes": [],
+   "qual": 100.0,
+   "ref": "G",
+   "ref_depth": 55,
+   "review_status": "PENDING_REVIEW",
+   "tier_hint": "II-hint",
+   "transcript_id": "SYNT0001.1",
+   "vaf": 0.3125,
+   "variant_class": "SNV"
+  },
+  {
+   "alt": "A",
+   "alt_depth": 30,
+   "annotations": [
+    {
+     "amino_acids": null,
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": "ggC/ggA",
+     "consequence": "synonymous_variant",
+     "consequences": [
+      "synonymous_variant"
+     ],
+     "exon": "2/4",
+     "gene_id": "SYNG0001",
+     "gene_symbol": "SYNG1",
+     "hgvs_c": "c.240C>A",
+     "hgvs_p": "p.Gly80=",
+     "impact": "LOW",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "synonymous_variant",
+     "notes": [],
+     "protein_position": 80,
+     "strand": "+",
+     "transcript_id": "SYNT0001.1"
+    },
+    {
+     "amino_acids": null,
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": null,
+     "consequence": "downstream_gene_variant",
+     "consequences": [
+      "downstream_gene_variant"
+     ],
+     "exon": null,
+     "gene_id": "SYNG0002",
+     "gene_symbol": "SYNG2",
+     "hgvs_c": null,
+     "hgvs_p": null,
+     "impact": "MODIFIER",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "downstream_gene_variant",
+     "notes": [
+      "distance=3411"
+     ],
+     "protein_position": null,
+     "strand": "-",
+     "transcript_id": "SYNT0002.1"
+    }
+   ],
+   "assembly": "SYNTHETIC-MINI-1",
+   "assessment": {
+    "candidate_level": "LOW_PRIORITY",
+    "disease_match": false,
+    "evidence_state": "NO_EXTERNAL_EVIDENCE",
+    "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+    "points": 0,
+    "population_class": "NOT_ASSESSED",
+    "reasons": [
+     {
+      "points": 0,
+      "rule_id": "R-CSQ-1",
+      "text": "Consequence synonymous_variant (impact LOW)"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-POP-4",
+      "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+     }
+    ],
+    "rule_set_version": "oncointerpret-rules-1.0.0",
+    "tier_hint": null,
+    "tier_hint_basis": null
+   },
+   "caller_filters": [
+    "PASS"
+   ],
+   "candidate_level": "LOW_PRIORITY",
+   "chrom": "chrS1",
+   "clinvar": null,
+   "clinvar_review_stars": null,
+   "cohort": {
+    "cohort_build": "SYNTHETIC-MINI-1",
+    "gene": "SYNG1",
+    "gene_frequency": 0.28,
+    "n_gene_mutated": 14,
+    "n_profiled": 50,
+    "n_protein_change": null,
+    "protein_change": null,
+    "protein_change_frequency": null,
+    "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+    "study_id": "synthetic_demo_study",
+    "study_name": "Synthetic demo cohort (fictional)"
+   },
+   "consequence": "synonymous_variant",
+   "depth": 100,
+   "evidence": [],
+   "evidence_count": 0,
+   "filter_reasons": [],
+   "filter_status": "PASS",
+   "gene_symbol": "SYNG1",
+   "genotype": "0/1",
+   "gnomad_af": null,
+   "hgvs_c": "c.240C>A",
+   "hgvs_p": "p.Gly80=",
+   "impact": "LOW",
+   "key": "SYNTHETIC-MINI-1:chrS1:1589:C:A",
+   "normal": {
+    "alt_depth": 0,
+    "alt_detected": false,
+    "depth": 65,
+    "evaluable": true,
+    "genotype": "0/0",
+    "sample": "SAMPLE-NORMAL-002",
+    "vaf": 0.0
+   },
+   "normalization_changed": false,
+   "original": {
+    "alt": "A",
+    "alt_index": 0,
+    "chrom": "chrS1",
+    "id": null,
+    "line": 15,
+    "n_alts": 1,
+    "pos": 1589,
+    "ref": "C"
+   },
+   "points": 0,
+   "pos": 1589,
+   "protein_position": 80,
+   "qc_notes": [],
+   "qual": 100.0,
+   "ref": "C",
+   "ref_depth": 70,
+   "review_status": "PENDING_REVIEW",
+   "tier_hint": null,
+   "transcript_id": "SYNT0001.1",
+   "vaf": 0.3,
+   "variant_class": "SNV"
+  },
+  {
+   "alt": "T",
+   "alt_depth": 27,
+   "annotations": [
+    {
+     "amino_acids": "A/V",
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": "gCa/gTa",
+     "consequence": "missense_variant",
+     "consequences": [
+      "missense_variant"
+     ],
+     "exon": "3/4",
+     "gene_id": "SYNG0001",
+     "gene_symbol": "SYNG1",
+     "hgvs_c": "c.389C>T",
+     "hgvs_p": "p.Ala130Val",
+     "impact": "MODERATE",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "missense_variant",
+     "notes": [],
+     "protein_position": 130,
+     "strand": "+",
+     "transcript_id": "SYNT0001.1"
+    },
+    {
+     "amino_acids": null,
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": null,
+     "consequence": "downstream_gene_variant",
+     "consequences": [
+      "downstream_gene_variant"
+     ],
+     "exon": null,
+     "gene_id": "SYNG0002",
+     "gene_symbol": "SYNG2",
+     "hgvs_c": null,
+     "hgvs_p": null,
+     "impact": "MODIFIER",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "downstream_gene_variant",
+     "notes": [
+      "distance=2912"
+     ],
+     "protein_position": null,
+     "strand": "-",
+     "transcript_id": "SYNT0002.1"
+    }
+   ],
+   "assembly": "SYNTHETIC-MINI-1",
+   "assessment": {
+    "candidate_level": "INSUFFICIENT_EVIDENCE",
+    "disease_match": false,
+    "evidence_state": "NO_EXTERNAL_EVIDENCE",
+    "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+    "points": 2,
+    "population_class": "NOT_ASSESSED",
+    "reasons": [
+     {
+      "points": 2,
+      "rule_id": "R-CSQ-1",
+      "text": "Consequence missense_variant (impact MODERATE)"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-POP-4",
+      "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-INS-1",
+      "text": "Potentially protein-altering but no supporting external evidence; insufficient evidence to prioritize"
+     }
+    ],
+    "rule_set_version": "oncointerpret-rules-1.0.0",
+    "tier_hint": "III-hint",
+    "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+   },
+   "caller_filters": [
+    "PASS"
+   ],
+   "candidate_level": "INSUFFICIENT_EVIDENCE",
+   "chrom": "chrS1",
+   "clinvar": null,
+   "clinvar_review_stars": null,
+   "cohort": {
+    "cohort_build": "SYNTHETIC-MINI-1",
+    "gene": "SYNG1",
+    "gene_frequency": 0.28,
+    "n_gene_mutated": 14,
+    "n_profiled": 50,
+    "n_protein_change": 0,
+    "protein_change": "p.A130V",
+    "protein_change_frequency": 0.0,
+    "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+    "study_id": "synthetic_demo_study",
+    "study_name": "Synthetic demo cohort (fictional)"
+   },
+   "consequence": "missense_variant",
+   "depth": 57,
+   "evidence": [],
+   "evidence_count": 0,
+   "filter_reasons": [],
+   "filter_status": "PASS",
+   "gene_symbol": "SYNG1",
+   "genotype": "0/1",
+   "gnomad_af": null,
+   "hgvs_c": "c.389C>T",
+   "hgvs_p": "p.Ala130Val",
+   "impact": "MODERATE",
+   "key": "SYNTHETIC-MINI-1:chrS1:2088:C:T",
+   "normal": {
+    "alt_depth": 33,
+    "alt_detected": true,
+    "depth": 69,
+    "evaluable": true,
+    "genotype": "0/1",
+    "sample": "SAMPLE-NORMAL-002",
+    "vaf": 0.4782608695652174
+   },
+   "normalization_changed": false,
+   "original": {
+    "alt": "T",
+    "alt_index": 0,
+    "chrom": "chrS1",
+    "id": null,
+    "line": 16,
+    "n_alts": 1,
+    "pos": 2088,
+    "ref": "C"
+   },
+   "points": 2,
+   "pos": 2088,
+   "protein_position": 130,
+   "qc_notes": [],
+   "qual": 100.0,
+   "ref": "C",
+   "ref_depth": 30,
+   "review_status": "PENDING_REVIEW",
+   "tier_hint": "III-hint",
+   "transcript_id": "SYNT0001.1",
+   "vaf": 0.47368421052631576,
+   "variant_class": "SNV"
+  },
+  {
+   "alt": "T",
+   "alt_depth": 28,
+   "annotations": [
+    {
+     "amino_acids": "E/K",
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": "Gaa/Aaa",
+     "consequence": "missense_variant",
+     "consequences": [
+      "missense_variant"
+     ],
+     "exon": "1/3",
+     "gene_id": "SYNG0002",
+     "gene_symbol": "SYNG2",
+     "hgvs_c": "c.73G>A",
+     "hgvs_p": "p.Glu25Lys",
+     "impact": "MODERATE",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "missense_variant",
+     "notes": [],
+     "protein_position": 25,
+     "strand": "-",
+     "transcript_id": "SYNT0002.1"
+    },
+    {
+     "amino_acids": null,
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": null,
+     "consequence": "downstream_gene_variant",
+     "consequences": [
+      "downstream_gene_variant"
+     ],
+     "exon": null,
+     "gene_id": "SYNG0001",
+     "gene_symbol": "SYNG1",
+     "hgvs_c": null,
+     "hgvs_p": null,
+     "impact": "MODIFIER",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "downstream_gene_variant",
+     "notes": [
+      "distance=3178"
+     ],
+     "protein_position": null,
+     "strand": "+",
+     "transcript_id": "SYNT0001.1"
+    }
+   ],
+   "assembly": "SYNTHETIC-MINI-1",
+   "assessment": {
+    "candidate_level": "CANDIDATE",
+    "disease_match": false,
+    "evidence_state": "EVIDENCE_AVAILABLE",
+    "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+    "points": 4,
+    "population_class": "NOT_ASSESSED",
+    "reasons": [
+     {
+      "points": 2,
+      "rule_id": "R-CSQ-1",
+      "text": "Consequence missense_variant (impact MODERATE)"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-POP-4",
+      "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-CV-4",
+      "text": "ClinVar Uncertain significance [SYN0003]"
+     },
+     {
+      "points": 2,
+      "rule_id": "R-EVID-1",
+      "text": "CIViC therapeutic association evidence level C [EID9003]"
+     }
+    ],
+    "rule_set_version": "oncointerpret-rules-1.0.0",
+    "tier_hint": "III-hint",
+    "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+   },
+   "caller_filters": [
+    "PASS"
+   ],
+   "candidate_level": "CANDIDATE",
+   "chrom": "chrS1",
+   "clinvar": "Uncertain significance",
+   "clinvar_review_stars": 1,
+   "cohort": {
+    "cohort_build": "SYNTHETIC-MINI-1",
+    "gene": "SYNG2",
+    "gene_frequency": 0.18,
+    "n_gene_mutated": 9,
+    "n_profiled": 50,
+    "n_protein_change": 9,
+    "protein_change": "p.E25K",
+    "protein_change_frequency": 0.18,
+    "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+    "study_id": "synthetic_demo_study",
+    "study_name": "Synthetic demo cohort (fictional)"
+   },
+   "consequence": "missense_variant",
+   "depth": 80,
+   "evidence": [
+    {
+     "assertion": "Uncertain significance",
+     "direction": null,
+     "disease_context": "not provided",
+     "evidence_category": "CLINICAL_SIGNIFICANCE",
+     "evidence_level": null,
+     "evidence_type": "GERMLINE_CLASSIFICATION",
+     "parser_version": "1.0.0",
+     "payload": {
+      "allele_id": "9000003",
+      "clnrevstat_raw": "criteria_provided,_single_submitter",
+      "clnsig_raw": "Uncertain_significance",
+      "gene_info": "SYNG2:2"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": 1,
+     "review_status": "criteria provided, single submitter",
+     "significance": null,
+     "source": "ClinVar",
+     "source_record_id": "SYN0003",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": null,
+     "statement": "ClinVar Uncertain significance (criteria provided, single submitter)",
+     "therapy": null
+    },
+    {
+     "assertion": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "disease_context": "Synthetic sarcoma (demo)",
+     "evidence_category": "THERAPEUTIC_ASSOCIATION",
+     "evidence_level": "C",
+     "evidence_type": "PREDICTIVE",
+     "parser_version": "1.0.0",
+     "payload": {
+      "citation": "SYNTHETIC-CITATION-3",
+      "doid": "SYNTHETIC:0002",
+      "gene": "SYNG2",
+      "variant_id": "2",
+      "variant_name": "E25K",
+      "variant_origin": "SOMATIC"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": null,
+     "review_status": null,
+     "significance": "SENSITIVITYRESPONSE",
+     "source": "CIViC",
+     "source_record_id": "EID9003",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": "synthetic://civic-fixture/evidence/9003",
+     "statement": "SYNTHETIC FIXTURE - fictitious record for software testing only; not real evidence.",
+     "therapy": "DEMO-THERAPY-B"
+    }
+   ],
+   "evidence_count": 2,
+   "filter_reasons": [],
+   "filter_status": "PASS",
+   "gene_symbol": "SYNG2",
+   "genotype": "0/1",
+   "gnomad_af": null,
+   "hgvs_c": "c.73G>A",
+   "hgvs_p": "p.Glu25Lys",
+   "impact": "MODERATE",
+   "key": "SYNTHETIC-MINI-1:chrS1:5977:C:T",
+   "normal": {
+    "alt_depth": 0,
+    "alt_detected": false,
+    "depth": 48,
+    "evaluable": true,
+    "genotype": "0/0",
+    "sample": "SAMPLE-NORMAL-002",
+    "vaf": 0.0
+   },
+   "normalization_changed": false,
+   "original": {
+    "alt": "T",
+    "alt_index": 0,
+    "chrom": "chrS1",
+    "id": null,
+    "line": 17,
+    "n_alts": 1,
+    "pos": 5977,
+    "ref": "C"
+   },
+   "points": 4,
+   "pos": 5977,
+   "protein_position": 25,
+   "qc_notes": [],
+   "qual": 100.0,
+   "ref": "C",
+   "ref_depth": 52,
+   "review_status": "PENDING_REVIEW",
+   "tier_hint": "III-hint",
+   "transcript_id": "SYNT0002.1",
+   "vaf": 0.35,
+   "variant_class": "SNV"
+  },
+  {
+   "alt": "A",
+   "alt_depth": 39,
+   "annotations": [
+    {
+     "amino_acids": "D/N",
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": "Gat/Aat",
+     "consequence": "missense_variant",
+     "consequences": [
+      "missense_variant"
+     ],
+     "exon": "1/2",
+     "gene_id": "SYNG0003",
+     "gene_symbol": "SYNG3",
+     "hgvs_c": "c.133G>A",
+     "hgvs_p": "p.Asp45Asn",
+     "impact": "MODERATE",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "missense_variant",
+     "notes": [],
+     "protein_position": 45,
+     "strand": "+",
+     "transcript_id": "SYNT0003.1"
+    }
+   ],
+   "assembly": "SYNTHETIC-MINI-1",
+   "assessment": {
+    "candidate_level": "LOW_PRIORITY",
+    "disease_match": false,
+    "evidence_state": "EVIDENCE_AVAILABLE",
+    "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+    "points": 2,
+    "population_class": "COMMON",
+    "reasons": [
+     {
+      "points": 2,
+      "rule_id": "R-CSQ-1",
+      "text": "Consequence missense_variant (impact MODERATE)"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-POP-1",
+      "text": "Common in population snapshot (AF 0.21 > 0.05); low priority as a somatic candidate"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-CV-2",
+      "text": "ClinVar Benign (criteria provided, single submitter) [SYN0004]"
+     }
+    ],
+    "rule_set_version": "oncointerpret-rules-1.0.0",
+    "tier_hint": "IV-hint",
+    "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+   },
+   "caller_filters": [
+    "PASS"
+   ],
+   "candidate_level": "LOW_PRIORITY",
+   "chrom": "chrS2",
+   "clinvar": "Benign",
+   "clinvar_review_stars": 1,
+   "cohort": {
+    "cohort_build": "SYNTHETIC-MINI-1",
+    "gene": "SYNG3",
+    "gene_frequency": 0.1,
+    "n_gene_mutated": 5,
+    "n_profiled": 50,
+    "n_protein_change": 0,
+    "protein_change": "p.D45N",
+    "protein_change_frequency": 0.0,
+    "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+    "study_id": "synthetic_demo_study",
+    "study_name": "Synthetic demo cohort (fictional)"
+   },
+   "consequence": "missense_variant",
+   "depth": 80,
+   "evidence": [
+    {
+     "assertion": "Benign",
+     "direction": null,
+     "disease_context": "not specified",
+     "evidence_category": "CLINICAL_SIGNIFICANCE",
+     "evidence_level": null,
+     "evidence_type": "GERMLINE_CLASSIFICATION",
+     "parser_version": "1.0.0",
+     "payload": {
+      "allele_id": "9000004",
+      "clnrevstat_raw": "criteria_provided,_single_submitter",
+      "clnsig_raw": "Benign",
+      "gene_info": "SYNG3:3"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": 1,
+     "review_status": "criteria provided, single submitter",
+     "significance": null,
+     "source": "ClinVar",
+     "source_record_id": "SYN0004",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": null,
+     "statement": "ClinVar Benign (criteria provided, single submitter)",
+     "therapy": null
+    },
+    {
+     "assertion": "AF=0.21 (AC=31500/AN=150000)",
+     "direction": null,
+     "disease_context": null,
+     "evidence_category": "POPULATION_FREQUENCY",
+     "evidence_level": null,
+     "evidence_type": "ALLELE_FREQUENCY",
+     "parser_version": "1.0.0",
+     "payload": {
+      "ac": 31500.0,
+      "af": 0.21,
+      "an": 150000.0,
+      "grpmax": 0.25,
+      "hom": 3000.0
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": null,
+     "review_status": null,
+     "significance": null,
+     "source": "gnomAD",
+     "source_record_id": "SYNTHETIC-MINI-1:chrS2:982:G:A",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": null,
+     "statement": "Population allele frequency (not a clinical classification)",
+     "therapy": null
+    }
+   ],
+   "evidence_count": 2,
+   "filter_reasons": [],
+   "filter_status": "PASS",
+   "gene_symbol": "SYNG3",
+   "genotype": "0/1",
+   "gnomad_af": 0.21,
+   "hgvs_c": "c.133G>A",
+   "hgvs_p": "p.Asp45Asn",
+   "impact": "MODERATE",
+   "key": "SYNTHETIC-MINI-1:chrS2:982:G:A",
+   "normal": {
+    "alt_depth": 44,
+    "alt_detected": true,
+    "depth": 89,
+    "evaluable": true,
+    "genotype": "0/1",
+    "sample": "SAMPLE-NORMAL-002",
+    "vaf": 0.4943820224719101
+   },
+   "normalization_changed": false,
+   "original": {
+    "alt": "A",
+    "alt_index": 0,
+    "chrom": "chrS2",
+    "id": null,
+    "line": 18,
+    "n_alts": 1,
+    "pos": 982,
+    "ref": "G"
+   },
+   "points": 2,
+   "pos": 982,
+   "protein_position": 45,
+   "qc_notes": [],
+   "qual": 100.0,
+   "ref": "G",
+   "ref_depth": 41,
+   "review_status": "PENDING_REVIEW",
+   "tier_hint": "IV-hint",
+   "transcript_id": "SYNT0003.1",
+   "vaf": 0.4875,
+   "variant_class": "SNV"
+  },
+  {
+   "alt": "T",
+   "alt_depth": 21,
+   "annotations": [
+    {
+     "amino_acids": "P/L",
+     "annotation_source": "oncointerpret-genemodel",
+     "annotation_version": "1.0.0",
+     "biotype": "protein_coding",
+     "canonical": true,
+     "codons": "cCg/cTg",
+     "consequence": "missense_variant",
+     "consequences": [
+      "missense_variant"
+     ],
+     "exon": "2/2",
+     "gene_id": "SYNG0003",
+     "gene_symbol": "SYNG3",
+     "hgvs_c": "c.209C>T",
+     "hgvs_p": "p.Pro70Leu",
+     "impact": "MODERATE",
+     "intron": null,
+     "mane_select": false,
+     "most_severe": "missense_variant",
+     "notes": [],
+     "protein_position": 70,
+     "strand": "+",
+     "transcript_id": "SYNT0003.1"
+    }
+   ],
+   "assembly": "SYNTHETIC-MINI-1",
+   "assessment": {
+    "candidate_level": "CANDIDATE",
+    "disease_match": false,
+    "evidence_state": "EVIDENCE_AVAILABLE",
+    "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+    "points": 3,
+    "population_class": "NOT_ASSESSED",
+    "reasons": [
+     {
+      "points": 2,
+      "rule_id": "R-CSQ-1",
+      "text": "Consequence missense_variant (impact MODERATE)"
+     },
+     {
+      "points": 0,
+      "rule_id": "R-POP-4",
+      "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+     },
+     {
+      "points": 1,
+      "rule_id": "R-CV-3",
+      "text": "ClinVar conflicting classifications [SYN0005]"
+     }
+    ],
+    "rule_set_version": "oncointerpret-rules-1.0.0",
+    "tier_hint": "III-hint",
+    "tier_hint_basis": "Simplified heuristic informed by AMP/ASCO/CAP tier concepts; not a tier assignment; no guideline compliance is claimed."
+   },
+   "caller_filters": [
+    "PASS"
+   ],
+   "candidate_level": "CANDIDATE",
+   "chrom": "chrS2",
+   "clinvar": "Conflicting classifications of pathogenicity",
+   "clinvar_review_stars": 1,
+   "cohort": {
+    "cohort_build": "SYNTHETIC-MINI-1",
+    "gene": "SYNG3",
+    "gene_frequency": 0.1,
+    "n_gene_mutated": 5,
+    "n_profiled": 50,
+    "n_protein_change": 5,
+    "protein_change": "p.P70L",
+    "protein_change_frequency": 0.1,
+    "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+    "study_id": "synthetic_demo_study",
+    "study_name": "Synthetic demo cohort (fictional)"
+   },
+   "consequence": "missense_variant",
+   "depth": 65,
+   "evidence": [
+    {
+     "assertion": "Conflicting classifications of pathogenicity",
+     "direction": null,
+     "disease_context": "Synthetic disorder B",
+     "evidence_category": "CLINICAL_SIGNIFICANCE",
+     "evidence_level": null,
+     "evidence_type": "GERMLINE_CLASSIFICATION",
+     "parser_version": "1.0.0",
+     "payload": {
+      "allele_id": "9000005",
+      "clnrevstat_raw": "criteria_provided,_conflicting_classifications",
+      "clnsig_raw": "Conflicting_classifications_of_pathogenicity",
+      "gene_info": "SYNG3:3"
+     },
+     "retrieved_at": "2026-01-01T00:00:00+00:00",
+     "review_stars": 1,
+     "review_status": "criteria provided, conflicting classifications",
+     "significance": null,
+     "source": "ClinVar",
+     "source_record_id": "SYN0005",
+     "source_release": "SYNTHETIC-FIXTURE-1",
+     "source_url": null,
+     "statement": "ClinVar Conflicting classifications of pathogenicity (criteria provided, conflicting classifications)",
+     "therapy": null
+    }
+   ],
+   "evidence_count": 1,
+   "filter_reasons": [],
+   "filter_status": "PASS",
+   "gene_symbol": "SYNG3",
+   "genotype": "0/1",
+   "gnomad_af": null,
+   "hgvs_c": "c.209C>T",
+   "hgvs_p": "p.Pro70Leu",
+   "impact": "MODERATE",
+   "key": "SYNTHETIC-MINI-1:chrS2:1458:C:T",
+   "normal": {
+    "alt_depth": 0,
+    "alt_detected": false,
+    "depth": 40,
+    "evaluable": true,
+    "genotype": "0/0",
+    "sample": "SAMPLE-NORMAL-002",
+    "vaf": 0.0
+   },
+   "normalization_changed": false,
+   "original": {
+    "alt": "T",
+    "alt_index": 0,
+    "chrom": "chrS2",
+    "id": null,
+    "line": 19,
+    "n_alts": 1,
+    "pos": 1458,
+    "ref": "C"
+   },
+   "points": 3,
+   "pos": 1458,
+   "protein_position": 70,
+   "qc_notes": [],
+   "qual": 100.0,
+   "ref": "C",
+   "ref_depth": 44,
+   "review_status": "PENDING_REVIEW",
+   "tier_hint": "III-hint",
+   "transcript_id": "SYNT0003.1",
+   "vaf": 0.3230769230769231,
+   "variant_class": "SNV"
+  }
+ ]
+}

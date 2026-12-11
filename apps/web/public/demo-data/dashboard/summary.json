@@ -1,0 +1,404 @@
+{
+ "alerts": [
+  {
+   "href": "/analyses/a7a4b03c-6976-58b8-b793-0e0cb0fa7d4d",
+   "level": "error",
+   "message": "Analysis for CASE-DEMO-003 failed at VALIDATING (VALIDATION_FAILED)."
+  },
+  {
+   "href": "/evidence",
+   "level": "info",
+   "message": "COSMIC requires a licence and is not queried."
+  },
+  {
+   "href": "/evidence",
+   "level": "info",
+   "message": "OncoKB requires a licence and is not queried."
+  },
+  {
+   "href": null,
+   "level": "info",
+   "message": "Showing synthetic demonstration data only."
+  }
+ ],
+ "biomarkers": {
+  "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+  "case_code": "CASE-DEMO-002",
+  "items": [
+   {
+    "biomarker_type": "TMB",
+    "details": {
+     "counted_variant_keys": [
+      "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+      "SYNTHETIC-MINI-1:chrS1:1529:G:A",
+      "SYNTHETIC-MINI-1:chrS1:5977:C:T",
+      "SYNTHETIC-MINI-1:chrS2:1458:C:T"
+     ],
+     "denominator_bases": 1000000,
+     "denominator_mb": 1.0,
+     "excluded": {
+      "CONSEQUENCE_NOT_COUNTED": 1,
+      "GERMLINE_IN_MATCHED_NORMAL": 2
+     },
+     "numerator": 4,
+     "resolved_germline_mode": "matched_normal_and_population_db",
+     "scope": "SYNTHETIC-PANEL / synthetic-panel-v1",
+     "variants_considered": 7
+    },
+    "limitations": [
+     "Callable territory is a user-declared value and is not verified against an assay BED file.",
+     "TMB values are not comparable across assays, territories, or inclusion policies; thresholds are assay-specific.",
+     "Germline handling mode: matched_normal_and_population_db.",
+     "Population filtering used a SUBSET snapshot: absence from the snapshot does not exclude a germline variant.",
+     "Very few counted variants: the estimate has high statistical uncertainty."
+    ],
+    "method": "oncointerpret-tmb",
+    "method_version": "1.0.0",
+    "parameters": {
+     "assay_type": "SYNTHETIC-PANEL",
+     "callable_bases": 1000000,
+     "panel_name": "synthetic-panel-v1",
+     "policy": {
+      "counted_consequences": [
+       "missense_variant",
+       "stop_gained",
+       "stop_lost",
+       "start_lost",
+       "frameshift_variant",
+       "inframe_insertion",
+       "inframe_deletion",
+       "protein_altering_variant",
+       "splice_acceptor_variant",
+       "splice_donor_variant"
+      ],
+      "germline_handling": "auto",
+      "include_indels": true,
+      "population_af_threshold": 0.001,
+      "reference_threshold": null,
+      "require_filter_pass": true
+     },
+     "resolved_germline_mode": "matched_normal_and_population_db"
+    },
+    "reason": null,
+    "status": "AVAILABLE",
+    "unit": "mutations/Mb",
+    "value": 4.0
+   },
+   {
+    "biomarker_type": "MSI",
+    "details": {},
+    "limitations": [
+     "MSI status requires a validated upstream method and suitable input data."
+    ],
+    "method": "imported-msi-result",
+    "method_version": "n/a",
+    "parameters": {},
+    "reason": "No MSI tool result was supplied. MSI cannot be inferred from a small-variant VCF; import the output of a dedicated MSI method (e.g. MSIsensor-pro, MSIsensor2, mSINGS) with its QC.",
+    "status": "NOT_AVAILABLE",
+    "unit": null,
+    "value": null
+   },
+   {
+    "biomarker_type": "HRD",
+    "details": {},
+    "limitations": [],
+    "method": "n/a",
+    "method_version": "n/a",
+    "parameters": {},
+    "reason": "HRD module is planned and not implemented (requires genome-wide CNV/LOH or signature inputs and separate validation).",
+    "status": "NOT_AVAILABLE",
+    "unit": null,
+    "value": null
+   }
+  ]
+ },
+ "counts": {
+  "failed_runs": 1,
+  "pending_review": 24
+ },
+ "generated_at": "2026-12-09T11:04:19+00:00",
+ "latest_analysis": {
+  "case_code": "CASE-DEMO-002",
+  "finished_at": "2026-12-09T11:02:51+00:00",
+  "id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+  "sample_code": "SAMPLE-TUMOR-002",
+  "status": "COMPLETED",
+  "synthetic": true,
+  "tumor_type": "Synthetic carcinoma (demo)"
+ },
+ "latest_report": {
+  "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+  "created_at": "2026-12-09T11:02:51+00:00",
+  "filename": "report.pdf",
+  "format": "pdf",
+  "id": "90e71d99-1e89-5259-a49b-d7079e6b691b",
+  "sections": [
+   {
+    "included": true,
+    "label": "Variant annotation"
+   },
+   {
+    "included": true,
+    "label": "Biomarker analysis"
+   },
+   {
+    "included": true,
+    "label": "Gene\u2013drug evidence"
+   },
+   {
+    "included": true,
+    "label": "Provenance and limitations"
+   }
+  ]
+ },
+ "scope": "static demo (all synthetic)",
+ "series": {
+  "analyses": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3
+  ],
+  "labels": [
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-14",
+   "2026-11-15",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-21",
+   "2026-11-22",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-28",
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09"
+  ],
+  "successful": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2
+  ]
+ },
+ "top_candidate": {
+  "analysis_id": "47e9bb2b-c986-5f0e-ad00-8fd8feb0cc51",
+  "candidate_level": "CANDIDATE_HIGH",
+  "consequence": "missense_variant",
+  "evidence": {
+   "civic": {
+    "best_level": "B",
+    "disease_matched": true,
+    "n": 2
+   },
+   "clinvar": {
+    "assertion": "Pathogenic",
+    "id": "SYN0001",
+    "review_status": "criteria provided, multiple submitters, no conflicts"
+   },
+   "gnomad": {
+    "af": 2e-05
+   }
+  },
+  "gene_symbol": "SYNG1",
+  "hgvs_c": "c.119G>A",
+  "hgvs_p": "p.Arg40Gln",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "points": 8,
+  "reasons": [
+   {
+    "points": 2,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence missense_variant (impact MODERATE)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-3",
+    "text": "Present in population snapshot (AF 2e-05)"
+   },
+   {
+    "points": 2,
+    "rule_id": "R-CV-1",
+    "text": "ClinVar Pathogenic (criteria provided, multiple submitters, no conflicts) [SYN0001]"
+   },
+   {
+    "points": 3,
+    "rule_id": "R-EVID-1",
+    "text": "CIViC therapeutic association evidence level B [EID9001]"
+   },
+   {
+    "points": 1,
+    "rule_id": "R-EVID-2",
+    "text": "Evidence disease context matches the sample tumor type"
+   }
+  ],
+  "review_status": "PENDING_REVIEW",
+  "sample_variant_id": "35c51d55-60d6-5dd3-bae3-93049ee799a1",
+  "synthetic": true,
+  "therapeutic": {
+   "disease_matched": true,
+   "levels": [
+    "B"
+   ],
+   "n_records": 1,
+   "therapies": [
+    "DEMO-THERAPY-A"
+   ]
+  },
+  "tier_hint": "I-hint"
+ },
+ "top_genes": {
+  "denominator": 2,
+  "items": [
+   {
+    "gene": "SYNG2",
+    "n_analyses": 2,
+    "pct": 100.0
+   },
+   {
+    "gene": "SYNG3",
+    "n_analyses": 2,
+    "pct": 100.0
+   },
+   {
+    "gene": "SYNG1",
+    "n_analyses": 2,
+    "pct": 100.0
+   }
+  ],
+  "scope": "Share of 2 completed analyses with a passing protein-altering variant in the gene."
+ },
+ "totals": {
+  "analyses": {
+   "delta_pct": null,
+   "previous": 0,
+   "value": 3
+  },
+  "avg_runtime_seconds": {
+   "delta_pct": null,
+   "n": 2,
+   "previous": null,
+   "value": 0.122
+  },
+  "sources": {
+   "available": 4,
+   "configured": 6,
+   "items": [
+    {
+     "name": "ClinVar",
+     "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+     "status": "STALE",
+     "synthetic": true
+    },
+    {
+     "name": "gnomAD",
+     "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+     "status": "STALE",
+     "synthetic": true
+    },
+    {
+     "name": "CIViC",
+     "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+     "status": "STALE",
+     "synthetic": true
+    },
+    {
+     "name": "COSMIC",
+     "reason": "COSMIC requires a licence/API access under its terms. No credential configured; source not queried.",
+     "status": "LICENSE_REQUIRED",
+     "synthetic": false
+    },
+    {
+     "name": "OncoKB",
+     "reason": "OncoKB requires a licence/API access under its terms. No credential configured; source not queried.",
+     "status": "LICENSE_REQUIRED",
+     "synthetic": false
+    },
+    {
+     "name": "cBioPortal-format cohort",
+     "reason": null,
+     "status": "AVAILABLE",
+     "synthetic": true
+    }
+   ]
+  },
+  "success_rate": {
+   "completed": 2,
+   "delta_pts": null,
+   "denominator": 3,
+   "failed": 1,
+   "previous": null,
+   "value": 66.7
+  }
+ },
+ "window_days": 30
+}

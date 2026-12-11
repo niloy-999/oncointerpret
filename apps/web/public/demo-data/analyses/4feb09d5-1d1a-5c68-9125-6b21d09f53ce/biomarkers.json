@@ -1,0 +1,68 @@
+{
+ "items": [
+  {
+   "biomarker_type": "TMB",
+   "details": {},
+   "limitations": [],
+   "method": "oncointerpret-tmb",
+   "method_version": "1.0.0",
+   "parameters": {
+    "assay_type": "SYNTHETIC-PANEL",
+    "callable_bases": null,
+    "panel_name": "synthetic-panel-v1",
+    "policy": {
+     "counted_consequences": [
+      "missense_variant",
+      "stop_gained",
+      "stop_lost",
+      "start_lost",
+      "frameshift_variant",
+      "inframe_insertion",
+      "inframe_deletion",
+      "protein_altering_variant",
+      "splice_acceptor_variant",
+      "splice_donor_variant"
+     ],
+     "germline_handling": "auto",
+     "include_indels": true,
+     "population_af_threshold": 0.001,
+     "reference_threshold": null,
+     "require_filter_pass": true
+    }
+   },
+   "reason": "callable territory (callable_bases) is not defined for this sample/assay; TMB requires a documented denominator",
+   "status": "NOT_COMPUTABLE",
+   "unit": null,
+   "value": null
+  },
+  {
+   "biomarker_type": "MSI",
+   "details": {},
+   "limitations": [
+    "MSI status requires a validated upstream method and suitable input data."
+   ],
+   "method": "imported-msi-result",
+   "method_version": "n/a",
+   "parameters": {},
+   "reason": "No MSI tool result was supplied. MSI cannot be inferred from a small-variant VCF; import the output of a dedicated MSI method (e.g. MSIsensor-pro, MSIsensor2, mSINGS) with its QC.",
+   "status": "NOT_AVAILABLE",
+   "unit": null,
+   "value": null
+  },
+  {
+   "biomarker_type": "HRD",
+   "details": {},
+   "limitations": [],
+   "method": "n/a",
+   "method_version": "n/a",
+   "parameters": {},
+   "reason": "HRD module is planned and not implemented (requires genome-wide CNV/LOH or signature inputs and separate validation).",
+   "status": "NOT_AVAILABLE",
+   "unit": null,
+   "value": null
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 3
+}

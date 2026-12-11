@@ -1,0 +1,97 @@
+{
+ "alt": "A",
+ "alt_depth": 13,
+ "analysis_id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+ "annotations": [
+  {
+   "amino_acids": null,
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": null,
+   "canonical": false,
+   "codons": null,
+   "consequence": "intergenic_variant",
+   "consequences": [
+    "intergenic_variant"
+   ],
+   "exon": null,
+   "gene_id": null,
+   "gene_symbol": null,
+   "hgvs_c": null,
+   "hgvs_p": null,
+   "impact": "MODIFIER",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "intergenic_variant",
+   "notes": [],
+   "protein_position": null,
+   "strand": null,
+   "transcript_id": null
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "NO_EXTERNAL_EVIDENCE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "NOT_ASSESSED",
+  "reasons": [
+   {
+    "points": 0,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence intergenic_variant (impact MODIFIER)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-4",
+    "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": null
+ },
+ "candidate_level": "LOW_PRIORITY",
+ "case_code": "CASE-DEMO-001",
+ "chrom": "chrS2",
+ "clinvar": null,
+ "cohort": null,
+ "consequence": "intergenic_variant",
+ "depth": 50,
+ "evidence": [],
+ "evidence_count": 0,
+ "filter_reasons": [],
+ "filter_status": "PASS",
+ "gene_symbol": null,
+ "genotype": "0/1",
+ "gnomad_af": null,
+ "hgvs_c": null,
+ "hgvs_p": null,
+ "id": "aa470055-0eb0-5078-9d81-ac492846da82",
+ "impact": "MODIFIER",
+ "key": "SYNTHETIC-MINI-1:chrS2:11000:G:A",
+ "normal": null,
+ "normalization_changed": false,
+ "notes": [],
+ "original": {
+  "alt": "A",
+  "alt_index": 0,
+  "chrom": "chrS2",
+  "id": null,
+  "line": 31,
+  "n_alts": 1,
+  "pos": 11000,
+  "ref": "G"
+ },
+ "points": 0,
+ "pos": 11000,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "G",
+ "ref_depth": 37,
+ "review_status": "PENDING_REVIEW",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-001",
+ "synthetic": true,
+ "tier_hint": null,
+ "vaf": 0.26,
+ "variant_class": "SNV"
+}

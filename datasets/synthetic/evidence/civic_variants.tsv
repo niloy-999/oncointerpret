@@ -1,0 +1,5 @@
+variant_id	gene	variant_name	chromosome	start	stop	reference_bases	variant_bases	reference_build	variant_civic_url
+1	SYNG1	R40Q	chrS1	1169	1169	G	A	SYNTHETIC-MINI-1	synthetic://civic-fixture/variants/1
+2	SYNG2	E25K	chrS1	5977	5977	C	T	SYNTHETIC-MINI-1	synthetic://civic-fixture/variants/2
+3	SYNG3	P31fs	chrS2	937	937	G	GC	SYNTHETIC-MINI-1	synthetic://civic-fixture/variants/3
+4	SYNG1	W60*	chrS1	1529	1529	G	A	SYNTHETIC-MINI-1	synthetic://civic-fixture/variants/4

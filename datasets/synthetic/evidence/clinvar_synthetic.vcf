@@ -1,0 +1,17 @@
+##fileformat=VCFv4.2
+##source=ClinVar-format SYNTHETIC FIXTURE (fictional records)
+##fileDate=2026-01-01
+##reference=SYNTHETIC-MINI-1
+##INFO=<ID=CLNSIG,Number=.,Type=String,Description="Clinical significance">
+##INFO=<ID=CLNREVSTAT,Number=.,Type=String,Description="Review status">
+##INFO=<ID=CLNDN,Number=.,Type=String,Description="Condition names">
+##INFO=<ID=ALLELEID,Number=1,Type=Integer,Description="Allele ID">
+##INFO=<ID=GENEINFO,Number=1,Type=String,Description="Gene">
+##contig=<ID=chrS1,length=9000>
+##contig=<ID=chrS2,length=12000>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chrS1	1169	SYN0001	G	A	.	.	ALLELEID=9000001;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Synthetic_disorder_A;GENEINFO=SYNG1:1
+chrS1	1529	SYN0002	G	A	.	.	ALLELEID=9000002;CLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Synthetic_disorder_A;GENEINFO=SYNG1:1
+chrS1	5977	SYN0003	C	T	.	.	ALLELEID=9000003;CLNSIG=Uncertain_significance;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=not_provided;GENEINFO=SYNG2:2
+chrS2	982	SYN0004	G	A	.	.	ALLELEID=9000004;CLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=not_specified;GENEINFO=SYNG3:3
+chrS2	1458	SYN0005	C	T	.	.	ALLELEID=9000005;CLNSIG=Conflicting_classifications_of_pathogenicity;CLNREVSTAT=criteria_provided,_conflicting_classifications;CLNDN=Synthetic_disorder_B;GENEINFO=SYNG3:3

@@ -1,0 +1,26 @@
+##gff-version 3
+# SYNTHETIC gene model for SYNTHETIC-MINI-1: fictional genes
+chrS1	synthetic	gene	1001	2799	.	+	.	ID=gene:SYNG0001;Name=SYNG1;biotype=protein_coding
+chrS1	synthetic	mRNA	1001	2799	.	+	.	ID=transcript:SYNT0001.1;Parent=gene:SYNG0001;Name=SYNG1-201;biotype=protein_coding;tag=Ensembl_canonical
+chrS1	synthetic	exon	1001	1200	.	+	.	Parent=transcript:SYNT0001.1
+chrS1	synthetic	exon	1500	1649	.	+	.	Parent=transcript:SYNT0001.1
+chrS1	synthetic	exon	2000	2149	.	+	.	Parent=transcript:SYNT0001.1
+chrS1	synthetic	exon	2600	2799	.	+	.	Parent=transcript:SYNT0001.1
+chrS1	synthetic	CDS	1051	1200	.	+	0	Parent=transcript:SYNT0001.1
+chrS1	synthetic	CDS	1500	1649	.	+	0	Parent=transcript:SYNT0001.1
+chrS1	synthetic	CDS	2000	2149	.	+	0	Parent=transcript:SYNT0001.1
+chrS1	synthetic	CDS	2600	2719	.	+	0	Parent=transcript:SYNT0001.1
+chrS1	synthetic	gene	5000	6099	.	-	.	ID=gene:SYNG0002;Name=SYNG2;biotype=protein_coding
+chrS1	synthetic	mRNA	5000	6099	.	-	.	ID=transcript:SYNT0002.1;Parent=gene:SYNG0002;Name=SYNG2-201;biotype=protein_coding;tag=Ensembl_canonical
+chrS1	synthetic	exon	5000	5099	.	-	.	Parent=transcript:SYNT0002.1
+chrS1	synthetic	exon	5400	5549	.	-	.	Parent=transcript:SYNT0002.1
+chrS1	synthetic	exon	5900	6099	.	-	.	Parent=transcript:SYNT0002.1
+chrS1	synthetic	CDS	5040	5099	.	-	0	Parent=transcript:SYNT0002.1
+chrS1	synthetic	CDS	5400	5549	.	-	0	Parent=transcript:SYNT0002.1
+chrS1	synthetic	CDS	5900	6049	.	-	0	Parent=transcript:SYNT0002.1
+chrS2	synthetic	gene	800	1599	.	+	.	ID=gene:SYNG0003;Name=SYNG3;biotype=protein_coding
+chrS2	synthetic	mRNA	800	1599	.	+	.	ID=transcript:SYNT0003.1;Parent=gene:SYNG0003;Name=SYNG3-201;biotype=protein_coding;tag=Ensembl_canonical
+chrS2	synthetic	exon	800	999	.	+	.	Parent=transcript:SYNT0003.1
+chrS2	synthetic	exon	1400	1599	.	+	.	Parent=transcript:SYNT0003.1
+chrS2	synthetic	CDS	850	999	.	+	0	Parent=transcript:SYNT0003.1
+chrS2	synthetic	CDS	1400	1489	.	+	0	Parent=transcript:SYNT0003.1

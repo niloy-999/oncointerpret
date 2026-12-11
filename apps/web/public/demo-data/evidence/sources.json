@@ -1,0 +1,85 @@
+{
+ "items": [
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 5,
+   "name": "ClinVar",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 3,
+   "name": "gnomAD",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://gnomad.broadinstitute.org/policies"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "coverage": "subset",
+   "kind": "variant",
+   "n_records": 5,
+   "name": "CIViC",
+   "reason": "snapshot retrieved 342 days ago (> 180); results shown but may be outdated",
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "STALE",
+   "synthetic": true,
+   "terms_url": "https://civicdb.org/about"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "coverage": "none",
+   "kind": "variant",
+   "n_records": 0,
+   "name": "COSMIC",
+   "reason": "COSMIC requires a licence/API access under its terms. No credential configured; source not queried.",
+   "release_version": null,
+   "retrieved_at": null,
+   "status": "LICENSE_REQUIRED",
+   "synthetic": false,
+   "terms_url": "https://cancer.sanger.ac.uk/cosmic/license"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "coverage": "none",
+   "kind": "variant",
+   "n_records": 0,
+   "name": "OncoKB",
+   "reason": "OncoKB requires a licence/API access under its terms. No credential configured; source not queried.",
+   "release_version": null,
+   "retrieved_at": null,
+   "status": "LICENSE_REQUIRED",
+   "synthetic": false,
+   "terms_url": "https://www.oncokb.org/terms"
+  },
+  {
+   "assembly": "SYNTHETIC-MINI-1",
+   "coverage": null,
+   "kind": "cohort",
+   "n_records": 0,
+   "name": "cBioPortal-format cohort",
+   "reason": null,
+   "release_version": "SYNTHETIC-FIXTURE-1",
+   "retrieved_at": "2026-01-01T00:00:00+00:00",
+   "status": "AVAILABLE",
+   "synthetic": true,
+   "terms_url": "https://docs.cbioportal.org/user-guide/faq/#what-are-the-data-use-terms"
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 6
+}

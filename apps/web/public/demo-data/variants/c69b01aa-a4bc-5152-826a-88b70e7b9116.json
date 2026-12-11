@@ -1,0 +1,136 @@
+{
+ "alt": "C",
+ "alt_depth": 12,
+ "analysis_id": "4feb09d5-1d1a-5c68-9125-6b21d09f53ce",
+ "annotations": [
+  {
+   "amino_acids": null,
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": null,
+   "consequence": "intron_variant",
+   "consequences": [
+    "intron_variant"
+   ],
+   "exon": null,
+   "gene_id": "SYNG0001",
+   "gene_symbol": "SYNG1",
+   "hgvs_c": "c.151-100T>C",
+   "hgvs_p": null,
+   "impact": "MODIFIER",
+   "intron": "1/3",
+   "mane_select": false,
+   "most_severe": "intron_variant",
+   "notes": [],
+   "protein_position": null,
+   "strand": "+",
+   "transcript_id": "SYNT0001.1"
+  },
+  {
+   "amino_acids": null,
+   "annotation_source": "oncointerpret-genemodel",
+   "annotation_version": "1.0.0",
+   "biotype": "protein_coding",
+   "canonical": true,
+   "codons": null,
+   "consequence": "downstream_gene_variant",
+   "consequences": [
+    "downstream_gene_variant"
+   ],
+   "exon": null,
+   "gene_id": "SYNG0002",
+   "gene_symbol": "SYNG2",
+   "hgvs_c": null,
+   "hgvs_p": null,
+   "impact": "MODIFIER",
+   "intron": null,
+   "mane_select": false,
+   "most_severe": "downstream_gene_variant",
+   "notes": [
+    "distance=3600"
+   ],
+   "protein_position": null,
+   "strand": "-",
+   "transcript_id": "SYNT0002.1"
+  }
+ ],
+ "assembly": "SYNTHETIC-MINI-1",
+ "assessment": {
+  "evidence_state": "NO_EXTERNAL_EVIDENCE",
+  "notice": "Automated candidate prioritization; not an expert-reviewed interpretation. Research use only.",
+  "population_class": "NOT_ASSESSED",
+  "reasons": [
+   {
+    "points": 0,
+    "rule_id": "R-CSQ-1",
+    "text": "Consequence intron_variant (impact MODIFIER)"
+   },
+   {
+    "points": 0,
+    "rule_id": "R-POP-4",
+    "text": "Not found in a SUBSET population snapshot; absence is not interpretable"
+   }
+  ],
+  "rule_set_version": "oncointerpret-rules-1.0.0",
+  "tier_hint_basis": null
+ },
+ "candidate_level": "LOW_PRIORITY",
+ "case_code": "CASE-DEMO-001",
+ "chrom": "chrS1",
+ "clinvar": null,
+ "cohort": {
+  "cohort_build": "SYNTHETIC-MINI-1",
+  "gene": "SYNG1",
+  "gene_frequency": 0.28,
+  "n_gene_mutated": 14,
+  "n_profiled": 50,
+  "n_protein_change": null,
+  "protein_change": null,
+  "protein_change_frequency": null,
+  "scope": "gene-level and exact protein-change match by symbol; transcript/build differences between the cohort and this run are not reconciled",
+  "study_id": "synthetic_demo_study",
+  "study_name": "Synthetic demo cohort (fictional)"
+ },
+ "consequence": "intron_variant",
+ "depth": 47,
+ "evidence": [],
+ "evidence_count": 0,
+ "filter_reasons": [],
+ "filter_status": "PASS",
+ "gene_symbol": "SYNG1",
+ "genotype": "0/1",
+ "gnomad_af": null,
+ "hgvs_c": "c.151-100T>C",
+ "hgvs_p": null,
+ "id": "c69b01aa-a4bc-5152-826a-88b70e7b9116",
+ "impact": "MODIFIER",
+ "key": "SYNTHETIC-MINI-1:chrS1:1400:T:C",
+ "normal": null,
+ "normalization_changed": false,
+ "notes": [],
+ "original": {
+  "alt": "C",
+  "alt_index": 0,
+  "chrom": "chrS1",
+  "id": null,
+  "line": 18,
+  "n_alts": 1,
+  "pos": 1400,
+  "ref": "T"
+ },
+ "points": 0,
+ "pos": 1400,
+ "qc_notes": [],
+ "qual": 100.0,
+ "ref": "T",
+ "ref_depth": 35,
+ "review_status": "PENDING_REVIEW",
+ "reviews": [],
+ "sample_code": "SAMPLE-TUMOR-001",
+ "synthetic": true,
+ "tier_hint": null,
+ "vaf": 0.2553191489361702,
+ "variant_class": "SNV"
+}

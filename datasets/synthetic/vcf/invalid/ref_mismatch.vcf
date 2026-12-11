@@ -1,0 +1,31 @@
+##fileformat=VCFv4.2
+##source=synthetic-generator (SYNTHETIC DATA - fictional)
+##reference=SYNTHETIC-MINI-1
+##contig=<ID=chrS1,length=9000,assembly=SYNTHETIC-MINI-1>
+##contig=<ID=chrS2,length=12000,assembly=SYNTHETIC-MINI-1>
+##FILTER=<ID=PASS,Description="All filters passed">
+##FILTER=<ID=LowQual,Description="Low quality (synthetic)">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE-TUMOR-001
+chrS1	1020	.	C	A	100	PASS	.	GT:AD:DP	0/1:33,11:44
+chrS1	1110	.	G	A	100	PASS	.	GT:AD:DP	0/1:50,50:100
+chrS1	1169	.	G	A	100	PASS	.	GT:AD:DP	0/1:60,40:100
+chrS1	1202	.	T	C	100	PASS	.	GT:AD:DP	0/1:40,18:58
+chrS1	1206	.	A	G	100	PASS	.	GT:AD:DP	0/1:38,14:52
+chrS1	1400	.	T	C	100	PASS	.	GT:AD:DP	0/1:35,12:47
+chrS1	1529	.	G	A	100	PASS	.	GT:AD:DP	0/1:55,25:80
+chrS1	1589	.	C	A	100	PASS	.	GT:AD:DP	0/1:70,30:100
+chrS1	1618	.	A	G,T	100	PASS	.	GT:AD:DP	0/1/2:50,20,12:82
+chrS1	2026	.	TGAG	T	100	PASS	.	GT:AD:DP	0/1:45,22:67
+chrS1	2117	.	G	A	100	LowQual	.	GT:AD:DP	0/1:30,9:39
+chrS1	5520	.	TT	T	100	PASS	.	GT:AD:DP	0/1:48,20:68
+chrS1	5977	.	C	T	100	PASS	.	GT:AD:DP	0/1:52,28:80
+chrS2	908	.	C	T	100	PASS	.	GT:AD:DP	0/1:4,2:6
+chrS2	941	.	C	CC	100	PASS	.	GT:AD:DP	0/1:46,19:65
+chrS2	982	.	G	A	100	PASS	.	GT:AD:DP	0/1:41,39:80
+chrS2	1100	.	A	G	100	PASS	.	GT:AD:DP	./.:.:.
+chrS2	1458	.	C	T	100	PASS	.	GT:AD:DP	0/1:44,21:65
+chrS2	11000	.	G	A	100	PASS	.	GT:AD:DP	0/1:37,13:50

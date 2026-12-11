@@ -1,0 +1,9 @@
+# Research use only — not for clinical decision-making.
+gene_symbol,variant_key,hgvs_c,hgvs_p,consequence,impact,variant_class,vaf,depth,alt_depth,filter_status,filter_reasons,clinvar,gnomad_af,evidence_count,candidate_level,points,tier_hint,review_status,transcript_id
+SYNG1,,c.119G>A,p.Arg40Gln,missense_variant,MODERATE,SNV,0.4,100,40,PASS,,Pathogenic,2e-05,4,CANDIDATE_HIGH,8,I-hint,PENDING_REVIEW,SYNT0001.1
+SYNG1,,c.180G>A,p.Trp60Ter,stop_gained,HIGH,SNV,0.3125,80,25,PASS,,Pathogenic,,2,CANDIDATE_HIGH,7,II-hint,PENDING_REVIEW,SYNT0001.1
+SYNG1,,c.240C>A,p.Gly80=,synonymous_variant,LOW,SNV,0.3,100,30,PASS,,,,0,LOW_PRIORITY,0,,PENDING_REVIEW,SYNT0001.1
+SYNG1,,c.389C>T,p.Ala130Val,missense_variant,MODERATE,SNV,0.47368421052631576,57,27,PASS,,,,0,INSUFFICIENT_EVIDENCE,2,III-hint,PENDING_REVIEW,SYNT0001.1
+SYNG2,,c.73G>A,p.Glu25Lys,missense_variant,MODERATE,SNV,0.35,80,28,PASS,,Uncertain significance,,2,CANDIDATE,4,III-hint,PENDING_REVIEW,SYNT0002.1
+SYNG3,,c.133G>A,p.Asp45Asn,missense_variant,MODERATE,SNV,0.4875,80,39,PASS,,Benign,0.21,2,LOW_PRIORITY,2,IV-hint,PENDING_REVIEW,SYNT0003.1
+SYNG3,,c.209C>T,p.Pro70Leu,missense_variant,MODERATE,SNV,0.3230769230769231,65,21,PASS,,Conflicting classifications of pathogenicity,,1,CANDIDATE,3,III-hint,PENDING_REVIEW,SYNT0003.1

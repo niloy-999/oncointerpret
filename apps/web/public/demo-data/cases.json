@@ -1,0 +1,43 @@
+{
+ "items": [
+  {
+   "case_code": "CASE-DEMO-001",
+   "created_at": "2026-12-09T10:59:49+00:00",
+   "disease_ontology_id": "SYNTHETIC:0001",
+   "id": "9774430f-31ef-5cea-a542-095e63b9dbf0",
+   "n_analyses": 1,
+   "n_samples": 1,
+   "project_id": "95b6ffc8-e617-5beb-add8-ad9068ed2fcb",
+   "project_name": "Demo Precision Oncology",
+   "synthetic": true,
+   "tumor_type": "Synthetic carcinoma (demo)"
+  },
+  {
+   "case_code": "CASE-DEMO-003",
+   "created_at": "2026-12-09T11:01:19+00:00",
+   "disease_ontology_id": "SYNTHETIC:0001",
+   "id": "ef384762-60e5-5b00-be58-cf9e50508895",
+   "n_analyses": 1,
+   "n_samples": 1,
+   "project_id": "95b6ffc8-e617-5beb-add8-ad9068ed2fcb",
+   "project_name": "Demo Precision Oncology",
+   "synthetic": true,
+   "tumor_type": "Synthetic carcinoma (demo)"
+  },
+  {
+   "case_code": "CASE-DEMO-002",
+   "created_at": "2026-12-09T11:02:49+00:00",
+   "disease_ontology_id": "SYNTHETIC:0001",
+   "id": "8e9f6691-9cfd-5cbe-a2ce-a0abe1b30bbc",
+   "n_analyses": 1,
+   "n_samples": 1,
+   "project_id": "95b6ffc8-e617-5beb-add8-ad9068ed2fcb",
+   "project_name": "Demo Precision Oncology",
+   "synthetic": true,
+   "tumor_type": "Synthetic carcinoma (demo)"
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 3
+}

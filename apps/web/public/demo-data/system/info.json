@@ -1,0 +1,12 @@
+{
+ "app_name": "OncoInterpret",
+ "db": "ok",
+ "environment": "static-demo",
+ "org_name": "Demo Organization",
+ "org_tagline": "Research workspace (synthetic demo)",
+ "queue": "static",
+ "research_use_notice": "Research use only \u2014 not for clinical decision-making.",
+ "synthetic_mode": true,
+ "time": "2026-12-09T11:04:19+00:00",
+ "version": "0.1.0"
+}

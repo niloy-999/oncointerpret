@@ -1,0 +1,92 @@
+{
+ "items": [
+  {
+   "biomarker_type": "TMB",
+   "details": {
+    "counted_variant_keys": [
+     "SYNTHETIC-MINI-1:chrS1:1169:G:A",
+     "SYNTHETIC-MINI-1:chrS1:1529:G:A",
+     "SYNTHETIC-MINI-1:chrS1:5977:C:T",
+     "SYNTHETIC-MINI-1:chrS2:1458:C:T"
+    ],
+    "denominator_bases": 1000000,
+    "denominator_mb": 1.0,
+    "excluded": {
+     "CONSEQUENCE_NOT_COUNTED": 1,
+     "GERMLINE_IN_MATCHED_NORMAL": 2
+    },
+    "numerator": 4,
+    "resolved_germline_mode": "matched_normal_and_population_db",
+    "scope": "SYNTHETIC-PANEL / synthetic-panel-v1",
+    "variants_considered": 7
+   },
+   "limitations": [
+    "Callable territory is a user-declared value and is not verified against an assay BED file.",
+    "TMB values are not comparable across assays, territories, or inclusion policies; thresholds are assay-specific.",
+    "Germline handling mode: matched_normal_and_population_db.",
+    "Population filtering used a SUBSET snapshot: absence from the snapshot does not exclude a germline variant.",
+    "Very few counted variants: the estimate has high statistical uncertainty."
+   ],
+   "method": "oncointerpret-tmb",
+   "method_version": "1.0.0",
+   "parameters": {
+    "assay_type": "SYNTHETIC-PANEL",
+    "callable_bases": 1000000,
+    "panel_name": "synthetic-panel-v1",
+    "policy": {
+     "counted_consequences": [
+      "missense_variant",
+      "stop_gained",
+      "stop_lost",
+      "start_lost",
+      "frameshift_variant",
+      "inframe_insertion",
+      "inframe_deletion",
+      "protein_altering_variant",
+      "splice_acceptor_variant",
+      "splice_donor_variant"
+     ],
+     "germline_handling": "auto",
+     "include_indels": true,
+     "population_af_threshold": 0.001,
+     "reference_threshold": null,
+     "require_filter_pass": true
+    },
+    "resolved_germline_mode": "matched_normal_and_population_db"
+   },
+   "reason": null,
+   "status": "AVAILABLE",
+   "unit": "mutations/Mb",
+   "value": 4.0
+  },
+  {
+   "biomarker_type": "MSI",
+   "details": {},
+   "limitations": [
+    "MSI status requires a validated upstream method and suitable input data."
+   ],
+   "method": "imported-msi-result",
+   "method_version": "n/a",
+   "parameters": {},
+   "reason": "No MSI tool result was supplied. MSI cannot be inferred from a small-variant VCF; import the output of a dedicated MSI method (e.g. MSIsensor-pro, MSIsensor2, mSINGS) with its QC.",
+   "status": "NOT_AVAILABLE",
+   "unit": null,
+   "value": null
+  },
+  {
+   "biomarker_type": "HRD",
+   "details": {},
+   "limitations": [],
+   "method": "n/a",
+   "method_version": "n/a",
+   "parameters": {},
+   "reason": "HRD module is planned and not implemented (requires genome-wide CNV/LOH or signature inputs and separate validation).",
+   "status": "NOT_AVAILABLE",
+   "unit": null,
+   "value": null
+  }
+ ],
+ "page": 1,
+ "page_size": 25,
+ "total": 3
+}

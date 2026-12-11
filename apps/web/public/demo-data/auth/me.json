@@ -1,0 +1,13 @@
+{
+ "email": "demo@example.org",
+ "full_name": "Demo Analyst",
+ "id": "34124283-0563-5f64-869d-ac591c5a91ef",
+ "is_active": true,
+ "permissions": [
+  "*"
+ ],
+ "roles": [
+  "admin"
+ ],
+ "title": "Bioinformatician"
+}
