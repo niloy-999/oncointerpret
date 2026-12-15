@@ -1,0 +1,16 @@
+variant_id	gene	variant_name	chromosome	start	stop	reference_bases	variant_bases	reference_build	variant_civic_url
+1	EGFR	L858R	chr7	15757	15757	T	G	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/1
+2	EGFR	T790M	chr7	15174	15174	C	T	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/2
+3	EGFR	E746_A750del	chr7	15040	15055	GGAATTAAGAGAAGCA	G	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/3
+4	KRAS	G12C	chr12	2153	2153	C	A	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/4
+5	KRAS	G12D	chr12	2152	2152	C	T	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/5
+6	KRAS	Q61H	chr12	2004	2004	T	G	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/6
+7	NRAS	Q61R	chr1	1797	1797	T	C	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/7
+8	BRAF	V600E	chr7	2007	2007	A	T	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/8
+9	PIK3CA	E545K	chr3	5236	5236	G	A	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/9
+10	PIK3CA	H1047R	chr3	9766	9766	A	G	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/10
+11	PTEN	R130*	chr10	1366	1366	C	T	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/11
+12	IDH1	R132H	chr2	2915	2915	C	T	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/12
+13	TP53	R175H	chr17	2219	2219	C	T	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/13
+14	TP53	R248Q	chr17	1615	1615	C	T	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/14
+15	TP53	R273H	chr17	1540	1540	C	T	ONCO-DEMO-PANEL-1	demo://civic-illustrative/variants/15

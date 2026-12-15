@@ -1,0 +1,33 @@
+##fileformat=VCFv4.2
+##source=Mutect2 2.2.0 (SYNTHETIC DEMONSTRATION DATA - fictional)
+##reference=ONCO-DEMO-PANEL-1 (generated compact genome; not GRCh38)
+##contig=<ID=chr1,length=2538,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr2,length=4172,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr3,length=10423,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr7,length=19292,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr10,length=4294,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr12,length=2746,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr17,length=4183,assembly=ONCO-DEMO-PANEL-1>
+##FILTER=<ID=PASS,Description="All filters passed">
+##FILTER=<ID=weak_evidence,Description="Mutation does not meet likelihood threshold">
+##FILTER=<ID=strand_bias,Description="Evidence for alt allele comes from one read direction only">
+##FILTER=<ID=map_qual,Description="Ref and alt reads have inconsistent mapping qualities">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	LUAD-0142-T1	LUAD-0142-N
+chr2	3490	.	A	G	100	PASS	.	GT:AD:DP	0/1:245,110:355	0/0:220,0:220
+chr3	1992	.	T	A	100	PASS	.	GT:AD:DP	0/1:248,96:344	0/0:220,0:220
+chr3	3726	.	G	A	30	weak_evidence	.	GT:AD:DP	0/1:182,8:190	0/0:200,0:200
+chr7	5027	.	G	T	100	PASS	.	GT:AD:DP	0/1:250,83:333	0/0:220,0:220
+chr7	8267	.	A	C	100	PASS	.	GT:AD:DP	0/1:173,187:360	0/1:114,114:228
+chr7	12033	.	G	A	100	PASS	.	GT:AD:DP	0/1:252,48:300	0/0:220,0:220
+chr7	12684	.	G	A	100	PASS	.	GT:AD:DP	0/1:200,177:377	0/1:110,120:230
+chr7	15757	.	T	G	100	PASS	.	GT:AD:DP	0/1:243,169:412	0/0:236,0:236
+chr10	716	.	G	A	30	strand_bias	.	GT:AD:DP	0/1:233,29:262	0/0:210,0:210
+chr10	1209	.	A	C	100	PASS	.	GT:AD:DP	0/1:252,59:311	0/0:220,0:220
+chr12	1320	.	C	T	100	PASS	.	GT:AD:DP	0/1:251,71:322	0/0:220,0:220
+chr17	761	.	T	G	30	map_qual	.	GT:AD:DP	0/1:221,19:240	0/0:205,0:205
+chr17	1540	.	C	T	100	PASS	.	GT:AD:DP	0/1:210,178:388	0/0:251,0:251
+chr17	3409	.	G	C	100	PASS	.	GT:AD:DP	0/1:201,201:402	0/1:124,120:244

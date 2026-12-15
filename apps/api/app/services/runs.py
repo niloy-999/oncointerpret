@@ -33,7 +33,7 @@ def _ensure_upload(db: Session, f: File) -> bool:
     st = storage()
     if st.path(f.storage_key).is_file():
         return True
-    for cand in get_settings().datasets_dir.rglob(f.original_filename):
+    for cand in get_settings().datasets_dir.parent.rglob(f.original_filename):
         if cand.is_file() and hashlib.sha256(cand.read_bytes()).hexdigest() == f.sha256:  # restored only when the content is byte-identical
             dest = st.path(f.storage_key)
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -93,12 +93,12 @@ def build_config(db: Session, run: AnalysisRun, sample: Sample, case: Case, file
     gm = latest_dataset(db, "GENE_MODEL", asm)
     cfg["annotation"] = profile.config.get("annotation") or ({"engine": "genemodel", "gff3": gm.config["gff3"]} if gm else {"engine": "genemodel", "gff3": ""})
     for provider in ("clinvar", "gnomad", "civic"):
-        ds = latest_dataset(db, "EVIDENCE_SNAPSHOT", None, provider)
+        ds = latest_dataset(db, "EVIDENCE_SNAPSHOT", asm, provider)
         if ds:
             c = {k: v for k, v in ds.config.items() if k != "provider"}
             c.setdefault("assembly", ds.assembly)
             cfg["evidence"][provider] = c
-    co = latest_dataset(db, "COHORT")
+    co = latest_dataset(db, "COHORT", asm)
     if co:
         cfg["cohort"] = {k: v for k, v in co.config.items()}
     if run.msi_import:

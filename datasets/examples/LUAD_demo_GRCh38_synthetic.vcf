@@ -1,0 +1,17 @@
+##fileformat=VCFv4.2
+##fileDate=20261216
+##source=OncoInterpret_LUAD_synthetic_demo
+##reference=GRCh38
+##contig=<ID=chr7>
+##contig=<ID=chr12>
+##contig=<ID=chr17>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Synthetic total read depth">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Synthetic alternate allele fraction">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Synthetic read depth for reference and alternate alleles">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Synthetic total read depth">
+##FORMAT=<ID=AF,Number=1,Type=Float,Description="Synthetic alternate allele fraction">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	TCGA-LUAD-DEMO-001
+chr7	55191822	.	T	G	100	PASS	DP=200;AF=0.35	GT:AD:DP:AF	0/1:130,70:200:0.35
+chr12	25245351	.	C	A	100	PASS	DP=180;AF=0.28	GT:AD:DP:AF	0/1:130,50:180:0.28
+chr17	7674220	.	C	T	100	PASS	DP=160;AF=0.22	GT:AD:DP:AF	0/1:125,35:160:0.22

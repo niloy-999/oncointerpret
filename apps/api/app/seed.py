@@ -84,6 +84,36 @@ def register_synthetic_datasets(db: Session, base: Path) -> None:
     db.flush()
 
 
+PANEL_ASM, PANEL_REL, PANEL_RET = "ONCO-DEMO-PANEL-1", "DEMO-PANEL-1.0", "2026-12-01T00:00:00+00:00"
+
+
+def register_panel_datasets(db: Session, base: Path) -> None:
+    """The generated demo panel (real gene symbols, generated genome): reference, gene model, ClinVar/gnomAD/CIViC-format snapshots and a fictional cohort."""
+    if not (base / "reference" / "onco_demo_panel_1.fa").is_file():
+        return
+
+    def add(name: str, kind: str, config: dict) -> None:
+        if db.scalars(select(ReferenceDataset).where(ReferenceDataset.name == name, ReferenceDataset.version == PANEL_REL)).first() is None:
+            db.add(ReferenceDataset(name=name, kind=kind, assembly=PANEL_ASM, version=PANEL_REL, status="AVAILABLE", license="CC0-1.0 (generated data; illustrative records)", synthetic=True, config=config))
+
+    meta = {"release_version": PANEL_REL, "retrieved_at": PANEL_RET, "coverage": "subset"}
+    add("onco_demo_panel_1.fa", "REFERENCE_GENOME", {"fasta": str(base / "reference" / "onco_demo_panel_1.fa")})
+    add("onco_demo_panel_genes.gff3", "GENE_MODEL", {"gff3": str(base / "annotation" / "onco_demo_panel_genes.gff3")})
+    add("clinvar_demo_panel.vcf", "EVIDENCE_SNAPSHOT", {"provider": "clinvar", "path": str(base / "evidence" / "clinvar_demo_panel.vcf"), **meta})
+    add("gnomad_demo_panel.vcf", "EVIDENCE_SNAPSHOT", {"provider": "gnomad", "path": str(base / "evidence" / "gnomad_demo_panel.vcf"), **meta})
+    add("civic (demo panel)", "EVIDENCE_SNAPSHOT", {"provider": "civic", "variants": str(base / "evidence" / "civic_variants.tsv"), "evidence": str(base / "evidence" / "civic_evidence.tsv"), **meta})
+    add("demo_panel_cohort", "COHORT", {"study_dir": str(base / "cohort" / "demo_panel_cohort"), "release_version": PANEL_REL, "retrieved_at": PANEL_RET})
+    cohort = CohortProvider(base / "cohort" / "demo_panel_cohort", retrieved_at=PANEL_RET, release_version=PANEL_REL)
+    if db.scalars(select(CohortStudy).where(CohortStudy.study_code == (cohort.study_id or "demo_panel_cohort"))).first() is None:
+        cs = CohortStudy(study_code=cohort.study_id or "demo_panel_cohort", name=cohort.study_name, source="cBioPortal-format (generated, fictional)", data_version=PANEL_REL, assembly=cohort.build,
+                         n_samples_profiled=cohort.n_profiled, retrieved_at=PANEL_RET, synthetic=True)
+        db.add(cs)
+        db.flush()
+        for gene, samples in cohort.gene.items():
+            db.add(CohortObservation(cohort_study_id=cs.id, gene_symbol=gene, n_mutated=len(samples), n_profiled=cohort.n_profiled, scope="gene"))
+    db.flush()
+
+
 def seed_demo(db: Session, admin: User, base: Path, run_inline: bool = True) -> list[str]:
     proj = db.scalars(select(Project).where(Project.name == "Demo Precision Oncology")).first()
     if proj is None:
@@ -143,6 +173,7 @@ def bootstrap(db: Session, demo: bool, creds: dict[str, str] | None = None) -> d
         for email, name, role in [("analyst@example.org", "Demo Analyst", "analyst"), ("reviewer@example.org", "Demo Reviewer", "reviewer"), ("viewer@example.org", "Demo Viewer", "viewer")]:
             ensure_user(db, email, name, role, pw(role, "ONCO_DEMO_PASSWORD"))
         register_synthetic_datasets(db, s.datasets_dir)
+        register_panel_datasets(db, s.datasets_dir.parent / "demo_panel")
     db.commit()
     if demo:
         seed_demo(db, admin, s.datasets_dir)

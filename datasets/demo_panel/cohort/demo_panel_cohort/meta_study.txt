@@ -1,0 +1,5 @@
+type_of_cancer: mixed
+cancer_study_identifier: demo_panel_cohort
+name: Demo panel cohort (fictional frequencies)
+description: GENERATED cohort of 120 fictional samples; frequencies are illustrative
+reference_genome: ONCO-DEMO-PANEL-1

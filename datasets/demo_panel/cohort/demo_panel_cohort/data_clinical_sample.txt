@@ -1,0 +1,125 @@
+#Patient Identifier	Sample Identifier	Cancer Type
+#Patient	Sample	Sample
+#STRING	STRING	STRING
+#1	1	1
+PATIENT_ID	SAMPLE_ID	CANCER_TYPE
+DP001	DEMO-COH-001	Colorectal cancer
+DP002	DEMO-COH-002	Melanoma
+DP003	DEMO-COH-003	Glioma
+DP004	DEMO-COH-004	Breast cancer
+DP005	DEMO-COH-005	Lung adenocarcinoma
+DP006	DEMO-COH-006	Colorectal cancer
+DP007	DEMO-COH-007	Melanoma
+DP008	DEMO-COH-008	Glioma
+DP009	DEMO-COH-009	Breast cancer
+DP010	DEMO-COH-010	Lung adenocarcinoma
+DP011	DEMO-COH-011	Colorectal cancer
+DP012	DEMO-COH-012	Melanoma
+DP013	DEMO-COH-013	Glioma
+DP014	DEMO-COH-014	Breast cancer
+DP015	DEMO-COH-015	Lung adenocarcinoma
+DP016	DEMO-COH-016	Colorectal cancer
+DP017	DEMO-COH-017	Melanoma
+DP018	DEMO-COH-018	Glioma
+DP019	DEMO-COH-019	Breast cancer
+DP020	DEMO-COH-020	Lung adenocarcinoma
+DP021	DEMO-COH-021	Colorectal cancer
+DP022	DEMO-COH-022	Melanoma
+DP023	DEMO-COH-023	Glioma
+DP024	DEMO-COH-024	Breast cancer
+DP025	DEMO-COH-025	Lung adenocarcinoma
+DP026	DEMO-COH-026	Colorectal cancer
+DP027	DEMO-COH-027	Melanoma
+DP028	DEMO-COH-028	Glioma
+DP029	DEMO-COH-029	Breast cancer
+DP030	DEMO-COH-030	Lung adenocarcinoma
+DP031	DEMO-COH-031	Colorectal cancer
+DP032	DEMO-COH-032	Melanoma
+DP033	DEMO-COH-033	Glioma
+DP034	DEMO-COH-034	Breast cancer
+DP035	DEMO-COH-035	Lung adenocarcinoma
+DP036	DEMO-COH-036	Colorectal cancer
+DP037	DEMO-COH-037	Melanoma
+DP038	DEMO-COH-038	Glioma
+DP039	DEMO-COH-039	Breast cancer
+DP040	DEMO-COH-040	Lung adenocarcinoma
+DP041	DEMO-COH-041	Colorectal cancer
+DP042	DEMO-COH-042	Melanoma
+DP043	DEMO-COH-043	Glioma
+DP044	DEMO-COH-044	Breast cancer
+DP045	DEMO-COH-045	Lung adenocarcinoma
+DP046	DEMO-COH-046	Colorectal cancer
+DP047	DEMO-COH-047	Melanoma
+DP048	DEMO-COH-048	Glioma
+DP049	DEMO-COH-049	Breast cancer
+DP050	DEMO-COH-050	Lung adenocarcinoma
+DP051	DEMO-COH-051	Colorectal cancer
+DP052	DEMO-COH-052	Melanoma
+DP053	DEMO-COH-053	Glioma
+DP054	DEMO-COH-054	Breast cancer
+DP055	DEMO-COH-055	Lung adenocarcinoma
+DP056	DEMO-COH-056	Colorectal cancer
+DP057	DEMO-COH-057	Melanoma
+DP058	DEMO-COH-058	Glioma
+DP059	DEMO-COH-059	Breast cancer
+DP060	DEMO-COH-060	Lung adenocarcinoma
+DP061	DEMO-COH-061	Colorectal cancer
+DP062	DEMO-COH-062	Melanoma
+DP063	DEMO-COH-063	Glioma
+DP064	DEMO-COH-064	Breast cancer
+DP065	DEMO-COH-065	Lung adenocarcinoma
+DP066	DEMO-COH-066	Colorectal cancer
+DP067	DEMO-COH-067	Melanoma
+DP068	DEMO-COH-068	Glioma
+DP069	DEMO-COH-069	Breast cancer
+DP070	DEMO-COH-070	Lung adenocarcinoma
+DP071	DEMO-COH-071	Colorectal cancer
+DP072	DEMO-COH-072	Melanoma
+DP073	DEMO-COH-073	Glioma
+DP074	DEMO-COH-074	Breast cancer
+DP075	DEMO-COH-075	Lung adenocarcinoma
+DP076	DEMO-COH-076	Colorectal cancer
+DP077	DEMO-COH-077	Melanoma
+DP078	DEMO-COH-078	Glioma
+DP079	DEMO-COH-079	Breast cancer
+DP080	DEMO-COH-080	Lung adenocarcinoma
+DP081	DEMO-COH-081	Colorectal cancer
+DP082	DEMO-COH-082	Melanoma
+DP083	DEMO-COH-083	Glioma
+DP084	DEMO-COH-084	Breast cancer
+DP085	DEMO-COH-085	Lung adenocarcinoma
+DP086	DEMO-COH-086	Colorectal cancer
+DP087	DEMO-COH-087	Melanoma
+DP088	DEMO-COH-088	Glioma
+DP089	DEMO-COH-089	Breast cancer
+DP090	DEMO-COH-090	Lung adenocarcinoma
+DP091	DEMO-COH-091	Colorectal cancer
+DP092	DEMO-COH-092	Melanoma
+DP093	DEMO-COH-093	Glioma
+DP094	DEMO-COH-094	Breast cancer
+DP095	DEMO-COH-095	Lung adenocarcinoma
+DP096	DEMO-COH-096	Colorectal cancer
+DP097	DEMO-COH-097	Melanoma
+DP098	DEMO-COH-098	Glioma
+DP099	DEMO-COH-099	Breast cancer
+DP100	DEMO-COH-100	Lung adenocarcinoma
+DP101	DEMO-COH-101	Colorectal cancer
+DP102	DEMO-COH-102	Melanoma
+DP103	DEMO-COH-103	Glioma
+DP104	DEMO-COH-104	Breast cancer
+DP105	DEMO-COH-105	Lung adenocarcinoma
+DP106	DEMO-COH-106	Colorectal cancer
+DP107	DEMO-COH-107	Melanoma
+DP108	DEMO-COH-108	Glioma
+DP109	DEMO-COH-109	Breast cancer
+DP110	DEMO-COH-110	Lung adenocarcinoma
+DP111	DEMO-COH-111	Colorectal cancer
+DP112	DEMO-COH-112	Melanoma
+DP113	DEMO-COH-113	Glioma
+DP114	DEMO-COH-114	Breast cancer
+DP115	DEMO-COH-115	Lung adenocarcinoma
+DP116	DEMO-COH-116	Colorectal cancer
+DP117	DEMO-COH-117	Melanoma
+DP118	DEMO-COH-118	Glioma
+DP119	DEMO-COH-119	Breast cancer
+DP120	DEMO-COH-120	Lung adenocarcinoma

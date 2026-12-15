@@ -1,0 +1,36 @@
+##fileformat=VCFv4.2
+##source=ClinVar-format ILLUSTRATIVE snapshot (not an official ClinVar release)
+##fileDate=2026-12-01
+##reference=ONCO-DEMO-PANEL-1
+##INFO=<ID=CLNSIG,Number=.,Type=String,Description="Clinical significance">
+##INFO=<ID=CLNREVSTAT,Number=.,Type=String,Description="Review status">
+##INFO=<ID=CLNDN,Number=.,Type=String,Description="Condition names">
+##INFO=<ID=ALLELEID,Number=1,Type=Integer,Description="Allele ID">
+##INFO=<ID=GENEINFO,Number=1,Type=String,Description="Gene">
+##contig=<ID=chr1,length=2538>
+##contig=<ID=chr2,length=4172>
+##contig=<ID=chr3,length=10423>
+##contig=<ID=chr7,length=19292>
+##contig=<ID=chr10,length=4294>
+##contig=<ID=chr12,length=2746>
+##contig=<ID=chr17,length=4183>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr1	1797	DEMO-CV-0008	T	C	.	.	ALLELEID=8000008;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=RASopathy;GENEINFO=NRAS:0
+chr2	2915	DEMO-CV-0018	C	T	.	.	ALLELEID=8000018;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=Ollier_disease;GENEINFO=IDH1:0
+chr3	5236	DEMO-CV-0014	G	A	.	.	ALLELEID=8000014;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=PIK3CA-related_overgrowth_spectrum;GENEINFO=PIK3CA:0
+chr3	9766	DEMO-CV-0015	A	G	.	.	ALLELEID=8000015;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=PIK3CA-related_overgrowth_spectrum;GENEINFO=PIK3CA:0
+chr7	2007	DEMO-CV-0009	A	T	.	.	ALLELEID=8000009;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Cardiofaciocutaneous_syndrome;GENEINFO=BRAF:0
+chr7	8267	DEMO-CV-0019	A	C	.	.	ALLELEID=8000019;CLNSIG=Uncertain_significance;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=not_provided;GENEINFO=EGFR:0
+chr7	12684	DEMO-CV-0013	G	A	.	.	ALLELEID=8000013;CLNSIG=Likely_benign;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=not_specified;GENEINFO=EGFR:0
+chr7	15040	DEMO-CV-0012	GGAATTAAGAGAAGCA	G	.	.	ALLELEID=8000012;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Lung_cancer_susceptibility;GENEINFO=EGFR:0
+chr7	15174	DEMO-CV-0011	C	T	.	.	ALLELEID=8000011;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=Lung_cancer_susceptibility;GENEINFO=EGFR:0
+chr7	15757	DEMO-CV-0010	T	G	.	.	ALLELEID=8000010;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Lung_cancer_susceptibility;GENEINFO=EGFR:0
+chr10	1366	DEMO-CV-0016	C	T	.	.	ALLELEID=8000016;CLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=PTEN_hamartoma_tumor_syndrome;GENEINFO=PTEN:0
+chr10	2502	DEMO-CV-0017	GC	G	.	.	ALLELEID=8000017;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=PTEN_hamartoma_tumor_syndrome;GENEINFO=PTEN:0
+chr12	2004	DEMO-CV-0007	T	G	.	.	ALLELEID=8000007;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;CLNDN=RASopathy;GENEINFO=KRAS:0
+chr12	2152	DEMO-CV-0006	C	T	.	.	ALLELEID=8000006;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=RASopathy;GENEINFO=KRAS:0
+chr12	2153	DEMO-CV-0005	C	A	.	.	ALLELEID=8000005;CLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=RASopathy;GENEINFO=KRAS:0
+chr17	1540	DEMO-CV-0003	C	T	.	.	ALLELEID=8000003;CLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Li-Fraumeni_syndrome;GENEINFO=TP53:0
+chr17	1615	DEMO-CV-0002	C	T	.	.	ALLELEID=8000002;CLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Li-Fraumeni_syndrome;GENEINFO=TP53:0
+chr17	2219	DEMO-CV-0001	C	T	.	.	ALLELEID=8000001;CLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Li-Fraumeni_syndrome;GENEINFO=TP53:0
+chr17	3409	DEMO-CV-0004	G	C	.	.	ALLELEID=8000004;CLNSIG=Benign;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=not_specified;GENEINFO=TP53:0

@@ -1,0 +1,26 @@
+##fileformat=VCFv4.2
+##source=Mutect2 2.2.0 (SYNTHETIC DEMONSTRATION DATA - fictional)
+##reference=ONCO-DEMO-PANEL-1 (generated compact genome; not GRCh38)
+##contig=<ID=chr1,length=2538,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr2,length=4172,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr3,length=10423,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr7,length=19292,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr10,length=4294,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr12,length=2746,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr17,length=4183,assembly=ONCO-DEMO-PANEL-1>
+##FILTER=<ID=PASS,Description="All filters passed">
+##FILTER=<ID=weak_evidence,Description="Mutation does not meet likelihood threshold">
+##FILTER=<ID=strand_bias,Description="Evidence for alt allele comes from one read direction only">
+##FILTER=<ID=map_qual,Description="Ref and alt reads have inconsistent mapping qualities">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	GLI-0019-T
+chr2	1468	.	A	T	100	PASS	.	GT:AD:DP	0/1:195,61:256
+chr2	2915	.	C	T	100	PASS	.	GT:AD:DP	0/1:181,137:318
+chr7	6323	.	C	T	100	PASS	.	GT:AD:DP	0/1:193,55:248
+chr10	716	.	G	A	100	PASS	.	GT:AD:DP	0/1:195,69:264
+chr10	3639	.	G	A	100	PASS	.	GT:AD:DP	0/1:192,48:240
+chr17	1540	.	C	T	100	PASS	.	GT:AD:DP	0/1:137,168:305
+chr17	3409	.	G	C	100	PASS	.	GT:AD:DP	0/1:155,156:311

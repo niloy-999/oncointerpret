@@ -17,6 +17,7 @@ jobs:
       - run: ruff check pipeline scripts
       - run: python -m unittest discover -s pipeline/tests -t .
       - run: python scripts/make_synthetic_data.py --out /tmp/syn && diff -r -x '*.fai' /tmp/syn datasets/synthetic   # reproducibility guard
+      - run: python scripts/make_demo_panel.py --out /tmp/dp && diff -r -x '*.fai' /tmp/dp datasets/demo_panel   # demo panel reproducibility guard
       - run: python -m pipeline demo --out /tmp/demo
 
   bcftools-parity:

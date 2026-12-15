@@ -1,0 +1,36 @@
+##fileformat=VCFv4.2
+##source=Mutect2 2.2.0 (SYNTHETIC DEMONSTRATION DATA - fictional)
+##reference=ONCO-DEMO-PANEL-1 (generated compact genome; not GRCh38)
+##contig=<ID=chr1,length=2538,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr2,length=4172,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr3,length=10423,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr7,length=19292,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr10,length=4294,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr12,length=2746,assembly=ONCO-DEMO-PANEL-1>
+##contig=<ID=chr17,length=4183,assembly=ONCO-DEMO-PANEL-1>
+##FILTER=<ID=PASS,Description="All filters passed">
+##FILTER=<ID=weak_evidence,Description="Mutation does not meet likelihood threshold">
+##FILTER=<ID=strand_bias,Description="Evidence for alt allele comes from one read direction only">
+##FILTER=<ID=map_qual,Description="Ref and alt reads have inconsistent mapping qualities">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	CRC-0087-T
+chr2	2032	.	T	G	100	PASS	.	GT:AD:DP	0/1:220,85:305
+chr3	1937	.	C	A	100	PASS	.	GT:AD:DP	0/1:270,63:333
+chr3	4841	.	C	A	100	PASS	.	GT:AD:DP	0/1:233,44:277
+chr3	5236	.	G	A	100	PASS	.	GT:AD:DP	0/1:283,75:358
+chr3	7886	.	A	G	100	PASS	.	GT:AD:DP	0/1:274,52:326
+chr7	3304	.	T	G	100	PASS	.	GT:AD:DP	0/1:224,74:298
+chr7	5027	.	G	T	100	PASS	.	GT:AD:DP	0/1:230,54:284
+chr7	8798	.	T	A	100	PASS	.	GT:AD:DP	0/1:278,41:319
+chr7	14395	.	G	A	100	PASS	.	GT:AD:DP	0/1:215,97:312
+chr10	1366	.	C	T	100	PASS	.	GT:AD:DP	0/1:238,102:340
+chr12	1477	.	G	A	30	weak_evidence	.	GT:AD:DP	0/1:193,8:201
+chr12	2040	.	T	C	100	PASS	.	GT:AD:DP	0/1:227,64:291
+chr12	2152	.	C	T	100	PASS	.	GT:AD:DP	0/1:220,124:344
+chr17	1615	.	C	T	100	PASS	.	GT:AD:DP	0/1:159,172:331
+chr17	2773	.	A	T	100	PASS	.	GT:AD:DP	0/1:235,35:270
+chr17	2853	.	A	T	30	strand_bias	.	GT:AD:DP	0/1:229,26:255
+chr17	3409	.	G	C	100	PASS	.	GT:AD:DP	0/1:181,181:362

@@ -1,0 +1,25 @@
+##fileformat=VCFv4.2
+##source=gnomAD-format ILLUSTRATIVE snapshot (approximate frequencies; not an official gnomAD release)
+##fileDate=2026-12-01
+##reference=ONCO-DEMO-PANEL-1
+##INFO=<ID=AF,Number=A,Type=Float,Description="Alt allele frequency">
+##INFO=<ID=AC,Number=A,Type=Integer,Description="Alt allele count">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Total alleles">
+##INFO=<ID=nhomalt,Number=A,Type=Integer,Description="Homozygotes">
+##INFO=<ID=AF_grpmax,Number=A,Type=Float,Description="Max group AF">
+##contig=<ID=chr1,length=2538>
+##contig=<ID=chr2,length=4172>
+##contig=<ID=chr3,length=10423>
+##contig=<ID=chr7,length=19292>
+##contig=<ID=chr10,length=4294>
+##contig=<ID=chr12,length=2746>
+##contig=<ID=chr17,length=4183>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr3	7886	.	A	G	.	.	AF=0.18;AC=27000;AN=150000;nhomalt=2400;AF_grpmax=0.225
+chr7	3265	.	G	T	.	.	AF=0.09;AC=13500;AN=150000;nhomalt=600;AF_grpmax=0.1125
+chr7	8267	.	A	C	.	.	AF=0.0031;AC=465;AN=150000;nhomalt=2;AF_grpmax=0.003875
+chr7	12684	.	G	A	.	.	AF=0.29;AC=43500;AN=150000;nhomalt=6100;AF_grpmax=0.3625
+chr10	1209	.	A	C	.	.	AF=0.24;AC=36000;AN=150000;nhomalt=4200;AF_grpmax=0.3
+chr17	1540	.	C	T	.	.	AF=2.7e-05;AC=4;AN=150000;nhomalt=0;AF_grpmax=3.375e-05
+chr17	2219	.	C	T	.	.	AF=1.3e-05;AC=2;AN=150000;nhomalt=0;AF_grpmax=1.625e-05
+chr17	3409	.	G	C	.	.	AF=0.67;AC=100500;AN=150000;nhomalt=33000;AF_grpmax=0.8375
