@@ -46,6 +46,7 @@ def upload(sample_id: uuid.UUID, file: UploadFile, request: Request, ctx: Ctx = 
         raise ApiError(400, "NOT_A_VCF", "The file is not a readable VCF (content is checked, not the file name)") from e
     row = File(sample_id=sample.id, original_filename=safe_display_name(file.filename), storage_key=key, size_bytes=size, sha256=sha, detected_format="vcf.gz" if gz else "vcf", uploaded_by=ctx.id)
     db.add(row)
+    st.persist(key)
     db.flush()
     audit(db, request, ctx, "file.upload", "file", row.id, {"size_bytes": size, "format": row.detected_format})  # no filename/content in audit
     db.commit()

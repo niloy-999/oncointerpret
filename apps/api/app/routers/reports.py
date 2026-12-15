@@ -16,7 +16,7 @@ from app.models import AnalysisRun, Case, Report, ReviewDecision, ReviewNote, Sa
 from app.schemas import ReportsIn
 from app.services import views
 from app.services.access import case_scope, get_run
-from app.services.runs import storage
+from app.services.runs import ensure_result, storage
 from pipeline.stages.report import write_reports
 
 router = APIRouter(tags=["reports"])
@@ -36,8 +36,8 @@ def generate(run_id: uuid.UUID, body: ReportsIn, request: Request, ctx: Ctx = De
         raise ApiError(409, "NOT_COMPLETED", "Reports can only be generated for completed analyses")
     st = storage()
     result_path = st.path(f"runs/{run.id}/result.json")
-    if not result_path.is_file():
-        raise ApiError(409, "RESULT_MISSING", "The run's result file is missing; re-run the analysis")
+    if not ensure_result(db, run) or not result_path.is_file():
+        raise ApiError(409, "RESULT_MISSING", "The run's result file is missing and its input is no longer available; upload the file again and re-run the analysis")
     result = json.loads(result_path.read_text())
     rv = db.execute(select(ReviewDecision, SampleVariant, Variant, User.full_name).join(SampleVariant, ReviewDecision.sample_variant_id == SampleVariant.id).join(Variant, SampleVariant.variant_id == Variant.id).join(
         User, ReviewDecision.reviewed_by == User.id).where(SampleVariant.analysis_run_id == run.id).order_by(ReviewDecision.reviewed_at)).all()
@@ -48,6 +48,7 @@ def generate(run_id: uuid.UUID, body: ReportsIn, request: Request, ctx: Ctx = De
     version = (db.scalar(select(func.max(Report.version)).where(Report.analysis_run_id == run.id)) or 0) + 1
     rel = f"reports/{run.id}/v{version}"
     files = write_reports(result, st.path(rel), reviews, tuple(body.formats))
+    st.persist_tree(rel)
     out = []
     for f in files:
         r = Report(analysis_run_id=run.id, format=f["format"], filename=f["filename"], storage_key=f"{rel}/{f['filename']}", sha256=f["sha256"], size_bytes=f["size_bytes"], version=version, created_by=ctx.id)

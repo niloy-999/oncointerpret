@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     access_token_minutes: int = 60
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
     storage_dir: Path = Path("./data/storage")
+    storage_backend: str = "auto"  # auto (db_mirror on PostgreSQL, local otherwise) | local | db_mirror: also keep every stored file in the database so it survives disk loss
     max_upload_bytes: int = 200 * 1024 * 1024
     job_backend: str = "inline"  # inline (thread pool) | rq (Redis worker)
     redis_url: str = "redis://localhost:6379/0"

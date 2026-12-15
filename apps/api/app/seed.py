@@ -108,6 +108,7 @@ def seed_demo(db: Session, admin: User, base: Path, run_inline: bool = True) -> 
         key = st.new_key("uploads")
         data = (base / rel).read_bytes()
         sha, size = st.save_stream(key, [data], 10**9)
+        st.persist(key)
         f = File(sample_id=sample.id, original_filename=Path(rel).name, storage_key=key, size_bytes=size, sha256=sha, detected_format="vcf", uploaded_by=admin.id)
         db.add(f)
         db.flush()

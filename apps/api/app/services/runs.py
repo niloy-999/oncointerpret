@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.core.storage import LocalStorage
+from app.core.storage import LocalStorage, MirroredStorage
 from app.db import session_factory
 from app.models import AnalysisRun, Case, File, PipelineProfile, PipelineStage, ReferenceDataset, Sample
 from app.services.persist import persist_result
@@ -23,7 +23,43 @@ log = logging.getLogger("oncointerpret.runs")
 
 
 def storage() -> LocalStorage:
-    return LocalStorage(get_settings().storage_dir)
+    s = get_settings()
+    mirror = s.storage_backend == "db_mirror" or (s.storage_backend == "auto" and s.database_url.startswith("postgres"))
+    return (MirroredStorage if mirror else LocalStorage)(s.storage_dir)
+
+
+def _ensure_upload(db: Session, f: File) -> bool:
+    """True when the uploaded VCF is on disk (restored from the database copy, or, for the bundled synthetic demo files, from the datasets folder)."""
+    st = storage()
+    if st.path(f.storage_key).is_file():
+        return True
+    for cand in get_settings().datasets_dir.rglob(f.original_filename):
+        if cand.is_file() and hashlib.sha256(cand.read_bytes()).hexdigest() == f.sha256:  # restored only when the content is byte-identical
+            dest = st.path(f.storage_key)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(cand.read_bytes())
+            st.persist(f.storage_key)
+            return True
+    return False
+
+
+def ensure_result(db: Session, run: AnalysisRun) -> bool:
+    """Make sure runs/<id>/result.json exists, rebuilding it deterministically from the stored input when the file was lost. False if it cannot be rebuilt."""
+    st = storage()
+    if st.path(f"runs/{run.id}/result.json").is_file():
+        return True
+    sample, f, profile = db.get(Sample, run.sample_id), db.get(File, run.file_id), db.get(PipelineProfile, run.profile_id)
+    case = db.get(Case, sample.case_id) if sample else None
+    ref = db.get(ReferenceDataset, run.reference_dataset_id) if run.reference_dataset_id else (latest_dataset(db, "REFERENCE_GENOME", sample.reference_build) if sample else None)
+    if not (sample and case and f and profile and ref and _ensure_upload(db, f)):
+        return False
+    try:
+        run_pipeline(build_config(db, run, sample, case, f, profile, ref))
+    except Exception:  # noqa: BLE001
+        log.exception("could not rebuild result for run %s", run.id)
+        return False
+    st.persist_tree(f"runs/{run.id}")
+    return st.path(f"runs/{run.id}/result.json").is_file()
 
 
 def latest_dataset(db: Session, kind: str, assembly: str | None = None, provider: str | None = None) -> ReferenceDataset | None:
@@ -126,6 +162,7 @@ def execute_run(run_id: str) -> None:
         run.config_snapshot = result["config_snapshot"]
         persist_result(db, run, result)
         db.commit()
+        storage().persist_tree(f"runs/{rid}")
     except Exception:  # noqa: BLE001
         log.exception("run %s crashed", run_id)
         db.rollback()

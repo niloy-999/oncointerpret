@@ -47,3 +47,62 @@ class LocalStorage:
 
     def delete(self, key: str) -> None:
         self.path(key).unlink(missing_ok=True)
+
+    def persist(self, key: str) -> None:  # no-op: the local disk is the only copy
+        return None
+
+    def persist_tree(self, prefix: str) -> None:
+        return None
+
+
+class MirroredStorage(LocalStorage):
+    """LocalStorage plus a durable copy of every persisted file in the database. The disk stays the working copy (the pipeline needs real paths);
+    a file that has vanished from disk (container restart on an ephemeral host) is restored from the database the next time its key is opened."""
+
+    def path(self, key: str) -> Path:
+        p = super().path(key)
+        if not p.exists():
+            self._restore(key, p)
+        return p
+
+    def _restore(self, key: str, dest: Path) -> None:
+        from sqlalchemy import select
+
+        from app.db import session_factory
+        from app.models import StoredBlob
+        with session_factory()() as db:
+            data = db.scalar(select(StoredBlob.data).where(StoredBlob.key == key))
+        if data is not None:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+
+    def persist(self, key: str) -> None:
+        from app.db import session_factory
+        from app.models import StoredBlob
+        p = LocalStorage.path(self, key)
+        if not p.is_file():
+            return
+        data = p.read_bytes()
+        with session_factory()() as db:
+            row = db.get(StoredBlob, key)
+            if row is None:
+                db.add(StoredBlob(key=key, data=data, size_bytes=len(data)))
+            else:
+                row.data, row.size_bytes = data, len(data)
+            db.commit()
+
+    def persist_tree(self, prefix: str) -> None:
+        root = LocalStorage.path(self, prefix)
+        for f in sorted(root.rglob("*")) if root.is_dir() else []:
+            if f.is_file() and not f.name.endswith(".part"):
+                self.persist(f.relative_to(self.root).as_posix())
+
+    def delete(self, key: str) -> None:
+        from app.db import session_factory
+        from app.models import StoredBlob
+        super().delete(key)
+        with session_factory()() as db:
+            row = db.get(StoredBlob, key)
+            if row is not None:
+                db.delete(row)
+                db.commit()
