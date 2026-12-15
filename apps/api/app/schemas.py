@@ -18,6 +18,18 @@ class LoginIn(Strict):
     password: str = Field(min_length=1, max_length=256)
 
 
+class SignupIn(Strict):
+    email: str = Field(pattern=EMAIL, max_length=320)
+    password: str = Field(min_length=1, max_length=256)
+    full_name: str = Field(min_length=2, max_length=200)
+    organization: str | None = Field(default=None, max_length=200)
+    reason: str | None = Field(default=None, max_length=1000)
+
+
+class DecisionIn(Strict):
+    role: Literal["admin", "analyst", "reviewer", "viewer"] | None = None
+
+
 class ProjectIn(Strict):
     name: str = Field(min_length=2, max_length=200)
     description: str | None = Field(default=None, max_length=2000)

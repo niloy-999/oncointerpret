@@ -9,7 +9,7 @@ import pytest
 TMP = tempfile.mkdtemp(prefix="onco-test-")
 ADMIN_PW, DEMO_PW = "Admin-Passphrase-123", "Demo-Passphrase-123"
 os.environ.update(ONCO_ENVIRONMENT="dev", ONCO_DATABASE_URL=os.environ.get("TEST_DATABASE_URL", f"sqlite:///{TMP}/test.db"), ONCO_SECRET_KEY="t" * 48, ONCO_STORAGE_DIR=f"{TMP}/storage", ONCO_JOB_BACKEND="inline",
-                  ONCO_ADMIN_PASSWORD=ADMIN_PW, ONCO_DEMO_PASSWORD=DEMO_PW, ONCO_LOGIN_RATE_PER_MINUTE="1000")
+                  ONCO_ADMIN_PASSWORD=ADMIN_PW, ONCO_DEMO_PASSWORD=DEMO_PW, ONCO_LOGIN_RATE_PER_MINUTE="1000", ONCO_SIGNUP_RATE_PER_HOUR="1000")
 
 from fastapi.testclient import TestClient  # noqa: E402
 

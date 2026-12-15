@@ -197,3 +197,12 @@ textarea { min-height: 90px; resize: vertical; }
 .pop-inline { position: absolute; z-index: 20; top: 44px; right: 0; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 14px; display: grid; gap: 0; box-shadow: var(--shadow); min-width: 170px; }
 .evidence-item { border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; background: var(--panel-2); }
 .evidence-item p { overflow-wrap: anywhere; }
+
+/* sign-up, admin panel */
+.center { text-align: center; } .signup-card { width: min(520px, 100%); } .field textarea { width: 100%; min-height: 84px; resize: vertical; font: inherit; }
+.nav-count { margin-left: auto; background: var(--amber, #f5a524); color: #111; border-radius: 10px; padding: 0 8px; font-size: 12px; font-weight: 700; line-height: 20px; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; text-align: left; font: inherit; color: inherit; } .stat b { display: block; font-size: 28px; line-height: 1.2; } .stat span { color: var(--muted); font-size: 13.5px; }
+button.stat { cursor: pointer; } button.stat:hover { border-color: var(--blue); } .stat.alert b { color: var(--amber, #f5a524); }
+.request { display: grid; gap: 10px; } .request .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .request blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--border); color: var(--muted); overflow-wrap: anywhere; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; } .filters input, .filters select { min-width: 180px; }

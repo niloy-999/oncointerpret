@@ -1,0 +1,14 @@
+##fileformat=VCFv4.2
+##fileDate=20261214
+##source=OncoInterpret_Demo
+##reference=GRCh38
+##assembly=GRCh38
+##contig=<ID=chr7,assembly=GRCh38>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Alternate allele fraction">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths for reference and alternate alleles">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FORMAT=<ID=AF,Number=A,Type=Float,Description="Alternate allele fraction">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	DEMO_TUMOR
+chr7	55191822	rs121434568	T	G	200	PASS	DP=100;AF=0.30	GT:AD:DP:AF	0/1:70,30:100:0.30

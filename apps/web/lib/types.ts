@@ -1,9 +1,9 @@
 // API contract shared by the FastAPI backend, the static demo exporter and the UI. Keep in sync with docs/api-contracts.md.
 export type Role = "admin" | "analyst" | "reviewer" | "viewer";
-export interface User { id: string; email: string; full_name: string; title: string | null; roles: Role[]; permissions: string[]; is_active: boolean }
+export interface User { id: string; email: string; full_name: string; title: string | null; roles: Role[]; permissions: string[]; is_active: boolean; status?: string }
 export interface LoginResponse { access_token: string; token_type: "bearer"; expires_in: number; user: User }
 export interface Page<T> { items: T[]; total: number; page: number; page_size: number }
-export interface SystemInfo { app_name: string; version: string; org_name: string; org_tagline: string; environment: string; research_use_notice: string; db: "ok" | "error"; queue: string; synthetic_mode: boolean; time: string }
+export interface SystemInfo { app_name: string; version: string; org_name: string; org_tagline: string; environment: string; research_use_notice: string; db: "ok" | "error"; queue: string; synthetic_mode: boolean; time: string; signup_enabled?: boolean }
 
 export type StageStatus = "PENDING" | "RUNNING" | "SUCCEEDED" | "FAILED" | "SKIPPED";
 export type RunStatus = "QUEUED" | "RUNNING" | "COMPLETED" | "FAILED";

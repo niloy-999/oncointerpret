@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     max_failed_logins: int = 5
     lockout_minutes: int = 15
     synthetic_mode: bool = False
+    signup_enabled: bool = True  # self-registration; every account still needs administrator approval
+    signup_rate_per_hour: int = 5  # per IP address
 
     @model_validator(mode="after")
     def _secrets(self) -> "Settings":

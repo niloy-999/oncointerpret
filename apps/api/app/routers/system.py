@@ -31,7 +31,7 @@ def info(db: Session = Depends(get_db)) -> dict:
         dbs = "ok"
     except Exception:  # noqa: BLE001
         dbs = "error"
-    return {"app_name": "OncoInterpret", "version": PIPELINE_VERSION, "org_name": s.org_name, "org_tagline": s.org_tagline, "environment": s.environment, "research_use_notice": RESEARCH_USE_NOTICE,
+    return {"app_name": "OncoInterpret", "version": PIPELINE_VERSION, "org_name": s.org_name, "org_tagline": s.org_tagline, "environment": s.environment, "research_use_notice": RESEARCH_USE_NOTICE, "signup_enabled": s.signup_enabled,
             "db": dbs, "queue": s.job_backend, "synthetic_mode": s.synthetic_mode, "time": views.iso(datetime.now(UTC))}
 
 

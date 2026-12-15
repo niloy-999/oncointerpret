@@ -4,7 +4,7 @@ import { Brand, ThemeToggle } from "@/components/shell";
 import { Button, ResearchNotice } from "@/components/ui";
 import { ApiError, DEMO_STATIC } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { useRouter } from "@/lib/nav";
+import { Link, useRouter } from "@/lib/nav";
 
 export default function LoginPage() {
   const { login, user, ready, info } = useAuth();
@@ -32,6 +32,7 @@ export default function LoginPage() {
         <div className="field"><label htmlFor="password">Password</label><input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
         {err && <p className="form-error" role="alert">{err}</p>}
         <Button type="submit" variant="primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
+        {!DEMO_STATIC && info?.signup_enabled !== false && <p className="muted center">New here? <Link href="/signup">Request access</Link></p>}
         <ResearchNotice text={info?.research_use_notice ?? "Research use only — not for clinical decision-making."} />
       </form>
     </div>

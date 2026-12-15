@@ -26,6 +26,7 @@ from pipeline.workflows.config import load_profile
 ASM = "SYNTHETIC-MINI-1"
 REL = "SYNTHETIC-FIXTURE-1"
 RET = "2026-01-01T00:00:00+00:00"
+DEMO_EMAILS = ("analyst@example.org", "reviewer@example.org", "viewer@example.org")
 DEMO_CASES = [  # (case code, sample code, vcf relative path, extra sample fields)
     ("CASE-DEMO-001", "SAMPLE-TUMOR-001", "vcf/tumor_only_001.vcf", {"vcf_sample_name": "SAMPLE-TUMOR-001", "callable_bases": None, "normal_sample": None}),
     ("CASE-DEMO-003", "SAMPLE-TUMOR-001", "vcf/invalid/ref_mismatch.vcf", {"vcf_sample_name": "SAMPLE-TUMOR-001", "callable_bases": None, "normal_sample": None}),
@@ -89,7 +90,7 @@ def seed_demo(db: Session, admin: User, base: Path, run_inline: bool = True) -> 
         proj = Project(name="Demo Precision Oncology", description="Fictional data for software demonstration only.", created_by=admin.id)
         db.add(proj)
         db.flush()
-    for u in db.scalars(select(User)):
+    for u in db.scalars(select(User).where(User.email.in_([admin.email, *DEMO_EMAILS]))):  # self-registered users never get the demo project
         if db.get(ProjectMember, (proj.id, u.id)) is None:
             db.add(ProjectMember(project_id=proj.id, user_id=u.id, role="member"))
     st, profile = storage(), ensure_profile(db)
@@ -135,6 +136,8 @@ def bootstrap(db: Session, demo: bool, creds: dict[str, str] | None = None) -> d
     admin_email = os.environ.get("ONCO_ADMIN_EMAIL", "admin@example.org")
     admin = ensure_user(db, admin_email, os.environ.get("ONCO_ADMIN_NAME", "Administrator"), "admin", pw("admin", "ONCO_ADMIN_PASSWORD"), "Administrator")
     ensure_profile(db)
+    if os.environ.get("ONCO_RESET_ADMIN_PASSWORD") == "1":  # one-off recovery: set the variable, redeploy, then remove it
+        admin.password_hash, admin.failed_logins, admin.locked_until, admin.is_active, admin.status = hash_password(pw("admin", "ONCO_ADMIN_PASSWORD")), 0, None, True, "ACTIVE"
     if demo:
         for email, name, role in [("analyst@example.org", "Demo Analyst", "analyst"), ("reviewer@example.org", "Demo Reviewer", "reviewer"), ("viewer@example.org", "Demo Viewer", "viewer")]:
             ensure_user(db, email, name, role, pw(role, "ONCO_DEMO_PASSWORD"))

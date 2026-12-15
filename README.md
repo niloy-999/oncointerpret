@@ -79,6 +79,9 @@ reports/templates/   HTML report template
 ## Next steps
 Complete the [validation plan](docs/validation-plan.md) with a pinned VEP and a benchmark VCF.
 
+## Accounts and administration
+Visitors request access at `/signup`; an administrator approves them in the **Admin** panel and each approved user gets a private workspace. See [docs/admin-and-signup.md](docs/admin-and-signup.md).
+
 ## Documentation index
 [VERIFICATION_STATUS](docs/VERIFICATION_STATUS.md) · [Walkthrough](docs/walkthrough.md) · [Architecture](docs/architecture.md) · [Methods](docs/pipeline-methods.md) · [API](docs/api-contracts.md) · [Database](docs/database-design.md) ([dictionary](docs/data-dictionary.md), [ER](docs/er-diagram.md)) · [Security & privacy](docs/security-and-privacy.md) · [Validation plan](docs/validation-plan.md) · [Dashboard UX](docs/dashboard-ux.md) · [Data licensing](docs/data-sources-and-licensing.md) · [Real-data mode](docs/real-data-mode.md) · [Feature matrix](docs/feature-matrix.md) · [Deviations](docs/DEVIATIONS.md) · [Sample report](docs/sample-report/) · original [PROJECT_SPEC](PROJECT_SPEC.md)
 

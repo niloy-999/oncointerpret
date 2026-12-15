@@ -6,6 +6,9 @@ import { Link, usePathname, useRouter } from "@/lib/nav";
 import type { DashboardSummary, SearchResults } from "@/lib/types";
 import { Icon, type IconName } from "./icons";
 import { Loading } from "./ui";
+import { DEMO_STATIC } from "@/lib/api";
+
+const PUBLIC_PATHS = ["/login", "/signup"];
 
 const NAV: { href: string; label: string; icon: IconName; perm?: string }[] = [
   { href: "/", label: "Dashboard", icon: "home" },
@@ -16,6 +19,7 @@ const NAV: { href: string; label: string; icon: IconName; perm?: string }[] = [
   { href: "/evidence", label: "Knowledge Base", icon: "box" },
   { href: "/review", label: "Review", icon: "shield" },
   { href: "/reports", label: "Reports", icon: "file" },
+  { href: "/admin", label: "Admin", icon: "database", perm: "admin:users" },
   { href: "/settings", label: "Settings", icon: "gear" },
 ];
 
@@ -36,15 +40,18 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const path = usePathname() ?? "/";
   const { user, info, logout, can } = useAuth();
   const router = useRouter();
+  const isAdmin = can("admin:users") && !DEMO_STATIC;
+  const { data: ov } = useApi<{ users: { PENDING: number } }>(isAdmin ? "/admin/overview" : null);
+  const pending = ov?.users.PENDING ?? 0;
   return (
     <>
       {open && <div className="scrim" onClick={onClose} aria-hidden="true" />}
       <aside className={`sidebar ${open ? "open" : ""}`} aria-label="Primary">
         <Brand />
         <nav className="nav" aria-label="Main navigation">
-          {NAV.filter((n) => !n.perm || can(n.perm)).map((n) => {
+          {NAV.filter((n) => (!n.perm || can(n.perm)) && !(DEMO_STATIC && n.href === "/admin")).map((n) => {
             const active = n.href === "/" ? path === "/" : path === n.href || path.startsWith(n.href + "/");
-            return <Link key={n.href} href={n.href} className={`nav-item ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} onClick={onClose}><Icon name={n.icon} size={22} /><span>{n.label}</span></Link>;
+            return <Link key={n.href} href={n.href} className={`nav-item ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} onClick={onClose}><Icon name={n.icon} size={22} /><span>{n.label}</span>{n.href === "/admin" && pending > 0 && <span className="nav-count" aria-label={`${pending} pending approvals`}>{pending}</span>}</Link>;
           })}
         </nav>
         <div className="side-bottom">
@@ -123,9 +130,9 @@ function Gate({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
   const router = useRouter();
   const [navOpen, setNavOpen] = useState(false);
-  useEffect(() => { if (ready && !user && path !== "/login") router.replace("/login"); }, [ready, user, path, router]);
+  useEffect(() => { if (ready && !user && !PUBLIC_PATHS.includes(path)) router.replace("/login"); }, [ready, user, path, router]);
   useEffect(() => { setNavOpen(false); }, [path]);
-  if (path === "/login") return <>{children}</>;
+  if (PUBLIC_PATHS.includes(path)) return <>{children}</>;
   if (!ready || !user) return <div className="boot"><Loading label="Starting" /></div>;
   return (
     <div className="app">
