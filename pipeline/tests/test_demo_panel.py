@@ -87,6 +87,14 @@ class DemoPanel(unittest.TestCase):
         tmb = next(b for b in r["biomarkers"] if b["biomarker_type"] == "TMB")
         self.assertGreaterEqual(tmb["value"], 10)
 
+    def test_csv_export_includes_the_variant_key(self):
+        import csv
+        import io
+
+        from pipeline.stages.report import _csv
+        rows = list(csv.DictReader(io.StringIO("".join(ln for ln in _csv(run_sample("crc_0087_tumor_only")["variants"], ",").splitlines(True) if not ln.startswith("#")))))
+        self.assertTrue(rows and all(r["variant_key"].startswith(f"{ASM}:chr") for r in rows))
+
     def test_glioma_idh1(self):
         v = find(run_sample("glioma_0019_tumor_only"), "IDH1", "p.Arg132His")
         self.assertEqual(v["clinvar"], "Pathogenic")

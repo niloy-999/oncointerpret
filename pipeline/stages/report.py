@@ -48,6 +48,7 @@ def _csv(rows: list[dict[str, Any]], delim: str) -> str:
     w = csv.writer(buf, delimiter=delim, lineterminator="\n")
     w.writerow(CSV_COLUMNS)
     for v in rows:
+        v = {**v, "variant_key": v.get("variant_key") or v.get("key")}  # the result stores the normalized variant key under "key"
         w.writerow([";".join(v[c]) if isinstance(v.get(c), list) else ("" if v.get(c) is None else v.get(c)) for c in CSV_COLUMNS])
     return buf.getvalue()
 
