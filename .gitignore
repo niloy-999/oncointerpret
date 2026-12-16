@@ -31,3 +31,7 @@ datasets/synthetic/reference/*.fai
 datasets/downloads/
 
 ._*
+
+# real-data test case (large downloads, never commit)
+datasets/real/
+real_case_output/
