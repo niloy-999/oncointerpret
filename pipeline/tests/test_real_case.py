@@ -46,6 +46,87 @@ def build_fixture(ensembl_names: bool = False) -> Path:
     return d
 
 
+class RealCaseNoNormalCounts(unittest.TestCase):
+    def test_tmb_without_normal_read_counts_is_explicit_about_germline_handling(self):
+        d = build_fixture()
+        maf = d / "maf" / "TCGA-SKCM__fixture.maf.gz"
+        txt = gzip.open(maf, "rt").read().splitlines()
+        head = txt[1].split("\t")
+        cols = [head.index(c) for c in ("n_depth", "n_ref_count", "n_alt_count")]
+        out = txt[:2]
+        for ln in txt[2:]:
+            f = ln.split("\t")
+            for c in cols:
+                f[c] = ""
+            out.append("\t".join(f))
+        with gzip.open(maf, "wt") as fh:
+            fh.write("\n".join(out) + "\n")
+        rc.cmd_prepare(argparse.Namespace(dir=str(d), build=ASM))
+        meta = json.loads((d / "case.json").read_text())
+        self.assertEqual(meta["normal_evaluable"], 0)
+        from pipeline.workflows.runner import run_pipeline
+        res = run_pipeline(rc.build_config(d, meta, Path(tempfile.mkdtemp())), resume=False)
+        tmb = next(b for b in res["biomarkers"] if b["biomarker_type"] == "TMB")
+        self.assertEqual(tmb["status"], "AVAILABLE")
+        self.assertIn("none_acknowledged", json.dumps(tmb))
+
+
+class RealCaseRest(unittest.TestCase):
+    """Light mode against a fake Ensembl REST service built from the demo panel."""
+
+    def fake_lookup(self):
+        gff = [ln.split("\t") for ln in (DP / "annotation" / "onco_demo_panel_genes.gff3").read_text().splitlines() if ln and not ln.startswith("#")]
+        genes = {}
+        for f in gff:
+            at = rc.attrs(f[8])
+            if f[2] == "gene":
+                genes[at["Name"]] = {"id": at["ID"][5:], "biotype": "protein_coding", "seq_region_name": f[0].removeprefix("chr"), "start": int(f[3]), "end": int(f[4]), "strand": 1 if f[6] == "+" else -1, "Transcript": []}
+        by_tx = {}
+        for f in gff:
+            at = rc.attrs(f[8])
+            if f[2] == "mRNA":
+                name = next(n for n, g in genes.items() if g["id"] == at["Parent"][5:])
+                tx = {"id": at["ID"][11:], "biotype": "protein_coding", "is_canonical": 1, "start": int(f[3]), "end": int(f[4]), "display_name": at["Name"], "Exon": [], "Translation": {"length": 0, "start": 10**12, "end": 0}}
+                genes[name]["Transcript"].append(tx)
+                by_tx[at["ID"]] = tx
+        for f in gff:
+            at = rc.attrs(f[8])
+            if f[2] == "exon":
+                by_tx[at["Parent"]]["Exon"].append({"start": int(f[3]), "end": int(f[4])})
+            if f[2] == "CDS":
+                t = by_tx[at["Parent"]]["Translation"]
+                t["start"], t["end"] = min(t["start"], int(f[3])), max(t["end"], int(f[4]))
+                t["length"] += (int(f[4]) - int(f[3]) + 1) // 3
+        return genes
+
+    def test_gene_model_from_rest_matches_the_source_cds(self):
+        lines = rc.gff3_from_lookup(self.fake_lookup())
+        got = {(ln.split("\t")[0], ln.split("\t")[3], ln.split("\t")[4]) for ln in lines if ln.split("\t")[2:3] == ["CDS"]}
+        want = {(ln.split("\t")[0].removeprefix("chr"), ln.split("\t")[3], ln.split("\t")[4]) for ln in (DP / "annotation" / "onco_demo_panel_genes.gff3").read_text().splitlines()
+                if ln and not ln.startswith("#") and ln.split("\t")[2] == "CDS"}
+        self.assertEqual(got, want)
+        self.assertTrue(all("tag=Ensembl_canonical" in ln for ln in lines if ln.split("\t")[2:3] == ["mRNA"]))
+
+    def test_clinvar_from_vep(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "case.vcf").write_text("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n7\t140753336\t.\tA\tT\t.\tPASS\t.\n7\t100\t.\tC\tG\t.\tPASS\t.\n7\t200\t.\tCA\tC\t.\tPASS\t.\n")
+        calls = []
+
+        def fake(path, body=None, retries=4):
+            calls.append(body)
+            return [{"input": "7 140753336 . A T . . .", "colocated_variants": [{"clin_sig_allele": "T:likely_pathogenic;T:pathogenic", "allele_string": "A/T"}]},
+                    {"input": "7 100 . C G . . .", "colocated_variants": [{"id": "rs1", "allele_string": "C/G"}]}]
+        original = rc.rest_json
+        rc.rest_json = fake
+        try:
+            n = rc.clinvar_via_vep(d / "case.vcf", d / "clinvar.vcf", ASM)
+        finally:
+            rc.rest_json = original
+        self.assertEqual(n, 1)
+        self.assertEqual(len(calls[0]["variants"]), 2)  # the indel is not sent
+        self.assertIn("CLNSIG=Pathogenic", (d / "clinvar.vcf").read_text())
+
+
 class RealCaseEnsemblNames(unittest.TestCase):
     def test_gdc_chr_prefixed_maf_on_an_unprefixed_reference(self):
         d = build_fixture(ensembl_names=True)
