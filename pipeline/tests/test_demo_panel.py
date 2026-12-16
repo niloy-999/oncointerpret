@@ -103,3 +103,22 @@ class DemoPanel(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReportWording(unittest.TestCase):
+    def test_reports_use_readable_labels_but_json_keeps_raw_values(self):
+        import json as _json
+
+        from pipeline.stages.report import write_reports
+        out = Path(tempfile.mkdtemp())
+        write_reports(run_sample("crc_0087_tumor_only"), out)
+        html = (out / "report.html").read_text()
+        for good in ("Sensitivity / response", "Pending review", "Insufficient evidence", "Therapeutic association"):
+            self.assertIn(good, html)
+        for raw in ("SENSITIVITYRESPONSE", "PENDING_REVIEW", "INSUFFICIENT_EVIDENCE"):
+            self.assertNotIn(raw, html)
+        from pipeline.stages.report import assay_label
+        self.assertEqual((assay_label({}), assay_label({"assay_type": "WES"}), assay_label({"assay_type": "WES", "panel_name": "p1"})), ("Not specified", "WES", "WES / p1"))
+        raw_json = _json.loads((out / "report.json").read_text())
+        self.assertEqual(raw_json["variants"][0]["review_status"], "PENDING_REVIEW")  # machine-readable output is unchanged
+        self.assertTrue((out / "report.pdf").read_bytes().startswith(b"%PDF"))
