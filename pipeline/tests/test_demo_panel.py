@@ -119,6 +119,10 @@ class ReportWording(unittest.TestCase):
             self.assertNotIn(raw, html)
         from pipeline.stages.report import assay_label
         self.assertEqual((assay_label({}), assay_label({"assay_type": "WES"}), assay_label({"assay_type": "WES", "panel_name": "p1"})), ("Not specified", "WES", "WES / p1"))
+        from pipeline.stages.report import LIMITATIONS, short_list
+        self.assertEqual(short_list("a; b ;c;d;e"), "a; b; c (+2 more)")
+        self.assertEqual((short_list(None), short_list("only one")), ("-", "only one"))
+        self.assertTrue(any("germline variants" in x for x in LIMITATIONS))  # ClinVar is not a somatic classification
         raw_json = _json.loads((out / "report.json").read_text())
         self.assertEqual(raw_json["variants"][0]["review_status"], "PENDING_REVIEW")  # machine-readable output is unchanged
         self.assertTrue((out / "report.pdf").read_bytes().startswith(b"%PDF"))

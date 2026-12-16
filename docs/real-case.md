@@ -1,6 +1,6 @@
 # Real-data test case (public TCGA tumor/normal on the real GRCh38 genome)
 
-`scripts/real_case.py` builds a small, real-life test: **one TCGA tumor/normal case** (open-access somatic mutations from the GDC) analysed against the **real GRCh38 reference**, the real **Ensembl** gene model and real **ClinVar**, restricted to a panel of ~75 cancer genes (like a targeted panel).
+`scripts/real_case.py` builds a small, real-life test: **one TCGA tumor/normal case** (open-access somatic mutations from the GDC) analysed against the **real GRCh38 reference**, the real **Ensembl** gene model and real **ClinVar**, restricted to a panel of ~80 cancer genes (like a targeted panel).
 
 Run it from the project folder with your virtual environment active (needs Python 3.11+, `curl`, ~4 GB free disk and a good connection for the first run):
 

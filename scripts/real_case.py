@@ -6,7 +6,7 @@
   python scripts/real_case.py run      [--dir datasets/real] [--out real_case_output]
 
 fetch    downloads Ensembl GRCh38 (FASTA + GFF3), the ClinVar GRCh38 VCF and a handful of OPEN-ACCESS TCGA "masked somatic mutation" MAF files from the GDC.
-prepare  restricts everything to a panel of ~75 cancer genes (like a targeted panel), converts the best MAF to a VCF with tumor and normal columns,
+prepare  restricts everything to a panel of ~80 cancer genes (like a targeted panel), converts the best MAF to a VCF with tumor and normal columns,
          and computes the panel's coding territory (used as the TMB denominator).
 run      runs the OncoInterpret pipeline on it and writes the report (HTML/PDF/CSV/JSON).
 Data terms: TCGA open-access data (cite TCGA / GDC), Ensembl (open), ClinVar (NCBI policies). Research use only; not clinical.
@@ -437,7 +437,7 @@ def cmd_prepare(a: argparse.Namespace) -> None:
 def build_config(d: Path, meta: dict, out: Path) -> dict:
     from pipeline.workflows.config import load_profile
     tumor_type, doid = TUMOR_TYPES.get(meta["project"], (meta["project"], None))
-    sample = {"sample_code": meta["tumor"], "sample_type": "TUMOR", "assay_type": "WES-derived panel (TCGA exome restricted to cancer genes)", "panel_name": "onco-75-gene-panel", "callable_bases": meta["territory_bases"],
+    sample = {"sample_code": meta["tumor"], "sample_type": "TUMOR", "assay_type": "WES-derived panel (TCGA exome restricted to cancer genes)", "panel_name": f"onco-{len(PANEL)}-gene-panel", "callable_bases": meta["territory_bases"],
               "tumor_type": tumor_type, "disease_ontology_id": doid, "reference_build": meta["build"], "vcf_sample_name": meta["tumor"], "normal_sample": meta["normal"]}
     retrieved = f"{meta['clinvar_file_date']}T00:00:00+00:00"
     profile = load_profile("default-somatic-v1")

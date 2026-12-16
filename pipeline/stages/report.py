@@ -20,6 +20,7 @@ LIMITATIONS = [
     "Only SNVs and small indels are processed. CNVs, structural variants and fusions are not detected by this pipeline.",
     "TMB is reported only when a callable territory and inclusion policy are defined; MSI is never inferred from a small-variant VCF.",
     "Gene-drug entries are research information from curated sources, not treatment recommendations.",
+    "ClinVar classifications describe the pathogenicity of germline variants (with some somatic submissions); they are not somatic oncogenicity or therapeutic classifications.",
 ]
 CSV_COLUMNS = ["gene_symbol", "variant_key", "hgvs_c", "hgvs_p", "consequence", "impact", "variant_class", "vaf", "depth", "alt_depth", "filter_status", "filter_reasons",
                "clinvar", "gnomad_af", "evidence_count", "candidate_level", "points", "tier_hint", "review_status", "transcript_id"]
@@ -89,6 +90,14 @@ def assay_label(smp: dict[str, Any]) -> str:
     return f"{a or 'not specified'} / {p}" if p else (a or "Not specified")
 
 
+def short_list(v: Any, n: int = 3) -> str:
+    """Long semicolon-separated condition lists (ClinVar can list a dozen) are shortened for the printed report; the full text stays in JSON."""
+    if not v:
+        return "-"
+    parts = [x.strip() for x in str(v).split(";") if x.strip()]
+    return "; ".join(parts[:n]) + (f" (+{len(parts) - n} more)" if len(parts) > n else "")
+
+
 def day(v: Any) -> str:
     return str(v)[:10] if v else "-"
 
@@ -142,7 +151,7 @@ def write_pdf(rep: dict[str, Any], path: Path) -> None:
         [v["gene_symbol"] or "-", (v["hgvs_c"] or v["key"]) + (f" ({v['hgvs_p']})" if v["hgvs_p"] else ""), human_consequence(v["consequence"]), f"{v['vaf']:.2f}" if v["vaf"] is not None else "-", v["depth"] if v["depth"] is not None else "-",
          v["clinvar"] or "-", f"{v['gnomad_af']:.3g}" if v["gnomad_af"] is not None else "-", human(v["candidate_level"]), v["tier_hint"] or "-", human_filter(v), human(v["review_status"])] for v in rep["variants"]],
         [18 * mm, 48 * mm, 38 * mm, 11 * mm, 11 * mm, 28 * mm, 16 * mm, 30 * mm, 14 * mm, 36 * mm, 24 * mm]))
-    el += [P("6. Evidence (source records)", h2), tbl([["Variant", "Source", "Record", "Category", "Level", "Disease", "Assertion", "Release", "Retrieved"]] + [[e["variant"], e["source"], e["source_record_id"], human(e["evidence_category"]), e["evidence_level"] or "-", e["disease_context"] or "-", human(e["assertion"]) or "-", e["source_release"], day(e["retrieved_at"])] for e in rep["evidence_rows"]],
+    el += [P("6. Evidence (source records)", h2), tbl([["Variant", "Source", "Record", "Category", "Level", "Disease", "Assertion", "Release", "Retrieved"]] + [[e["variant"], e["source"], e["source_record_id"], human(e["evidence_category"]), e["evidence_level"] or "-", short_list(e["disease_context"]), human(e["assertion"]) or "-", e["source_release"], day(e["retrieved_at"])] for e in rep["evidence_rows"]],
                 [24 * mm, 16 * mm, 44 * mm, 34 * mm, 13 * mm, 38 * mm, 34 * mm, 35 * mm, 22 * mm]),
            P("7. Gene-drug evidence (research information; not a treatment recommendation)", h2)]
     el.append(tbl([["Gene", "Alteration", "Therapy (as recorded)", "Disease", "Level", "Direction", "Source"]] + [[g["gene_symbol"], g["alteration"] or "-", g["therapy"], g["disease_context"], g["evidence_level"], f"{human(g['direction'])}: {human(g['significance'])}", f"{g['source']} {g['source_record_id']}"] for g in rep["gene_drug"]]) if rep["gene_drug"] else P("None found in available sources."))
@@ -176,7 +185,7 @@ def write_reports(result: dict[str, Any], out_dir: Path, reviews: list[dict[str,
     if "html" in formats:
         from jinja2 import Environment, FileSystemLoader, select_autoescape
         env = Environment(loader=FileSystemLoader(str(Path(__file__).resolve().parents[2] / "reports" / "templates")), autoescape=select_autoescape(["html", "j2"]))
-        env.filters.update(human=human, hcons=human_consequence, hfilter=human_filter, assay=assay_label)
+        env.filters.update(short=short_list, human=human, hcons=human_consequence, hfilter=human_filter, assay=assay_label)
         emit("html", "report.html", env.get_template("report.html.j2").render(r=rep))
     if "pdf" in formats:
         emit("pdf", "report.pdf", writer=lambda p: write_pdf(rep, p))
