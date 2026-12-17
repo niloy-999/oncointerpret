@@ -18,6 +18,24 @@ python scripts/real_case.py run
 
 Other projects: `--project TCGA-LUAD`, `TCGA-COAD`, `TCGA-BRCA`, `TCGA-LGG`, `TCGA-STAD`.
 
+## Use the case in the web application (local)
+After `prepare`, run the real case through the web interface on your own machine (SQLite database, real genome registered, no Docker):
+
+```bash
+# terminal 1, project folder, virtual environment active
+bash scripts/real_local.sh --fresh        # creates apps/api/real_local.db, seeds the demo users, registers the real genome, starts the API on :8000
+
+# terminal 2
+cd apps/web && npx next dev -p 4310
+
+# terminal 3, once the API says "Application startup complete"
+python scripts/real_case_app.py create-case
+```
+
+Open http://localhost:4310 and sign in as `analyst@example.org` / `Demo-Passphrase-123` (admin: `admin@example.org` / `Admin-Passphrase-123`, local test passwords only). Then **New Analysis**: pick the case, upload `datasets/real/case.vcf`, validate, choose the profile **tcga-masked-maf-v1** and run. Review variants, generate the report, and open the admin panel to see the activity.
+
+The profile only differs from `default-somatic-v1` in the TMB policy (no germline filter), because the TCGA MAF carries no usable matched-normal read counts and is germline-filtered by TCGA. With the default profile TMB is correctly reported as not computable.
+
 ## What is real
 Patient-derived somatic calls (TCGA, de-identified, open access: cite TCGA/GDC), the GRCh38 reference, Ensembl 112 transcripts, ClinVar. Read counts in the VCF come from the MAF's tumor/normal counts.
 

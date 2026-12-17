@@ -84,7 +84,7 @@ Complete the [validation plan](docs/validation-plan.md) with a pinned VEP and a 
 `datasets/demo_panel/` is a generated compact genome (`ONCO-DEMO-PANEL-1`) with TP53, KRAS, NRAS, BRAF, EGFR, PIK3CA, PTEN and IDH1, five realistic cases (lung adenocarcinoma tumor-normal pair and relapse, colorectal, melanoma, glioma) and ClinVar-, gnomAD- and CIViC-format records. Gene symbols, strands and hotspot protein changes are real; sequences, coordinates and evidence records are generated or illustrative, not GRCh38 and not official releases. See [datasets/demo_panel/README.md](datasets/demo_panel/README.md).
 
 ## Real-data test case
-`python scripts/real_case.py fetch|prepare|run` analyses one public TCGA tumor/normal case on the real GRCh38 reference (about 1 GB of downloads). See [docs/real-case.md](docs/real-case.md).
+`python scripts/real_case.py fetch|prepare|run` analyses one public TCGA tumor/normal case on the real GRCh38 reference (about 1 GB of downloads). `bash scripts/real_local.sh` then runs that case in the web application on your machine. See [docs/real-case.md](docs/real-case.md).
 
 ## Accounts and administration
 Visitors request access at `/signup`; an administrator approves them in the **Admin** panel and each approved user gets a private workspace. See [docs/admin-and-signup.md](docs/admin-and-signup.md).
